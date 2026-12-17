@@ -20,6 +20,7 @@ A full-stack TypeScript application that powers an AI-driven LINE chatbot for cu
 - [API Endpoints](#api-endpoints)
 - [Authentication](#authentication)
 - [Getting Started](#getting-started)
+- [展車跑道](#展車跑道)
 - [Environment Variables](#environment-variables)
 - [Deployment](#deployment)
 - [Agent Reach — AI Agent Internet Access](#agent-reach--ai-agent-internet-access)
@@ -777,6 +778,26 @@ npm start
 ```
 
 The server auto-creates all 9 database tables on first startup and seeds the admin user.
+
+---
+
+## 展車跑道
+
+首頁「展車跑道」跟下方「在售車輛」用同一個庫存：8891 同步寫進 `vehicles`，頁面用 `vehicle.list` 讀出來。不用改程式，也不要自己編車款或售價。
+
+車賣掉或新上架，等同步跑完就會自己換。出場順序是新到舊，最多 8 台在售車。
+
+每一台顯示庫存照片、年份、里程、售價、賣點（配備或說明裡的字），以及「LINE 詢問這台車」。按鈕開的是現有官方帳號 `@825oftez`（`shared/shopConfig.ts` 的 `SHOP_LINE_ID`），訊息會帶這台車的名稱和網站編號。
+
+舞台是淺灰底，車底下只有一塊淡陰影，照片鋪滿舞台，沒有深色暗角，也沒有把照片翻過來當倒影。庫存第一張若是很寬的標題圖（寬高比約 1.7 以上），而且後面還有照片，畫面會改用後面的實拍；標題圖後面的直幅特寫（方向盤、鑰匙）也會再往後找橫幅的外觀。要指定某一張，在 `shared/listingCover.ts` 的 `LISTING_COVERS` 寫車輛 id 和照片順序。換車時會滑入。手機沒有圓窗，也不預先下載第二張照片；看跑道時，聊天氣泡的文字會先收起，圓形按鈕還在。系統設成「減少動態效果」時，滑入和自動換車都會停。電腦寬螢幕上，若這台車的庫存裡有另一張實拍，滑鼠移過車子會開一個圓窗看那張照片；網址或檔名標成內裝的照片會優先。只有一張照片的車不會出現圓窗。不會另外生成圖片。
+
+庫存照片是 8891 展場實拍，背景多半還有店內環境，不是去背側面圖。若某台要換成透明去背圖：
+
+1. 在自己的電腦安裝免費開源工具（不上傳、不用金鑰）：`pip install "rembg[cpu]"`
+2. 執行 `bash kun-auto-chatbot/scripts/remove-runway-background.sh 原圖.jpg kun-auto-chatbot/client/public/runway/車輛id.png`
+3. 打開 `kun-auto-chatbot/shared/carRunway.ts` 的 `RUNWAY_CUTOUTS`，加上 `"車輛id": "/runway/車輛id.png"`
+
+沒有去背圖的車繼續用庫存照片，不會壞。
 
 ---
 
