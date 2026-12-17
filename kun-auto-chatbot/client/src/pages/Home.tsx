@@ -36,7 +36,7 @@ function VehicleCard({ vehicle, isComparing, onToggleCompare, onOpenGallery }: {
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
 
   const totalPhotos = photos.length;
-  const cover = useListingCover(photos);
+  const cover = useListingCover(photos, [String(vehicle.id ?? ""), String(vehicle.externalId ?? "")].filter(Boolean));
   const [manualPhoto, setManualPhoto] = useState<number | null>(null);
   useEffect(() => setManualPhoto(null), [vehicle.id]);
   const currentPhoto = manualPhoto ?? cover.index;
@@ -97,6 +97,7 @@ function VehicleCard({ vehicle, isComparing, onToggleCompare, onOpenGallery }: {
               alt={`${vehicle.modelYear ? vehicle.modelYear + '年 ' : ''}${vehicle.brand} ${vehicle.model}${vehicle.color ? ' ' + vehicle.color : ''} 崑家汽車高雄 - 照片 ${currentPhoto + 1}`}
               containerClassName="h-full w-full"
               aspectRatio="4/3"
+              reveal={manualPhoto != null || cover.settled}
               onLoad={manualPhoto == null ? cover.onLoad : undefined}
             />
             {/* Navigation arrows - only show if multiple photos */}

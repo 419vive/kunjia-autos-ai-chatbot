@@ -14,6 +14,14 @@
 
 ---
 
+## 2026-12-17 — Tucson cover is an exterior
+
+**Context:** On the bright homepage, the Tucson card stopped on a steering-wheel close-up. The wide title card was skipped once, and the next frame is a portrait detail shot. A portrait is not always an interior: the BMW X1's first photo is a portrait exterior.
+
+**Decision:** After a wide title card, keep walking past portrait frames until a landscape listing photo, or until the photos run out. A portrait that is the first photo stays. An interior is skipped only when its own URL already says so. Tucson's first landscape is a grille crop, so `LISTING_COVERS` pins vehicle 30 and 8891 id 4807206 to photo 7, the full side exterior. No image is generated. The owner then said 上線.
+
+---
+
 ## 2026-12-17 — Bright homepage, not yet live
 
 **Context:** The runway is on the live site, and the owner said the homepage looks pasted together. He chose a clean, bright, manufacturer-style page. This stays on a review branch until he says 上線.

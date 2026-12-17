@@ -76,7 +76,10 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
   const cars = useMemo(() => (isLoading ? [] : resolveRunwayCars(vehicles)), [isLoading, vehicles]);
   const [index, setIndex] = useState(0);
   const coverCar = cars[Math.min(index, Math.max(cars.length - 1, 0))];
-  const cover = useListingCover(coverCar && !coverCar.cutout ? coverCar.photos : []);
+  const cover = useListingCover(
+    coverCar && !coverCar.cutout ? coverCar.photos : [],
+    coverCar ? [coverCar.id, coverCar.externalId ?? ""].filter(Boolean) : [],
+  );
   const [motion, setMotion] = useState<{ from: number; dir: 1 | -1 } | null>(null);
   const indexRef = useRef(0);
   const carsRef = useRef(cars);
@@ -333,7 +336,7 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
                     alt={`${car.name} ${car.year}`}
                     fallbackSrc={car.cutout ? car.detailPhoto : ""}
                     onLoad={car.cutout ? undefined : cover.onLoad}
-                    className={frameClass}
+                    className={`${frameClass}${car.cutout || cover.settled ? "" : " opacity-0"}`}
                   />
                 </div>
                 {xrayOk && !reduced && lens && lensSrc && (

@@ -14,6 +14,7 @@ export function ProgressiveImage({
   aspectRatio = "16/10",
   fallback,
   onLoad,
+  reveal = true,
 }: {
   src: string;
   alt: string;
@@ -22,6 +23,8 @@ export function ProgressiveImage({
   aspectRatio?: string;
   fallback?: React.ReactNode;
   onLoad?: (img: HTMLImageElement) => void;
+  /** Keep the gray placeholder up while a later listing photo is still being chosen. */
+  reveal?: boolean;
 }) {
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState(false);
@@ -52,7 +55,7 @@ export function ProgressiveImage({
       <div
         className={cn(
           "absolute inset-0 bg-gradient-to-br from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-800 transition-opacity duration-500",
-          loaded ? "opacity-0" : "opacity-100 animate-pulse"
+          loaded && reveal ? "opacity-0" : "opacity-100 animate-pulse"
         )}
       />
 
@@ -70,7 +73,7 @@ export function ProgressiveImage({
         onError={() => setError(true)}
         className={cn(
           "h-full w-full object-cover transition-opacity duration-500",
-          loaded ? "opacity-100" : "opacity-0",
+          loaded && reveal ? "opacity-100" : "opacity-0",
           className
         )}
       />
