@@ -18,7 +18,7 @@ This document explains *why* the tokens look the way they do and *how* to use th
 崑家汽車 is a Taiwanese used-car dealership. The site must feel like a **premium showroom**, not a classified-ad board. Three forces define the aesthetic:
 
 1. **Trust** — customers spend NT$300k–2M here. Every pixel should communicate "this is a real business that respects your money."
-2. **Premium showroom rhythm** — alternating dark hero sections (full-bleed vehicle photography) and clean white content sections, like spotlit cars in a darkened showroom.
+2. **Bright showroom** — the homepage is a white, airy manufacturer-style page (large photography on a light gray stage). Navy stays the accent for links and primary buttons. Do not drop a dark navy slab into the middle of that white page.
 3. **Approachable warmth** — unlike BMW's cold German precision, kun-auto serves a Taiwanese local market. Corners are softened (10px radius), Chinese typography is honored, and the LINE-first communication channel is treated as a first-class surface.
 
 **Defining gestures**
