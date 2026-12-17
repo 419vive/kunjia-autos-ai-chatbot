@@ -205,7 +205,12 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
     );
   }
 
-  const car = cars[index];
+  const activeIndex = Math.min(index, cars.length - 1);
+  if (index !== activeIndex) {
+    indexRef.current = activeIndex;
+    setIndex(activeIndex);
+  }
+  const car = cars[activeIndex];
   const leaving = motion && cars[motion.from] ? cars[motion.from] : null;
   const lineHref = lineInquiryUrl(car);
 
@@ -254,7 +259,7 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
             <p className="mt-1 text-base text-primary-foreground/75 sm:text-lg">一台一台看，規格在旁邊</p>
           </div>
           <p className="shrink-0 text-lg font-medium tabular-nums text-primary-foreground/80">
-            {index + 1} / {cars.length}
+            {activeIndex + 1} / {cars.length}
           </p>
         </div>
 
@@ -395,15 +400,15 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
                 key={item.id}
                 type="button"
                 role="tab"
-                aria-selected={itemIndex === index}
+                aria-selected={itemIndex === activeIndex}
                 aria-label={`${item.name}，第 ${itemIndex + 1} 台`}
                 className="flex h-11 items-center px-1"
                 onClick={() => {
-                  if (itemIndex === index) return;
-                  goTo(itemIndex, itemIndex > index ? 1 : -1);
+                  if (itemIndex === activeIndex) return;
+                  goTo(itemIndex, itemIndex > activeIndex ? 1 : -1);
                 }}
               >
-                <span className={`block h-3 rounded-full ${itemIndex === index ? "w-8 bg-white" : "w-3 bg-white/40"}`} />
+                <span className={`block h-3 rounded-full ${itemIndex === activeIndex ? "w-8 bg-white" : "w-3 bg-white/40"}`} />
               </button>
             ))}
           </div>

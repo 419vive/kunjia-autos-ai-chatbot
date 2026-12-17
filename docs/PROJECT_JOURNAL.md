@@ -18,7 +18,7 @@
 
 **Context:** A browser pass found one 下一台 / 上一台 press sometimes advancing twice, because the 6.4s autoplay timer could move the same index in the same moment. On a phone the sticky filter, wishlist heart, chat pill, and booking bar also covered the price and the LINE button.
 
-**Decision:** A manual move locks the index for 800ms, and pointer or focus inside the section holds autoplay until 10 seconds after the visitor leaves. On small screens the LINE button sits above the selling points so it clears the booking bar; desktop order is unchanged. The fixed heart and chat pill still cross the lower selling points as the page scrolls. Those controls belong to the rest of the homepage.
+**Decision:** A manual move locks the index for 800ms, and pointer or focus inside the section holds autoplay until 10 seconds after the visitor leaves. On small screens the LINE button sits above the selling points so it clears the booking bar; desktop order is unchanged. The fixed heart and chat pill still cross the lower selling points as the page scrolls. Those controls belong to the rest of the homepage. If a refetch returns fewer cars than the current index, the index is clamped in the same render so the page does not read past the list.
 
 ---
 
