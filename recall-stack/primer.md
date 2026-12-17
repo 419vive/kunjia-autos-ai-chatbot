@@ -1,17 +1,16 @@
 # Primer
 
-**Active project:** 崑家汽車 bright homepage. The owner said 上線. Merge PR #119 after CI is green, then check the live site.
+**Active project:** 崑家汽車 bright homepage is live at https://claude-code-remote-production.up.railway.app.
 
 **Done this session:**
-- Homepage restyle is on `cursor/bright-homepage-af6b`: white header, light runway, calmer cards.
-- Cover rule skips a wide 8891 title card, then portrait detail shots after it. A first-photo portrait stays.
-- Tucson (vehicle 30 / 8891 4807206) is pinned to listing photo 7, the full side exterior. The first landscape is a grille crop.
-- Address and hours stay 高雄市三民區大順二路269號, 每日 9:30–20:00. LINE is @825oftez.
+- PR #119 squash-merged as `406d8c7`. Production type check passed. inspiring-exploration reported Success.
+- Live page: white header 崑家汽車, light runway, 9 inventory photos. Tucson (vehicle 30 / 8891 4807206) uses listing photo 7, the full side.
+- LINE @825oftez, search, the BMW filter, and the chat panel work. Address 高雄市三民區大順二路269號. Hours 每日 9:30–20:00.
 
-**Next step:** Confirm CI, squash-merge #119, wait for inspiring-exploration, then screenshot the live site.
+**Next step:** None for this launch. Leave Railway settings and env vars alone.
 
-**Blockers:** None until the production deploy is checked.
+**Blockers:** None.
 
 **Key knowledge:**
-- Live service is inspiring-exploration / Claude-Code-Remote. skillful-luck is not the live site.
-- Do not point a local server at production `DATABASE_URL`. Do not change Railway settings.
+- Live service is inspiring-exploration / Claude-Code-Remote. skillful-luck fails fast and is not the live site.
+- Do not point a local server at production `DATABASE_URL`.
