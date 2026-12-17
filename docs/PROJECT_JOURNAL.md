@@ -14,6 +14,20 @@
 
 ---
 
+## 2026-12-17 — Hero links stay clear of the wishlist
+
+**Decision:** On the homepage the wishlist heart moves to the right, stacked above the chat, on both widths. The hero keeps its phone, LINE, and 「看全部在售」 links. They are not hidden. Still not merged.
+
+---
+
+## 2026-12-17 — Premium homepage, not yet live
+
+**Context:** The owner said the bright homepage still looks like generic AI output, and asked to use the motion references he installed.
+
+**Decision:** The homepage leads with a left-aligned serif headline and a mask reveal of the Tucson side photo. Four or five real cars sit in an accordion on desktop and a snap strip on mobile. Inventory cards stagger in. Motion uses two custom cubic-bezier curves, and reduced motion shows the page still. Warm paper and one navy accent. Address, hours, phone, LINE, and the nine 8891 cars stay. This stays on a review branch until he says 上線.
+
+---
+
 ## 2026-12-17 — Tucson cover is an exterior
 
 **Context:** On the bright homepage, the Tucson card stopped on a steering-wheel close-up. The wide title card was skipped once, and the next frame is a portrait detail shot. A portrait is not always an interior: the BMW X1's first photo is a portrait exterior.

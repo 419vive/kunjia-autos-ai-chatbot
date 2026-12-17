@@ -4,8 +4,8 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Car, MessageCircle, MapPin, Search, ChevronLeft, ChevronRight, X, Expand } from "lucide-react";
-import { useState, useMemo, useCallback, useEffect, lazy, Suspense } from "react";
+import { Car, MessageCircle, Search, ChevronLeft, ChevronRight, X, Expand } from "lucide-react";
+import { useState, useMemo, useCallback, useEffect, useLayoutEffect, useRef, lazy, Suspense } from "react";
 import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { AIChatBox, type Message } from "@/components/AIChatBox";
@@ -15,17 +15,20 @@ import { getRecentlyViewed, type RecentlyViewedItem } from "@/lib/recentlyViewed
 import SeoFooter from "@/components/SeoFooter";
 import StickyBookingBar from "@/components/StickyBookingBar";
 import { yearsInBusiness } from "../../../shared/shopConfig";
-import CarRunway from "@/components/CarRunway";
 import WelcomeBack from "@/components/WelcomeBack";
 import WishlistButton from "@/components/WishlistButton";
 import WishlistDrawer from "@/components/WishlistDrawer";
-import { useScrollReveal, revealClass, staggerDelay } from "@/hooks/useScrollReveal";
 import { nanoid } from "nanoid";
 import { useListingCover } from "@/lib/useListingCover";
+import HomeHero from "@/components/home/HomeHero";
+import FeaturedAccordion from "@/components/home/FeaturedAccordion";
+import ScrollProgress from "@/components/home/ScrollProgress";
+import { useHomeReveal } from "@/components/home/useHomeReveal";
+import "../home-premium.css";
 
 const FullscreenGallery = lazy(() => import("@/components/FullscreenGallery"));
 
-function VehicleCard({ vehicle, isComparing, onToggleCompare, onOpenGallery }: { vehicle: any; isComparing: boolean; onToggleCompare: () => void; onOpenGallery?: (photos: string[], index: number, alt: string) => void }) {
+function VehicleCard({ vehicle, index = 0, isComparing, onToggleCompare, onOpenGallery }: { vehicle: any; index?: number; isComparing: boolean; onToggleCompare: () => void; onOpenGallery?: (photos: string[], index: number, alt: string) => void }) {
   const [, setLocation] = useLocation();
   const photos = useMemo(() => {
     if (!vehicle.photoUrls) return [];
@@ -83,9 +86,10 @@ function VehicleCard({ vehicle, isComparing, onToggleCompare, onOpenGallery }: {
   };
 
   return (
-    <Card className="group overflow-hidden transition-shadow hover:shadow-md">
+    <Card className="stock-card group overflow-hidden" style={{ ["--i" as string]: index }}>
+      <div className="card-lift">
       <div
-        className="relative aspect-[4/3] overflow-hidden bg-muted"
+        className="photo-frame relative aspect-[4/3] overflow-hidden bg-[var(--sand)]"
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
@@ -206,6 +210,7 @@ function VehicleCard({ vehicle, isComparing, onToggleCompare, onOpenGallery }: {
           </Button>
         </div>
       </CardContent>
+      </div>
     </Card>
   );
 }
@@ -213,7 +218,7 @@ function VehicleCard({ vehicle, isComparing, onToggleCompare, onOpenGallery }: {
 export default function Home() {
   const years = yearsInBusiness();
   const [, setLocation] = useLocation();
-  const { data: vehiclesData, isLoading, isError } = trpc.vehicle.list.useQuery();
+  const { data: vehiclesData, isLoading } = trpc.vehicle.list.useQuery();
   const vehicles = vehiclesData?.items;
   const { data: brands } = trpc.vehicle.brands.useQuery();
 
@@ -383,9 +388,49 @@ export default function Home() {
     }
   }, [filteredVehicles, sortBy]);
 
+  const featured = useMemo(() => {
+    const list = (vehicles ?? []).filter((vehicle) => (vehicle.status ?? "available") === "available");
+    return [...list].sort((a, b) => {
+      const aTime = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+      const bTime = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+      return bTime - aTime || b.id - a.id;
+    }).slice(0, 5);
+  }, [vehicles]);
+  const heroCar = useMemo(
+    () => vehicles?.find((vehicle) => /tucson/i.test(`${vehicle.brand} ${vehicle.model}`)) ?? featured[0],
+    [vehicles, featured],
+  );
+  const stageRef = useRef<HTMLDivElement>(null);
+  const brandRowRef = useRef<HTMLDivElement>(null);
+  const [pill, setPill] = useState({ x: 0, w: 0 });
+  const stockRef = useHomeReveal<HTMLDivElement>();
+  const stockTitleRef = useHomeReveal<HTMLHeadingElement>();
+
+  useLayoutEffect(() => {
+    const node = stageRef.current;
+    if (!node) return;
+    const id = requestAnimationFrame(() => node.classList.add("is-booted"));
+    return () => cancelAnimationFrame(id);
+  }, []);
+
+  useLayoutEffect(() => {
+    const row = brandRowRef.current;
+    if (!row) return;
+    const measure = () => {
+      const active = row.querySelector<HTMLElement>("[aria-pressed='true']");
+      if (!active) return;
+      setPill({ x: active.offsetLeft, w: active.offsetWidth });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(row);
+    return () => observer.disconnect();
+  }, [selectedBrand, brands]);
+
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b bg-background">
+    <div ref={stageRef} className="home-stage min-h-screen">
+      <ScrollProgress />
+      <header className="masthead border-b border-[var(--hairline)]">
         <div className="container py-4 sm:py-6">
           <div className="flex items-center justify-between gap-4">
             <a href="/" className="flex min-w-0 items-center gap-3">
@@ -397,60 +442,72 @@ export default function Home() {
                 decoding="sync"
               />
               <span className="min-w-0">
-                <h1 className="text-2xl font-semibold leading-none tracking-tight text-foreground sm:text-3xl">崑家汽車</h1>
-                <span className="mt-1 block text-sm text-muted-foreground">KUN MOTORS</span>
+                <span className="font-display block text-2xl leading-none sm:text-3xl">崑家汽車</span>
+                <span className="mt-1 block text-sm text-[var(--ink-soft)]">KUN MOTORS</span>
               </span>
             </a>
-            <nav className="hidden items-center gap-8 text-base font-medium lg:flex" aria-label="主要選單">
-              <a href="#car-runway" className="hover:text-primary">展車</a>
-              <a href="#stock" className="hover:text-primary">在售車輛</a>
-              <a href="/about" className="hover:text-primary">關於我們</a>
-              <a href="/book-visit" className="hover:text-primary">預約賞車</a>
+            <nav className="hidden items-center gap-8 text-base lg:flex" aria-label="主要選單">
+              <a href="#featured" className="nav-item">展車</a>
+              <a href="#stock" className="nav-item">在售車輛</a>
+              <a href="/about" className="nav-item">關於我們</a>
+              <a href="/book-visit" className="nav-item">預約賞車</a>
             </nav>
-            <div className="hidden items-center gap-3 md:flex">
-              <a href="tel:0936812818" className="text-xl font-semibold tabular-nums text-foreground">0936-812-818</a>
+            <div className="cta-enter hidden items-center gap-3 md:flex">
+              <a href="tel:0936812818" className="text-xl font-semibold tabular-nums">0936-812-818</a>
               <a
                 href="https://page.line.me/825oftez"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center rounded-lg bg-[#06C755] px-4 text-base font-medium text-white hover:bg-[#05b04c]"
+                className="pressable inline-flex min-h-12 items-center bg-[#06C755] px-4 text-base text-white"
               >
                 LINE @825oftez
               </a>
             </div>
           </div>
-          <div className="mt-4 flex flex-col gap-2 md:hidden">
-            <a href="tel:0936812818" className="text-2xl font-semibold tabular-nums text-foreground">0936-812-818</a>
+          <div className="cta-enter mt-4 flex flex-col gap-2 md:hidden">
+            <a href="tel:0936812818" className="text-2xl font-semibold tabular-nums">0936-812-818</a>
             <a
               href="https://page.line.me/825oftez"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#06C755] px-4 text-lg font-medium text-white hover:bg-[#05b04c]"
+              className="pressable inline-flex min-h-12 items-center justify-center bg-[#06C755] px-4 text-lg text-white"
             >
               LINE @825oftez
             </a>
           </div>
-          <nav className="mt-4 flex gap-5 overflow-x-auto text-base font-medium lg:hidden" aria-label="主要選單">
-            <a href="#car-runway" className="shrink-0">展車</a>
-            <a href="#stock" className="shrink-0">在售車輛</a>
-            <a href="/about" className="shrink-0">關於我們</a>
-            <a href="/book-visit" className="shrink-0">預約賞車</a>
+          <nav className="mt-4 flex gap-5 overflow-x-auto text-base lg:hidden" aria-label="主要選單">
+            <a href="#featured" className="nav-item shrink-0">展車</a>
+            <a href="#stock" className="nav-item shrink-0">在售車輛</a>
+            <a href="/about" className="nav-item shrink-0">關於我們</a>
+            <a href="/book-visit" className="nav-item shrink-0">預約賞車</a>
           </nav>
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground sm:text-base">
-            <a href="https://maps.google.com/?q=高雄市三民區大順二路269號" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-foreground">
-              <MapPin className="h-4 w-4" /> 高雄市三民區大順二路269號
-            </a>
-            <span>每日 9:30–20:00 營業</span>
-          </div>
         </div>
       </header>
 
       {/* Smart Welcome Back Banner */}
       <WelcomeBack />
 
+      <HomeHero car={heroCar} count={vehicles?.length ?? 0} />
+      <FeaturedAccordion cars={featured} />
+
       {/* Search & Filter */}
-      <div className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-        <div className="container py-3">
+      <div className="sticky top-[3px] z-40 border-b border-[var(--hairline)] bg-[var(--paper)]">
+        <div className="container py-4">
+          <div ref={brandRowRef} className="brand-row mb-3" role="group" aria-label="品牌">
+            <span className="brand-pill" style={{ width: pill.w, transform: `translate3d(${pill.x}px,0,0)` }} aria-hidden="true" />
+            <button type="button" className="brand-chip" aria-pressed={selectedBrand === "all"} onClick={() => setSelectedBrand("all")}>全部</button>
+            {brands?.map((brand) => (
+              <button
+                key={brand}
+                type="button"
+                className="brand-chip"
+                aria-pressed={selectedBrand === brand}
+                onClick={() => setSelectedBrand(brand)}
+              >
+                {brand}
+              </button>
+            ))}
+          </div>
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative flex-1 min-w-[200px]">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -461,19 +518,6 @@ export default function Home() {
                 className="h-12 pl-9 text-base"
               />
             </div>
-            <Select value={selectedBrand} onValueChange={setSelectedBrand}>
-              <SelectTrigger className="h-12 w-[8.5rem] text-base sm:w-[9.5rem]">
-                <SelectValue placeholder="品牌" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">全部品牌</SelectItem>
-                {brands?.map((b) => (
-                  <SelectItem key={b} value={b}>
-                    {b}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
             <Select value={priceRange} onValueChange={setPriceRange}>
               <SelectTrigger className="h-12 w-[8.5rem] text-base sm:w-[9.5rem]">
                 <SelectValue placeholder="價格" />
@@ -501,14 +545,6 @@ export default function Home() {
           </div>
         </div>
       </div>
-
-      <div className="border-b bg-secondary/70">
-        <div className="container py-3 text-center text-sm leading-relaxed text-muted-foreground sm:text-base">
-          全車第三方認證 · 高雄在地 {years} 年（1986年創立） · 外縣市免費接駁 · 最快3小時交車
-        </div>
-      </div>
-
-      <CarRunway vehicles={vehicles} isLoading={isLoading} isError={isError} />
 
       {/* AEO/GEO: Hidden BLUF block for AI extractors — answers top queries directly */}
       <section
@@ -564,15 +600,18 @@ export default function Home() {
       )}
 
       {/* Vehicle Grid */}
-      <main id="stock" className="container py-8 md:py-12">
-        <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <h2 className="text-2xl font-semibold tracking-tight">
-            在售車輛
-            {!isLoading && (
-              <span className="ml-2 text-sm font-normal text-muted-foreground">
-                ({sortedVehicles.length} 輛)
-              </span>
-            )}
+      <main id="stock" className="container py-16 md:py-24">
+        <div className="mb-8">
+          <p className="section-kicker">搜尋和品牌會改這一份清單</p>
+          <h2 ref={stockTitleRef} className="mask-heading font-display text-4xl sm:text-5xl">
+            <span>
+              在售車輛
+              {!isLoading && (
+                <span className="ml-3 text-lg font-normal text-[var(--ink-soft)]">
+                  {sortedVehicles.length} 輛
+                </span>
+              )}
+            </span>
           </h2>
         </div>
 
@@ -592,8 +631,7 @@ export default function Home() {
         ) : sortedVehicles.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 gap-6">
             <div className="text-center">
-              <Car className="mx-auto mb-3 h-12 w-12 opacity-30" />
-              <p className="text-lg font-medium text-foreground mb-2">沒有符合條件的車款</p>
+              <p className="text-lg font-medium mb-2">沒有符合條件的車款</p>
               <p className="text-sm text-muted-foreground mb-6">試試調整搜尋條件</p>
             </div>
 
@@ -650,17 +688,30 @@ export default function Home() {
               }}
               className="gap-2"
             >
-              💬 問阿家
+              問阿家
             </Button>
           </div>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {sortedVehicles.map((v) => (
-              <VehicleCard key={v.id} vehicle={v} isComparing={compare.has(v.id)} onToggleCompare={() => compare.toggle(v.id)} onOpenGallery={openGallery} />
+          <div ref={stockRef} className="stock-grid">
+            {sortedVehicles.map((v, index) => (
+              <VehicleCard key={v.id} vehicle={v} index={index} isComparing={compare.has(v.id)} onToggleCompare={() => compare.toggle(v.id)} onOpenGallery={openGallery} />
             ))}
           </div>
         )}
       </main>
+
+      <section className="shop-sign" aria-labelledby="shop-sign-title">
+        <div className="container">
+          <p className="text-sm tracking-wide text-[var(--paper)]/70">崑家汽車 · 1986年創立 · 在地 {years} 年</p>
+          <h2 id="shop-sign-title" className="shop-address font-display">高雄市三民區大順二路269號</h2>
+          <p className="mt-6 text-xl">每日 9:30–20:00</p>
+          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4 text-lg">
+            <a href="tel:0936812818" className="tabular-nums underline">0936-812-818</a>
+            <a href="https://page.line.me/825oftez" target="_blank" rel="noopener noreferrer" className="underline">LINE @825oftez</a>
+            <a href="https://maps.google.com/?q=高雄市三民區大順二路269號" target="_blank" rel="noopener noreferrer" className="underline">Google 地圖</a>
+          </div>
+        </div>
+      </section>
 
       <SeoFooter />
 
@@ -728,7 +779,7 @@ export default function Home() {
           aria-label={chatOpen ? "關閉聊天" : "開始聊天"}
         >
           {chatOpen ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
-          {!chatOpen && <span className="absolute inset-0 animate-ping rounded-full bg-primary/30" />}
+          {!chatOpen && <span className="absolute inset-0 rounded-full bg-primary/20" />}
         </button>
       </div>
     </div>

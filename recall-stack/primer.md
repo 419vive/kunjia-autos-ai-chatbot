@@ -1,16 +1,15 @@
 # Primer
 
-**Active project:** 崑家汽車 bright homepage. The owner said 上線. Merge PR #119 after CI is green, then check the live site.
+**Active project:** 崑家汽車 premium homepage. Review only. Do not merge or deploy until the owner says 上線.
 
 **Done this session:**
-- Homepage restyle is on `cursor/bright-homepage-af6b`: white header, light runway, calmer cards.
-- Cover rule skips a wide 8891 title card, then portrait detail shots after it. A first-photo portrait stays.
-- Tucson (vehicle 30 / 8891 4807206) is pinned to listing photo 7, the full side exterior. The first landscape is a grille crop.
-- Address and hours stay 高雄市三民區大順二路269號, 每日 9:30–20:00. LINE is @825oftez.
+- The bright homepage is already live (`406d8c7`) at https://claude-code-remote-production.up.railway.app.
+- A new branch restyles that page: serif headline, Tucson side-photo mask reveal, light parallax, photo accordion, staggered cards, warm paper.
+- Tucson (vehicle 30 / 8891 4807206) stays on listing photo 7. Address 高雄市三民區大順二路269號. Hours 每日 9:30–20:00. LINE @825oftez.
 
-**Next step:** Confirm CI, squash-merge #119, wait for inspiring-exploration, then screenshot the live site.
+**Next step:** Owner reviews the screenshots. Deploy only after 上線.
 
-**Blockers:** None until the production deploy is checked.
+**Blockers:** None for review.
 
 **Key knowledge:**
 - Live service is inspiring-exploration / Claude-Code-Remote. skillful-luck is not the live site.
