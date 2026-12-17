@@ -393,18 +393,38 @@ html.js-reveal .home-stage .stock-card.is-in {
   }
   .hero-photo-frame {
     order: -1;
-    min-height: 42vw;
+    min-height: 24vw;
     margin-right: 0;
   }
   .hero-title { font-size: clamp(2.5rem, 12vw, 3.4rem); }
   /*
-    A 4rem rail on the right holds the heart and the chat.
-    Cards, filters, hero links, and the shop sign stay to the left of it,
-    so those buttons cannot scroll underneath the floats.
+    The booking bar owns the bottom of the screen, including the safe area.
+    The page scrolls in the space above that bar, with a little extra padding
+    so the last card button, shop-sign link, and footer line can rest fully
+    in view. Heart and chat sit in a right rail above the bar.
   */
+  html:has(.home-stage),
+  body:has(.home-stage) {
+    height: 100%;
+    overflow: hidden;
+  }
   .home-stage {
     --float-rail: 4rem;
-    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    --book-bar: 3.75rem;
+    box-sizing: border-box;
+    min-height: 0;
+    height: calc(100dvh - var(--book-bar));
+    height: calc(100dvh - var(--book-bar) - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  }
+  .home-stage .booking-bar {
+    transform: none;
+    translate: none;
+    box-sizing: border-box;
+    min-height: calc(var(--book-bar) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
   .home-stage .container {
     padding-right: var(--float-rail);
@@ -417,7 +437,7 @@ html.js-reveal .home-stage .stock-card.is-in {
   }
   .home-stage .home-chat-float {
     right: 0.5rem;
-    bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    bottom: calc(var(--book-bar) + 0.75rem + env(safe-area-inset-bottom, 0px));
   }
   .home-stage .home-chat-float button,
   .home-stage .home-wishlist-float {
@@ -426,7 +446,7 @@ html.js-reveal .home-stage .stock-card.is-in {
   }
   .home-stage .home-wishlist-float {
     right: 0.5rem;
-    bottom: calc(7.5rem + env(safe-area-inset-bottom));
+    bottom: calc(var(--book-bar) + 3.75rem + env(safe-area-inset-bottom, 0px));
   }
   .accordion {
     height: auto;

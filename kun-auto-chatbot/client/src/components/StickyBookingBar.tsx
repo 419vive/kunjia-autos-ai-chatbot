@@ -24,7 +24,7 @@ export default function StickyBookingBar({ vehicleId, vehicleName }: StickyBooki
 
   return (
     <div
-      className={`
+      className={`booking-bar
         fixed bottom-0 left-0 right-0 z-50
         flex lg:hidden
         transition-transform duration-300 ease-out

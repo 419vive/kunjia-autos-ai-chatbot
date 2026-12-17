@@ -14,6 +14,12 @@
 
 ---
 
+## 2026-12-17 — Booking bar no longer covers the last buttons
+
+**Decision:** On phones the homepage scrolls inside the area above the fixed booking bar. The bar keeps a 3.75rem slot plus the safe-area inset, and the page has extra bottom padding so the last card button, shop-sign link, and footer line can rest fully above it. The heart and chat stay in the right rail, stacked above the bar. Not merged.
+
+---
+
 ## 2026-12-17 — Floats stay in a right rail on phones
 
 **Decision:** On screens under 900px the heart and chat are 40px circles stacked above the booking bar, inside a 4rem right rail. Homepage content keeps that rail clear, so LINE 問車, 看詳情, the hero links, the filters, and the shop-sign links cannot scroll under the buttons. The stock-card reveal is unchanged. Not merged.
