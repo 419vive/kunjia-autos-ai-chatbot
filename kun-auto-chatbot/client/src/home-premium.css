@@ -86,6 +86,19 @@
   display: none;
 }
 
+/* Wishlist sits above the chat, on the right, so it never covers the hero links. */
+.home-stage .home-wishlist-float {
+  left: auto;
+  right: 1.5rem;
+  bottom: 9.25rem;
+}
+
+@media (min-width: 768px) {
+  .home-stage .home-wishlist-float {
+    bottom: 6rem;
+  }
+}
+
 .hero-copy {
   max-width: 42em;
   padding: 96px 32px 64px;
@@ -373,9 +386,12 @@
     margin-right: 0;
   }
   .hero-title { font-size: clamp(2.5rem, 12vw, 3.4rem); }
-  .hero-copy { padding: 24px 16px 7rem; }
-  .hero-actions a[href^="tel:"],
-  .hero-actions a[href*="line.me"] { display: none; }
+  .hero-copy { padding: 24px 16px 8.5rem; }
+  .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: calc(100% - 4.5rem);
+  }
   .accordion {
     height: auto;
     margin-right: -16px;

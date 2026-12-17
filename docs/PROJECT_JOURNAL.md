@@ -14,6 +14,12 @@
 
 ---
 
+## 2026-12-17 — Hero links stay clear of the wishlist
+
+**Decision:** On the homepage the wishlist heart moves to the right, stacked above the chat, on both widths. The hero keeps its phone, LINE, and 「看全部在售」 links. They are not hidden. Still not merged.
+
+---
+
 ## 2026-12-17 — Premium homepage, not yet live
 
 **Context:** The owner said the bright homepage still looks like generic AI output, and asked to use the motion references he installed.
