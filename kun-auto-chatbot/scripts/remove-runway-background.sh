@@ -11,13 +11,34 @@ if [[ $# -ne 2 ]]; then
   exit 1
 fi
 
+app_root="$(cd "$(dirname "$0")/.." && pwd)"
+dest_dir="$app_root/client/public/runway"
+case "$2" in
+  *..*)
+    echo "輸出路徑不能包含 .."
+    exit 1
+    ;;
+esac
+if [[ "$2" = /* ]]; then
+  candidate="$2"
+else
+  candidate="$(pwd)/$2"
+fi
+canonical="$(python3 -c 'import os,sys; print(os.path.realpath(sys.argv[1]))' "$candidate")"
+case "$canonical" in
+  "$dest_dir"/*) ;;
+  *)
+    echo "輸出必須在 $dest_dir"
+    exit 1
+    ;;
+esac
 if ! command -v rembg >/dev/null 2>&1; then
   echo "找不到 rembg。請先執行：pip install \"rembg[cpu]\""
   echo "這是免費開源程式，模型會下載到你自己的電腦。"
   exit 1
 fi
 
-mkdir -p "$(dirname "$2")"
-rembg i "$1" "$2"
-echo "完成：$2"
+mkdir -p "$(dirname "$canonical")"
+rembg i "$1" "$canonical"
+echo "完成：$canonical"
 echo "下一步：在 shared/carRunway.ts 加上 \"車輛id\": \"/runway/車輛id.png\""

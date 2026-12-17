@@ -40,10 +40,10 @@ function LineMark() {
 }
 
 function StagePhoto({ car, className }: { car: RunwayCar; className: string }) {
-  const [failed, setFailed] = useState(false);
-  useEffect(() => setFailed(false), [car.photo]);
+  const [src, setSrc] = useState(car.photo);
+  useEffect(() => setSrc(car.photo), [car.photo]);
 
-  if (!car.photo || failed) {
+  if (!src) {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-primary-foreground/70">
         <Car className="h-16 w-16" />
@@ -54,11 +54,15 @@ function StagePhoto({ car, className }: { car: RunwayCar; className: string }) {
 
   return (
     <img
-      src={car.photo}
+      src={src}
       alt={`${car.name} ${car.year}`}
       draggable={false}
       decoding="async"
-      onError={() => setFailed(true)}
+      loading="lazy"
+      onError={() => {
+        const listing = car.cutout ? car.detailPhoto : "";
+        setSrc(listing && listing !== src ? listing : "");
+      }}
       className={className}
     />
   );
@@ -80,6 +84,8 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
   const pointerInside = useRef(false);
   const focusInside = useRef(false);
   const swipe = useRef<{ x: number; y: number } | null>(null);
+  const rootRef = useRef<HTMLElement | null>(null);
+  const [near, setNear] = useState(false);
   carsRef.current = cars;
   reducedRef.current = reduced;
 
@@ -156,17 +162,32 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
   }, [reduced, cars.length, carKey]);
 
   useEffect(() => {
+    const node = rootRef.current;
+    if (!node) return;
+    if (!("IntersectionObserver" in window)) {
+      setNear(true);
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) setNear(true);
+    }, { rootMargin: "240px" });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [carKey, isLoading]);
+
+  useEffect(() => {
+    if (!near || cars.length === 0) return;
     const next = cars[(index + 1) % cars.length];
     if (next?.photo) {
       const preload = new Image();
       preload.src = next.photo;
     }
-    const detail = cars[index]?.detailPhoto;
+    const detail = xrayOk && !reduced ? cars[index]?.detailPhoto : "";
     if (detail) {
       const preloadDetail = new Image();
       preloadDetail.src = detail;
     }
-  }, [cars, index]);
+  }, [cars, index, near, reduced, xrayOk]);
 
   useEffect(() => () => cancelAnimationFrame(lensFrame.current), []);
 
@@ -227,6 +248,7 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
   return (
     <section
       id="car-runway"
+      ref={rootRef}
       aria-roledescription="carousel"
       aria-label="展車跑道"
       className="scroll-mt-24 bg-primary pb-24 text-primary-foreground lg:pb-10"
@@ -304,7 +326,7 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
                 onMouseLeave={() => setLens(null)}
               >
                 {car.photo && (
-                  <img src={car.photo} alt="" aria-hidden="true" className="runway-reflection" />
+                  <img src={car.photo} alt="" aria-hidden="true" loading="lazy" className="runway-reflection" />
                 )}
                 <div className={`pointer-events-none absolute inset-x-2 bottom-16 top-1 flex items-end justify-center ${motionClass("in")}`}>
                   <StagePhoto car={car} className={frameClass(car)} />
@@ -314,6 +336,7 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
                     <img
                       src={car.detailPhoto}
                       alt=""
+                      loading="lazy"
                       className="pointer-events-none absolute inset-0 z-20 h-full w-full object-contain"
                       style={{ clipPath: `circle(4.75rem at ${lens.x}px ${lens.y}px)` }}
                     />

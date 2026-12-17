@@ -126,6 +126,15 @@ function collectPoints(vehicle: RunwaySourceVehicle): string[] {
   return points;
 }
 
+function runwayPrice(vehicle: RunwaySourceVehicle): string {
+  const display = (vehicle.priceDisplay ?? "").trim();
+  if (display) return display;
+  const raw = vehicle.price == null ? "" : String(vehicle.price).trim();
+  const value = Number(raw.replace(/,/g, ""));
+  if (!raw || !Number.isFinite(value) || value <= 0) return "售價未提供";
+  return `${raw}萬`;
+}
+
 function toRunwayCar(
   vehicle: RunwaySourceVehicle,
   cutouts: Readonly<Record<string, string>>,
@@ -133,14 +142,12 @@ function toRunwayCar(
   const photos = listingPhotos(vehicle.photoUrls);
   const cutoutPhoto = cutouts[String(vehicle.id)] || (vehicle.externalId ? cutouts[vehicle.externalId] : "") || "";
   const photo = cutoutPhoto || photos[0] || "";
-  const priceDisplay = (vehicle.priceDisplay ?? "").trim();
-  const priceNumber = vehicle.price == null ? "" : String(vehicle.price).trim();
   return {
     id: String(vehicle.id),
     name: `${vehicle.brand} ${vehicle.model}`.trim(),
     year: vehicle.modelYear ? `${vehicle.modelYear}年` : "年份未提供",
     mileage: (vehicle.mileage ?? "").trim() || "里程未提供",
-    price: priceDisplay || (priceNumber ? `${priceNumber}萬` : "售價未提供"),
+    price: runwayPrice(vehicle),
     points: collectPoints(vehicle),
     photo,
     detailPhoto: photos.find((url) => url !== photo) ?? "",

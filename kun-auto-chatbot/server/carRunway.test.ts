@@ -114,6 +114,10 @@ describe("resolveRunwayCars", () => {
       createdAt: "2026-01-01T00:00:00.000Z",
     }]);
     expect(car.price).toBe("售價未提供");
+    const blank = { id: 1, brand: "Test", model: "Car", status: "available" as const, createdAt: "2026-01-01T00:00:00.000Z", priceDisplay: "" };
+    expect(resolveRunwayCars([{ ...blank, price: "0" }])[0].price).toBe("售價未提供");
+    expect(resolveRunwayCars([{ ...blank, price: "nope" }])[0].price).toBe("售價未提供");
+    expect(resolveRunwayCars([{ ...blank, price: "52.8" }])[0].price).toBe("52.8萬");
     expect(car.year).toBe("年份未提供");
     expect(car.mileage).toBe("里程未提供");
   });

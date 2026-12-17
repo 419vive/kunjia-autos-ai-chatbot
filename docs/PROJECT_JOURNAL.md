@@ -14,6 +14,12 @@
 
 ---
 
+## 2026-12-17 — Runway review fixes
+
+**Decision:** A missing or zero price stays 「售價未提供」. A cutout that fails to load falls back to the listing photo. Phones do not preload the second photo, and no runway image loads until the section is near the viewport. The optional rembg script only writes inside `client/public/runway`.
+
+---
+
 ## 2026-12-17 — Runway arrows no longer race autoplay
 
 **Context:** A browser pass found one 下一台 / 上一台 press sometimes advancing twice, because the 6.4s autoplay timer could move the same index in the same moment. On a phone the sticky filter, wishlist heart, chat pill, and booking bar also covered the price and the LINE button.
