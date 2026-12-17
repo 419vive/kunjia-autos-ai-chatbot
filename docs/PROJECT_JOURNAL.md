@@ -14,6 +14,28 @@
 
 ---
 
+## 2026-12-17 — Runway showroom stage and desktop photo lens
+
+**Decision:** Showroom depth stays in CSS (perspective floor, reflection, a short scale-in when a car arrives). `prefers-reduced-motion` turns those animations off. The desktop lens (`hover` + fine pointer + width ≥ 1024px) reveals `detailPhoto`, the next distinct URL already stored in `photoUrls`. No second photo means no lens. Nothing is generated.
+
+---
+
+## 2026-12-17 — Homepage 展車跑道 uses live inventory
+
+**Context:** Add a phone-first “car runway” on the public homepage. Cars slide onto a stage one at a time, with year / mileage / price / selling points and a per-car LINE button. Review branch only — do not merge or deploy.
+
+**Findings:**
+- This repo is the live site. `https://claude-code-remote-production.up.railway.app` is the default `BASE_URL` (SEO, LINE Flex, image proxy) and the public homepage.
+- Inventory is the MySQL `vehicles` table, filled by the 8891 sync (shop id 1726). The homepage already reads it with `trpc.vehicle.list` → `getAllVehicles()` (available only). A read-only GET of that public procedure returned 8 in-stock cars (Yaris Cross, RAV4, CR-V, Custin, Carnival, Tucson, Tiguan, X1).
+- LINE account already in `shared/shopConfig.ts`: `SHOP_LINE_ID = "@825oftez"`. Existing buttons use `https://page.line.me/825oftez?openQrCodeReader=false&msg=`.
+- Listing photos are 8891 garage shots (3/4 front, other cars and a watermark in frame), not transparent side views. `rembg` is not installed here. Automatic background removal on these frames is a poor fit (it would keep the car behind, and a baked PNG would go stale on the next sync).
+
+**Decision:** The runway maps that same `vehicle.list` result, newest `createdAt` first, cap 8. No sample cars. Photos use a soft radial mask and shadow; `RUNWAY_CUTOUTS` is an optional override. LINE prefill reuses the existing `msg=` link and includes the car name and site id. Selling points come from `features` / `description`, dropping date and mileage scraps the scraper leaves in the subtitle.
+
+**Artifacts:** `shared/carRunway.ts`, `client/src/components/CarRunway.tsx`, `server/carRunway.test.ts`, README section「展車跑道」.
+
+---
+
 ## 2026-08-28 — Megan bug report: vehicle page text was navy-on-navy (contrast 1.03:1)
 
 **Context:**

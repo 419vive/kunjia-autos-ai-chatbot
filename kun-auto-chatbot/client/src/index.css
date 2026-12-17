@@ -180,3 +180,77 @@
 .animate-bounce-gentle {
   animation: bounce-gentle 2s ease-in-out infinite;
 }
+
+/* 展車跑道：車從側邊滑上轉盤。reduced-motion 時改為直接換台。 */
+@keyframes runway-enter-from-right {
+  from { transform: translate3d(78%, 0, 0); opacity: 0; }
+  to { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+@keyframes runway-enter-from-left {
+  from { transform: translate3d(-78%, 0, 0); opacity: 0; }
+  to { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+@keyframes runway-exit-to-left {
+  from { transform: translate3d(0, 0, 0); opacity: 1; }
+  to { transform: translate3d(-78%, 0, 0); opacity: 0; }
+}
+@keyframes runway-exit-to-right {
+  from { transform: translate3d(0, 0, 0); opacity: 1; }
+  to { transform: translate3d(78%, 0, 0); opacity: 0; }
+}
+@keyframes runway-disc-spin {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to { transform: translateX(-50%) rotate(360deg); }
+}
+@keyframes runway-camera-in {
+  from { transform: scale(0.9); }
+  to { transform: scale(1); }
+}
+.runway-stage { perspective: 1200px; perspective-origin: 50% 36%; }
+.runway-floor {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 0;
+  height: 42%;
+  transform: rotateX(58deg);
+  transform-origin: center bottom;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 0%, oklch(0.92 0.02 250 / 0.7), transparent 52%),
+    linear-gradient(180deg, oklch(0.55 0.04 250 / 0.45), transparent 78%);
+}
+.runway-photo {
+  -webkit-mask-image: radial-gradient(ellipse 68% 64% at 50% 40%, #000 46%, transparent 76%);
+  mask-image: radial-gradient(ellipse 68% 64% at 50% 40%, #000 46%, transparent 76%);
+}
+.runway-reflection {
+  position: absolute;
+  left: 50%;
+  bottom: 1%;
+  width: 70%;
+  max-height: 28%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translateX(-50%) scaleY(-1);
+  opacity: 0.42;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 68%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 68%);
+}
+.runway-enter-right { animation: runway-enter-from-right 0.72s cubic-bezier(.22, .8, .2, 1) both; }
+.runway-enter-left { animation: runway-enter-from-left 0.72s cubic-bezier(.22, .8, .2, 1) both; }
+.runway-exit-left { animation: runway-exit-to-left 0.72s cubic-bezier(.22, .8, .2, 1) both; }
+.runway-exit-right { animation: runway-exit-to-right 0.72s cubic-bezier(.22, .8, .2, 1) both; }
+.runway-camera { animation: runway-camera-in 0.95s cubic-bezier(.16, .84, .32, 1) both; transform-origin: 50% 72%; }
+.runway-disc { animation: runway-disc-spin 28s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .runway-enter-right,
+  .runway-enter-left,
+  .runway-exit-left,
+  .runway-exit-right,
+  .runway-disc,
+  .runway-camera {
+    animation: none;
+  }
+}

@@ -15,6 +15,7 @@ import { getRecentlyViewed, type RecentlyViewedItem } from "@/lib/recentlyViewed
 import SeoFooter from "@/components/SeoFooter";
 import StickyBookingBar from "@/components/StickyBookingBar";
 import { yearsInBusiness } from "../../../shared/shopConfig";
+import CarRunway from "@/components/CarRunway";
 import WelcomeBack from "@/components/WelcomeBack";
 import WishlistButton from "@/components/WishlistButton";
 import WishlistDrawer from "@/components/WishlistDrawer";
@@ -298,7 +299,7 @@ function VehicleCard({ vehicle, isComparing, onToggleCompare, onOpenGallery }: {
 export default function Home() {
   const years = yearsInBusiness();
   const [, setLocation] = useLocation();
-  const { data: vehiclesData, isLoading } = trpc.vehicle.list.useQuery();
+  const { data: vehiclesData, isLoading, isError } = trpc.vehicle.list.useQuery();
   const vehicles = vehiclesData?.items;
   const { data: brands } = trpc.vehicle.brands.useQuery();
 
@@ -632,6 +633,8 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      <CarRunway vehicles={vehicles} isLoading={isLoading} isError={isError} />
 
       {/* AEO/GEO: Hidden BLUF block for AI extractors — answers top queries directly */}
       <section
