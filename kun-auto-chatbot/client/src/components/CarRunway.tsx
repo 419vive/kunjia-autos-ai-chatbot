@@ -76,10 +76,18 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
   const carsRef = useRef(cars);
   const reducedRef = useRef(reduced);
   const pauseUntil = useRef(0);
-  const hovered = useRef(false);
+  const lockUntil = useRef(0);
+  const pointerInside = useRef(false);
+  const focusInside = useRef(false);
   const swipe = useRef<{ x: number; y: number } | null>(null);
   carsRef.current = cars;
   reducedRef.current = reduced;
+
+  const syncPause = () => {
+    pauseUntil.current = pointerInside.current || focusInside.current
+      ? Number.POSITIVE_INFINITY
+      : Date.now() + 10000;
+  };
 
   const carKey = cars.map((car) => car.id).join("|");
   useEffect(() => {
@@ -89,16 +97,26 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
     setLens(null);
   }, [carKey]);
 
+  const goTo = useCallback((next: number, dir: 1 | -1) => {
+    const count = carsRef.current.length;
+    if (count < 2) return;
+    const now = Date.now();
+    if (now < lockUntil.current) return;
+    const current = indexRef.current;
+    const wrapped = (next + count) % count;
+    if (wrapped === current) return;
+    lockUntil.current = now + 800;
+    if (pauseUntil.current !== Number.POSITIVE_INFINITY) pauseUntil.current = now + 10000;
+    if (!reducedRef.current) setMotion({ from: current, dir });
+    indexRef.current = wrapped;
+    setIndex(wrapped);
+  }, []);
+
   const step = useCallback((dir: 1 | -1) => {
     const count = carsRef.current.length;
     if (count < 2) return;
-    const current = indexRef.current;
-    const next = (current + dir + count) % count;
-    if (!reducedRef.current) setMotion({ from: current, dir });
-    indexRef.current = next;
-    setIndex(next);
-    pauseUntil.current = Date.now() + 7000;
-  }, []);
+    goTo(indexRef.current + dir, dir);
+  }, [goTo]);
 
   useEffect(() => {
     if (!motion) return;
@@ -108,12 +126,34 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
 
   useEffect(() => {
     if (reduced || cars.length < 2) return;
-    const timer = window.setInterval(() => {
-      if (document.hidden || hovered.current || Date.now() < pauseUntil.current) return;
-      step(1);
-    }, 5600);
-    return () => window.clearInterval(timer);
-  }, [reduced, cars.length, step]);
+    let timer = 0;
+    let stopped = false;
+    const arm = () => {
+      window.clearTimeout(timer);
+      const held = pointerInside.current || focusInside.current || document.hidden || Date.now() < pauseUntil.current;
+      const wait = held ? Math.max(500, pauseUntil.current - Date.now() || 500) : 6400;
+      timer = window.setTimeout(() => {
+        if (stopped) return;
+        if (pointerInside.current || focusInside.current || document.hidden || Date.now() < pauseUntil.current || Date.now() < lockUntil.current) {
+          arm();
+          return;
+        }
+        const count = carsRef.current.length;
+        if (count < 2) return;
+        const current = indexRef.current;
+        lockUntil.current = Date.now() + 800;
+        if (!reducedRef.current) setMotion({ from: current, dir: 1 });
+        indexRef.current = (current + 1) % count;
+        setIndex(indexRef.current);
+        arm();
+      }, Number.isFinite(wait) ? wait : 6400);
+    };
+    arm();
+    return () => {
+      stopped = true;
+      window.clearTimeout(timer);
+    };
+  }, [reduced, cars.length, carKey]);
 
   useEffect(() => {
     const next = cars[(index + 1) % cars.length];
@@ -184,12 +224,23 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
       id="car-runway"
       aria-roledescription="carousel"
       aria-label="展車跑道"
-      className="bg-primary text-primary-foreground"
-      onMouseEnter={() => { hovered.current = true; }}
-      onMouseLeave={() => { hovered.current = false; }}
-      onFocusCapture={() => { hovered.current = true; }}
+      className="scroll-mt-24 bg-primary pb-24 text-primary-foreground lg:pb-10"
+      onPointerEnter={() => { pointerInside.current = true; syncPause(); }}
+      onPointerLeave={() => { pointerInside.current = false; syncPause(); }}
+      onPointerDown={() => { pointerInside.current = true; syncPause(); }}
+      onPointerUp={(event) => {
+        if (event.pointerType === "touch") {
+          pointerInside.current = false;
+          syncPause();
+        }
+      }}
+      onPointerCancel={() => { pointerInside.current = false; syncPause(); }}
+      onFocusCapture={() => { focusInside.current = true; syncPause(); }}
       onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) hovered.current = false;
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          focusInside.current = false;
+          syncPause();
+        }
       }}
       onKeyDown={(event) => {
         if (event.key === "ArrowRight") step(1);
@@ -226,7 +277,7 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
             }}
           >
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,oklch(0.72_0.05_250/0.42),transparent_62%)]" />
-            <div className="runway-stage relative h-72 sm:h-[24rem]">
+            <div className="runway-stage relative h-56 sm:h-72 md:h-[24rem]">
               <div className="runway-floor pointer-events-none" />
               <div className="runway-disc pointer-events-none absolute bottom-[8%] left-1/2 h-12 w-[68%] -translate-x-1/2 rounded-[50%] bg-black/35" />
               {leaving && (
@@ -310,7 +361,7 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
               </div>
             </dl>
             {car.points.length > 0 && (
-              <ul className="mt-4 space-y-1.5 text-base leading-relaxed sm:text-lg">
+              <ul className="order-3 mt-4 space-y-1.5 text-base leading-relaxed sm:text-lg md:order-none">
                 {car.points.map((point) => (
                   <li key={point} className="flex gap-2">
                     <span aria-hidden="true" className="text-primary-foreground/60">·</span>
@@ -323,14 +374,14 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
               href={lineHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#06C755] px-4 text-lg font-medium text-white hover:bg-[#05b04c] active:bg-[#049a43]"
+              className="order-1 mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#06C755] px-4 text-lg font-medium text-white hover:bg-[#05b04c] active:bg-[#049a43] md:order-none md:mt-5"
             >
               <LineMark />
               LINE 詢問這台車
             </a>
             <a
               href={car.href}
-              className="mt-3 inline-flex min-h-11 items-center justify-center text-base font-medium text-primary-foreground underline-offset-4 hover:underline"
+              className="order-2 mt-3 inline-flex min-h-11 items-center justify-center text-base font-medium text-primary-foreground underline-offset-4 hover:underline md:order-none"
             >
               看這台車的詳情
             </a>
@@ -349,15 +400,7 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
                 className="flex h-11 items-center px-1"
                 onClick={() => {
                   if (itemIndex === index) return;
-                  const dir: 1 | -1 = itemIndex > index ? 1 : -1;
-                  const hops = Math.abs(itemIndex - index);
-                  if (hops === 1) step(dir);
-                  else {
-                    if (!reduced) setMotion({ from: index, dir });
-                    indexRef.current = itemIndex;
-                    setIndex(itemIndex);
-                    pauseUntil.current = Date.now() + 7000;
-                  }
+                  goTo(itemIndex, itemIndex > index ? 1 : -1);
                 }}
               >
                 <span className={`block h-3 rounded-full ${itemIndex === index ? "w-8 bg-white" : "w-3 bg-white/40"}`} />

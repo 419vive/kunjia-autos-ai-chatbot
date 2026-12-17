@@ -7,6 +7,7 @@
 - Public `vehicle.list` returned 8 in-stock cars. LINE is `@825oftez` (`SHOP_LINE_ID`).
 - Runway reads that same list, newest first, max 8. No placeholder cars.
 - Photos stay the 8891 listing shots, with a CSS showroom floor and a desktop lens that uses the car's second listing photo only when one exists.
+- Arrow presses lock for 800ms so autoplay cannot skip a car. On a phone the LINE button sits above the points so it clears the booking bar.
 
 **Next step:** Owner reviews the PR. Do not merge or deploy until they say so. They do not need to type car data; the 8891 sync already feeds the runway. A transparent side PNG is optional via `RUNWAY_CUTOUTS`.
 
