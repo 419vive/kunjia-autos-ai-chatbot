@@ -29,6 +29,7 @@ import "../home-premium.css";
 const FullscreenGallery = lazy(() => import("@/components/FullscreenGallery"));
 
 function VehicleCard({ vehicle, index = 0, isComparing, onToggleCompare, onOpenGallery }: { vehicle: any; index?: number; isComparing: boolean; onToggleCompare: () => void; onOpenGallery?: (photos: string[], index: number, alt: string) => void }) {
+  const revealRef = useHomeReveal<HTMLDivElement>();
   const [, setLocation] = useLocation();
   const photos = useMemo(() => {
     if (!vehicle.photoUrls) return [];
@@ -86,7 +87,7 @@ function VehicleCard({ vehicle, index = 0, isComparing, onToggleCompare, onOpenG
   };
 
   return (
-    <Card className="stock-card group overflow-hidden" style={{ ["--i" as string]: index }}>
+    <Card ref={revealRef} className="stock-card group overflow-hidden" style={{ ["--i" as string]: index }}>
       <div className="card-lift">
       <div
         className="photo-frame relative aspect-[4/3] overflow-hidden bg-[var(--sand)]"
@@ -403,14 +404,19 @@ export default function Home() {
   const stageRef = useRef<HTMLDivElement>(null);
   const brandRowRef = useRef<HTMLDivElement>(null);
   const [pill, setPill] = useState({ x: 0, w: 0 });
-  const stockRef = useHomeReveal<HTMLDivElement>();
   const stockTitleRef = useHomeReveal<HTMLHeadingElement>();
 
   useLayoutEffect(() => {
     const node = stageRef.current;
     if (!node) return;
-    const id = requestAnimationFrame(() => node.classList.add("is-booted"));
-    return () => cancelAnimationFrame(id);
+    document.documentElement.classList.add("js-reveal");
+    const boot = () => node.classList.add("is-booted");
+    const id = requestAnimationFrame(boot);
+    const timer = window.setTimeout(boot, 2500);
+    return () => {
+      cancelAnimationFrame(id);
+      window.clearTimeout(timer);
+    };
   }, []);
 
   useLayoutEffect(() => {
@@ -692,7 +698,7 @@ export default function Home() {
             </Button>
           </div>
         ) : (
-          <div ref={stockRef} className="stock-grid">
+          <div className="stock-grid">
             {sortedVehicles.map((v, index) => (
               <VehicleCard key={v.id} vehicle={v} index={index} isComparing={compare.has(v.id)} onToggleCompare={() => compare.toggle(v.id)} onOpenGallery={openGallery} />
             ))}
