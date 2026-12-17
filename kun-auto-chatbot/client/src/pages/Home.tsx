@@ -15,6 +15,7 @@ import { getRecentlyViewed, type RecentlyViewedItem } from "@/lib/recentlyViewed
 import SeoFooter from "@/components/SeoFooter";
 import StickyBookingBar from "@/components/StickyBookingBar";
 import { yearsInBusiness } from "../../../shared/shopConfig";
+import CarRunway from "@/components/CarRunway";
 import WelcomeBack from "@/components/WelcomeBack";
 import WishlistButton from "@/components/WishlistButton";
 import WishlistDrawer from "@/components/WishlistDrawer";
@@ -298,7 +299,7 @@ function VehicleCard({ vehicle, isComparing, onToggleCompare, onOpenGallery }: {
 export default function Home() {
   const years = yearsInBusiness();
   const [, setLocation] = useLocation();
-  const { data: vehiclesData, isLoading } = trpc.vehicle.list.useQuery();
+  const { data: vehiclesData, isLoading, isError } = trpc.vehicle.list.useQuery();
   const vehicles = vehiclesData?.items;
   const { data: brands } = trpc.vehicle.brands.useQuery();
 
@@ -633,6 +634,8 @@ export default function Home() {
         </div>
       </div>
 
+      <CarRunway vehicles={vehicles} isLoading={isLoading} isError={isError} />
+
       {/* AEO/GEO: Hidden BLUF block for AI extractors — answers top queries directly */}
       <section
         className="sr-only"
@@ -838,9 +841,9 @@ export default function Home() {
       <WishlistDrawer />
 
       {/* Floating Chat Button with Tooltip */}
-      <div className="fixed bottom-20 md:bottom-6 right-6 z-50 flex items-center gap-3">
+      <div className="home-chat-float fixed bottom-20 md:bottom-6 right-6 z-50 flex items-center gap-3">
         {!chatOpen && (
-          <div className="rounded-full bg-primary/90 px-4 py-2 text-sm font-medium text-primary-foreground shadow-lg backdrop-blur-sm">
+          <div className="home-chat-label rounded-full bg-primary/90 px-4 py-2 text-sm font-medium text-primary-foreground shadow-lg backdrop-blur-sm">
             <span>有問題？阿家線上回答你</span>
             <div className="absolute -right-1.5 top-1/2 -translate-y-1/2 h-3 w-3 rotate-45 bg-primary/90" />
           </div>

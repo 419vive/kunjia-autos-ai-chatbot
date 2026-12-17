@@ -14,6 +14,48 @@
 
 ---
 
+## 2026-12-17 — Runway floor and phone overlap
+
+**Decision:** The flipped listing photo is gone. The stage keeps one soft ellipse of light and shadow, with no rotated floor plane. On a phone, while the runway is on screen, the chat sentence hides and the chat button and heart sit on the photo; the spec column is inset so the price and LINE button stay clear of those controls. The lens uses an interior photo only when that photo’s URL already says so. These 8891 URLs are not labeled, so the lens stays on the next real photo.
+
+---
+
+## 2026-12-17 — Runway review fixes
+
+**Decision:** A missing or zero price stays 「售價未提供」. A cutout that fails to load falls back to the listing photo. Phones do not preload the second photo, and no runway image loads until the section is near the viewport. The optional rembg script only writes inside `client/public/runway`.
+
+---
+
+## 2026-12-17 — Runway arrows no longer race autoplay
+
+**Context:** A browser pass found one 下一台 / 上一台 press sometimes advancing twice, because the 6.4s autoplay timer could move the same index in the same moment. On a phone the sticky filter, wishlist heart, chat pill, and booking bar also covered the price and the LINE button.
+
+**Decision:** A manual move locks the index for 800ms, and pointer or focus inside the section holds autoplay until 10 seconds after the visitor leaves. On small screens the LINE button sits above the selling points so it clears the booking bar; desktop order is unchanged. The fixed heart and chat pill still cross the lower selling points as the page scrolls. Those controls belong to the rest of the homepage. If a refetch returns fewer cars than the current index, the index is clamped in the same render so the page does not read past the list.
+
+---
+
+## 2026-12-17 — Runway showroom stage and desktop photo lens
+
+**Decision:** Showroom depth stays in CSS (perspective floor, reflection, a short scale-in when a car arrives). `prefers-reduced-motion` turns those animations off. The desktop lens (`hover` + fine pointer + width ≥ 1024px) reveals `detailPhoto`, the next distinct URL already stored in `photoUrls`. No second photo means no lens. Nothing is generated.
+
+---
+
+## 2026-12-17 — Homepage 展車跑道 uses live inventory
+
+**Context:** Add a phone-first “car runway” on the public homepage. Cars slide onto a stage one at a time, with year / mileage / price / selling points and a per-car LINE button. Review branch only — do not merge or deploy.
+
+**Findings:**
+- This repo is the live site. `https://claude-code-remote-production.up.railway.app` is the default `BASE_URL` (SEO, LINE Flex, image proxy) and the public homepage.
+- Inventory is the MySQL `vehicles` table, filled by the 8891 sync (shop id 1726). The homepage already reads it with `trpc.vehicle.list` → `getAllVehicles()` (available only). A read-only GET of that public procedure returned 8 in-stock cars (Yaris Cross, RAV4, CR-V, Custin, Carnival, Tucson, Tiguan, X1).
+- LINE account already in `shared/shopConfig.ts`: `SHOP_LINE_ID = "@825oftez"`. Existing buttons use `https://page.line.me/825oftez?openQrCodeReader=false&msg=`.
+- Listing photos are 8891 garage shots (3/4 front, other cars and a watermark in frame), not transparent side views. `rembg` is not installed here. Automatic background removal on these frames is a poor fit (it would keep the car behind, and a baked PNG would go stale on the next sync).
+
+**Decision:** The runway maps that same `vehicle.list` result, newest `createdAt` first, cap 8. No sample cars. Photos use a soft radial mask and shadow; `RUNWAY_CUTOUTS` is an optional override. LINE prefill reuses the existing `msg=` link and includes the car name and site id. Selling points come from `features` / `description`, dropping date and mileage scraps the scraper leaves in the subtitle.
+
+**Artifacts:** `shared/carRunway.ts`, `client/src/components/CarRunway.tsx`, `server/carRunway.test.ts`, README section「展車跑道」.
+
+---
+
 ## 2026-08-28 — Megan bug report: vehicle page text was navy-on-navy (contrast 1.03:1)
 
 **Context:**
