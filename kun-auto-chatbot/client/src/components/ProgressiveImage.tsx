@@ -13,6 +13,7 @@ export function ProgressiveImage({
   containerClassName,
   aspectRatio = "16/10",
   fallback,
+  onLoad,
 }: {
   src: string;
   alt: string;
@@ -20,6 +21,7 @@ export function ProgressiveImage({
   containerClassName?: string;
   aspectRatio?: string;
   fallback?: React.ReactNode;
+  onLoad?: (img: HTMLImageElement) => void;
 }) {
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState(false);
@@ -33,8 +35,9 @@ export function ProgressiveImage({
     // Check if the image is already cached by the browser
     if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
       setLoaded(true);
+      onLoad?.(imgRef.current);
     }
-  }, [src]);
+  }, [src, onLoad]);
 
   if (error && fallback) {
     return <>{fallback}</>;
@@ -60,7 +63,10 @@ export function ProgressiveImage({
         alt={alt}
         loading="lazy"
         decoding="async"
-        onLoad={() => setLoaded(true)}
+        onLoad={(event) => {
+          setLoaded(true);
+          onLoad?.(event.currentTarget);
+        }}
         onError={() => setError(true)}
         className={cn(
           "h-full w-full object-cover transition-opacity duration-500",

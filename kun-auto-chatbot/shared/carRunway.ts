@@ -2,8 +2,8 @@
  * 展車跑道 — 資料只來自現有在售庫存（vehicles 表 / vehicle.list）。
  * 跟首頁「在售車輛」同一個查詢。不要在這裡寫死車款、售價或配備。
  *
- * 照片：預設用庫存第一張實拍，舞台上做柔邊。若某台已有透明去背圖，
- * 在 RUNWAY_CUTOUTS 加一行（key 用網站車輛 id）。沒有就維持柔邊，不會壞。
+ * 照片：預設用庫存第一張實拍。寬幅標題圖會在畫面上改用後面的實拍。
+ * 若某台已有透明去背圖，在 RUNWAY_CUTOUTS 加一行（key 用網站車輛 id）。
  */
 import { SHOP_LINE_ID } from "./shopConfig";
 
@@ -47,6 +47,8 @@ export type RunwayCar = {
   mileage: string;
   price: string;
   points: string[];
+  /** Listing photos, in the order they were stored. */
+  photos: string[];
   /** First listing photo, or a cutout when one is configured. */
   photo: string;
   /**
@@ -157,6 +159,7 @@ function toRunwayCar(
     mileage: (vehicle.mileage ?? "").trim() || "里程未提供",
     price: runwayPrice(vehicle),
     points: collectPoints(vehicle),
+    photos,
     photo,
     detailPhoto: pickDetailPhoto(photos, photo),
     cutout: Boolean(cutoutPhoto),

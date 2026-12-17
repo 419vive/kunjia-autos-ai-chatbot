@@ -1,16 +1,17 @@
 /**
  * 展車跑道 — cars from the same vehicle.list query as the homepage grid.
- * Listing photos are garage shots, so they sit on the stage with a soft
- * vignette. A transparent PNG (RUNWAY_CUTOUTS) skips the vignette.
+ * The stage is a light gray floor with a soft shadow. A wide title card
+ * steps aside when a later listing photo exists. A transparent PNG
+ * (RUNWAY_CUTOUTS) is shown as-is.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useListingCover } from "@/lib/useListingCover";
 import { useRunwayFloatClearance } from "./useRunwayFloatClearance";
 import { Car, ChevronLeft, ChevronRight } from "lucide-react";
 import {
   SHOP_LINE_PAGE,
   lineInquiryUrl,
   resolveRunwayCars,
-  type RunwayCar,
   type RunwaySourceVehicle,
 } from "../../../shared/carRunway";
 
@@ -40,13 +41,13 @@ function LineMark() {
   );
 }
 
-function StagePhoto({ car, className }: { car: RunwayCar; className: string }) {
-  const [src, setSrc] = useState(car.photo);
-  useEffect(() => setSrc(car.photo), [car.photo]);
+function StagePhoto({ src, alt, className, fallbackSrc, onLoad }: { src: string; alt: string; className: string; fallbackSrc: string; onLoad?: (img: HTMLImageElement) => void }) {
+  const [current, setCurrent] = useState(src);
+  useEffect(() => setCurrent(src), [src]);
 
-  if (!src) {
+  if (!current) {
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-primary-foreground/70">
+      <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-muted-foreground">
         <Car className="h-16 w-16" />
         <span className="text-base">照片載入不到</span>
       </div>
@@ -55,15 +56,13 @@ function StagePhoto({ car, className }: { car: RunwayCar; className: string }) {
 
   return (
     <img
-      src={src}
-      alt={`${car.name} ${car.year}`}
+      src={current}
+      alt={alt}
       draggable={false}
       decoding="async"
       loading="lazy"
-      onError={() => {
-        const listing = car.cutout ? car.detailPhoto : "";
-        setSrc(listing && listing !== src ? listing : "");
-      }}
+      onLoad={(event) => onLoad?.(event.currentTarget)}
+      onError={() => setCurrent(fallbackSrc && fallbackSrc !== current ? fallbackSrc : "")}
       className={className}
     />
   );
@@ -76,6 +75,8 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
   const lensFrame = useRef(0);
   const cars = useMemo(() => (isLoading ? [] : resolveRunwayCars(vehicles)), [isLoading, vehicles]);
   const [index, setIndex] = useState(0);
+  const coverCar = cars[Math.min(index, Math.max(cars.length - 1, 0))];
+  const cover = useListingCover(coverCar && !coverCar.cutout ? coverCar.photos : []);
   const [motion, setMotion] = useState<{ from: number; dir: 1 | -1 } | null>(null);
   const indexRef = useRef(0);
   const carsRef = useRef(cars);
@@ -195,10 +196,10 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
 
   if (isLoading) {
     return (
-      <section id="car-runway" aria-label="展車跑道" className="bg-primary text-primary-foreground">
-        <div className="container py-6 md:py-10">
-          <div className="h-8 w-40 rounded-lg bg-white/15" />
-          <div className="mt-4 h-72 rounded-lg bg-white/10 sm:h-96" />
+      <section id="car-runway" aria-label="展車跑道" className="border-b bg-background text-foreground">
+        <div className="container py-8 md:py-12">
+          <div className="h-8 w-40 rounded-lg bg-muted" />
+          <div className="mt-4 h-72 rounded-lg bg-muted sm:h-96" />
         </div>
       </section>
     );
@@ -206,10 +207,10 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
 
   if (cars.length === 0) {
     return (
-      <section id="car-runway" aria-label="展車跑道" className="bg-primary text-primary-foreground">
-        <div className="container py-8 md:py-10">
-          <h2 className="text-2xl font-semibold tracking-tight">展車跑道</h2>
-          <p className="mt-3 max-w-xl text-lg leading-relaxed text-primary-foreground/80">
+      <section id="car-runway" aria-label="展車跑道" className="border-b bg-background text-foreground">
+        <div className="container py-10 md:py-14">
+          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">展車跑道</h2>
+          <p className="mt-3 max-w-xl text-lg leading-relaxed text-muted-foreground">
             {isError
               ? "在售車輛暫時讀不到。請稍後再看，或直接 LINE 問我們。"
               : "目前沒有在售車輛。庫存同步進來後，會自動排上這座舞台。"}
@@ -242,10 +243,11 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
     if (phase === "in") return motion.dir > 0 ? "runway-enter-right" : "runway-enter-left";
     return motion.dir > 0 ? "runway-exit-left" : "runway-exit-right";
   };
-  const frameClass = (item: RunwayCar) =>
-    item.cutout
-      ? "max-h-full max-w-[92%] object-contain drop-shadow-[0_18px_16px_rgba(0,0,0,0.45)]"
-      : "runway-photo max-h-full max-w-[92%] object-contain drop-shadow-[0_28px_18px_rgba(0,0,0,0.55)]";
+  const stageSrc = car.cutout ? car.photo : (cover.src || car.photo);
+  const lensSrc = (car.detailPhoto && car.detailPhoto !== stageSrc)
+    ? car.detailPhoto
+    : (car.photos.slice(Math.max(car.photos.indexOf(stageSrc), 0) + 1).find((url) => url && url !== stageSrc) ?? "");
+  const frameClass = "h-full w-full object-cover object-center";
 
   return (
     <section
@@ -253,7 +255,7 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
       ref={rootRef}
       aria-roledescription="carousel"
       aria-label="展車跑道"
-      className="scroll-mt-24 bg-primary pb-24 text-primary-foreground lg:pb-10"
+      className="scroll-mt-24 border-b bg-background pb-24 text-foreground lg:pb-16"
       onPointerEnter={() => { pointerInside.current = true; syncPause(); }}
       onPointerLeave={() => { pointerInside.current = false; syncPause(); }}
       onPointerDown={() => { pointerInside.current = true; syncPause(); }}
@@ -276,20 +278,20 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
         if (event.key === "ArrowLeft") step(-1);
       }}
     >
-      <div className="container py-6 md:py-10">
-        <div className="mb-4 flex items-end justify-between gap-3">
+      <div className="container py-8 md:py-14">
+        <div className="mb-6 flex items-end justify-between gap-4">
           <div>
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">展車跑道</h2>
-            <p className="mt-1 text-base text-primary-foreground/75 sm:text-lg">一台一台看，規格在旁邊</p>
+            <p className="mt-2 text-base text-muted-foreground sm:text-lg">一台一台看，規格在旁邊</p>
           </div>
-          <p className="shrink-0 text-lg font-medium tabular-nums text-primary-foreground/80">
+          <p className="shrink-0 text-lg font-medium tabular-nums text-muted-foreground">
             {activeIndex + 1} / {cars.length}
           </p>
         </div>
 
-        <div className="grid items-stretch gap-4 md:grid-cols-[minmax(0,1.35fr)_minmax(16rem,0.8fr)] md:gap-8">
+        <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1.5fr)_minmax(17rem,0.7fr)] md:gap-12">
           <div
-            className="relative overflow-hidden rounded-lg bg-black/25"
+            className="relative overflow-hidden rounded-[10px] bg-secondary"
             onTouchStart={(event) => {
               const touch = event.changedTouches[0];
               swipe.current = { x: touch.clientX, y: touch.clientY };
@@ -305,19 +307,18 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
               step(dx < 0 ? 1 : -1);
             }}
           >
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,oklch(0.62_0.04_250/0.28),transparent_68%)]" />
-            <div className="runway-stage relative h-44 sm:h-72 md:h-[24rem]">
+            <div className="runway-stage relative h-72 sm:h-96 md:h-[32rem]">
               <div className="runway-floor pointer-events-none" />
               {leaving && (
-                <div className={`pointer-events-none absolute inset-x-2 bottom-16 top-1 flex items-end justify-center ${motionClass("out")}`}>
-                  <StagePhoto car={leaving} className={frameClass(leaving)} />
+                <div className={`pointer-events-none absolute inset-0 ${motionClass("out")}`}>
+                  <StagePhoto src={leaving.photo} alt="" fallbackSrc="" className={frameClass} />
                 </div>
               )}
               <div
                 key={car.id}
                 className="runway-camera absolute inset-0"
                 onMouseMove={(event) => {
-                  if (!xrayOk || reduced || !car.detailPhoto) return;
+                  if (!xrayOk || reduced || !lensSrc) return;
                   const rect = event.currentTarget.getBoundingClientRect();
                   const x = event.clientX - rect.left;
                   const y = event.clientY - rect.top;
@@ -326,20 +327,26 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
                 }}
                 onMouseLeave={() => setLens(null)}
               >
-                <div className={`pointer-events-none absolute inset-x-2 bottom-10 top-1 flex items-end justify-center ${motionClass("in")}`}>
-                  <StagePhoto car={car} className={frameClass(car)} />
+                <div className={`pointer-events-none absolute inset-0 ${motionClass("in")}`}>
+                  <StagePhoto
+                    src={stageSrc}
+                    alt={`${car.name} ${car.year}`}
+                    fallbackSrc={car.cutout ? car.detailPhoto : ""}
+                    onLoad={car.cutout ? undefined : cover.onLoad}
+                    className={frameClass}
+                  />
                 </div>
-                {xrayOk && !reduced && lens && car.detailPhoto && (
+                {xrayOk && !reduced && lens && lensSrc && (
                   <>
                     <img
-                      src={car.detailPhoto}
+                      src={lensSrc}
                       alt=""
                       loading="lazy"
-                      className="pointer-events-none absolute inset-0 z-20 h-full w-full object-contain"
+                      className="pointer-events-none absolute inset-0 z-20 h-full w-full object-cover object-center"
                       style={{ clipPath: `circle(4.75rem at ${lens.x}px ${lens.y}px)` }}
                     />
                     <div
-                      className="pointer-events-none absolute z-20 h-[9.5rem] w-[9.5rem] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/90 shadow-[0_8px_24px_rgba(0,0,0,0.35)]"
+                      className="pointer-events-none absolute z-20 h-[9.5rem] w-[9.5rem] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-foreground/80 shadow-[0_8px_24px_rgba(0,0,0,0.18)]"
                       style={{ left: lens.x, top: lens.y }}
                     />
                   </>
@@ -351,7 +358,7 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
                 <button
                   type="button"
                   onClick={() => step(-1)}
-                  className="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white hover:bg-black/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                  className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/90 text-foreground shadow-sm hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-foreground"
                   aria-label="上一台"
                 >
                   <ChevronLeft className="h-6 w-6" />
@@ -359,7 +366,7 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
                 <button
                   type="button"
                   onClick={() => step(1)}
-                  className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white hover:bg-black/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                  className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/90 text-foreground shadow-sm hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-foreground"
                   aria-label="下一台"
                 >
                   <ChevronRight className="h-6 w-6" />
@@ -368,29 +375,29 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
             )}
           </div>
 
-          <div data-runway-specs className="flex flex-col justify-center py-1 max-md:pl-14 max-md:pr-16 md:py-4">
-            <p aria-live="polite" className="text-2xl font-semibold leading-tight sm:text-3xl">
+          <div data-runway-specs className="flex flex-col justify-center py-2 md:py-6">
+            <p aria-live="polite" className="text-3xl font-semibold leading-tight sm:text-4xl">
               {car.name}
             </p>
-            <dl className="mt-4 space-y-2 text-lg">
-              <div className="flex items-baseline justify-between gap-4">
-                <dt className="text-primary-foreground/70">年份</dt>
+            <dl className="mt-6 space-y-3 text-lg">
+              <div className="flex items-baseline justify-between gap-6">
+                <dt className="text-muted-foreground">年份</dt>
                 <dd className="font-medium tabular-nums">{car.year}</dd>
               </div>
-              <div className="flex items-baseline justify-between gap-4">
-                <dt className="text-primary-foreground/70">里程</dt>
+              <div className="flex items-baseline justify-between gap-6">
+                <dt className="text-muted-foreground">里程</dt>
                 <dd className="font-medium tabular-nums">{car.mileage}</dd>
               </div>
-              <div className="flex items-baseline justify-between gap-4">
-                <dt className="text-primary-foreground/70">售價</dt>
-                <dd className="text-3xl font-bold tabular-nums leading-none">{car.price}</dd>
+              <div className="flex items-baseline justify-between gap-6 border-t border-border pt-4">
+                <dt className="text-muted-foreground">售價</dt>
+                <dd className="text-4xl font-bold tabular-nums leading-none">{car.price}</dd>
               </div>
             </dl>
             {car.points.length > 0 && (
               <ul className="order-3 mt-4 space-y-1.5 text-base leading-relaxed sm:text-lg md:order-none">
                 {car.points.map((point) => (
                   <li key={point} className="flex gap-2">
-                    <span aria-hidden="true" className="text-primary-foreground/60">·</span>
+                    <span aria-hidden="true" className="text-muted-foreground">·</span>
                     <span>{point}</span>
                   </li>
                 ))}
@@ -407,7 +414,7 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
             </a>
             <a
               href={car.href}
-              className="order-2 mt-3 inline-flex min-h-11 items-center justify-center text-base font-medium text-primary-foreground underline-offset-4 hover:underline md:order-none"
+              className="order-2 mt-3 inline-flex min-h-11 items-center justify-center text-base font-medium text-foreground underline-offset-4 hover:underline md:order-none"
             >
               看這台車的詳情
             </a>
@@ -429,14 +436,14 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
                   goTo(itemIndex, itemIndex > activeIndex ? 1 : -1);
                 }}
               >
-                <span className={`block h-3 rounded-full ${itemIndex === activeIndex ? "w-8 bg-white" : "w-3 bg-white/40"}`} />
+                <span className={`block h-2.5 rounded-full ${itemIndex === activeIndex ? "w-8 bg-foreground" : "w-2.5 bg-foreground/25"}`} />
               </button>
             ))}
           </div>
         )}
-        <p className="mt-3 text-center text-sm text-primary-foreground/60">左右滑動或按箭頭換下一台</p>
-        {xrayOk && !reduced && car.detailPhoto && (
-          <p className="mt-1 text-center text-sm text-primary-foreground/60">把滑鼠移到車上，圓窗會顯示這台車的另一張實拍</p>
+        <p className="mt-6 text-center text-sm text-muted-foreground">左右滑動或按箭頭換下一台</p>
+        {xrayOk && !reduced && lensSrc && (
+          <p className="mt-1 text-center text-sm text-muted-foreground">把滑鼠移到車上，圓窗會顯示這台車的另一張實拍</p>
         )}
       </div>
     </section>

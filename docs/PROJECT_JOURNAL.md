@@ -14,6 +14,14 @@
 
 ---
 
+## 2026-12-17 — Bright homepage, not yet live
+
+**Context:** The runway is on the live site, and the owner said the homepage looks pasted together. He chose a clean, bright, manufacturer-style page. This stays on a review branch until he says 上線.
+
+**Decision:** The homepage header, runway, and inventory cards are white and light gray, with navy only as the accent and LINE green only on LINE buttons. The runway photo fills a light stage; the dark vignette is gone. A listing photo is skipped as the cover only when it is a wide title card (width/height ≥ 1.7) and a later photo of the same car exists. Address and hours stay 高雄市三民區大順二路269號 and 每日 9:30–20:00.
+
+---
+
 ## 2026-12-17 — Runway floor and phone overlap
 
 **Decision:** The flipped listing photo is gone. The stage keeps one soft ellipse of light and shadow, with no rotated floor plane. On a phone, while the runway is on screen, the chat sentence hides and the chat button and heart sit on the photo; the spec column is inset so the price and LINE button stay clear of those controls. The lens uses an interior photo only when that photo’s URL already says so. These 8891 URLs are not labeled, so the lens stays on the next real photo.

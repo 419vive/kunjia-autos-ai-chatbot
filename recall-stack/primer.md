@@ -1,20 +1,17 @@
 # Primer
 
-**Active project:** 崑家汽車 homepage 展車跑道 (review PR only, not deployed).
+**Active project:** 崑家汽車 bright homepage. Review PR only. Do not merge or deploy until the owner says 上線.
 
 **Done this session:**
-- Confirmed the live site is `https://claude-code-remote-production.up.railway.app` (this repo).
-- Public `vehicle.list` returned 8 in-stock cars. LINE is `@825oftez` (`SHOP_LINE_ID`).
-- Runway reads that same list, newest first, max 8. No placeholder cars.
-- Photos stay the 8891 listing shots, with a CSS showroom floor and a desktop lens that uses the car's second listing photo only when one exists.
-- Arrow presses lock for 800ms so autoplay cannot skip a car. On a phone the LINE button sits above the points so it clears the booking bar.
-- The flipped floor photo is gone. The stage is a soft spotlight only. On a phone the chat button and heart sit on the photo, and the price stays visible. The lens prefers an interior URL only when the listing already marks one; these 8891 URLs are unlabeled, so it stays on the next real photo.
+- Live runway is on `https://claude-code-remote-production.up.railway.app` (main includes #118 and the type-check fix #116).
+- New branch restyles the homepage: white header with 崑家汽車, phone 0936-812-818, LINE @825oftez, light runway, calmer inventory cards.
+- Wide 8891 title cards (ratio ≥ 1.7) are skipped when a later real photo exists. Nothing is generated.
+- Address and hours are unchanged: 高雄市三民區大順二路269號, 每日 9:30–20:00.
 
-**Next step:** Owner reviews the PR. Do not merge or deploy until they say so. They do not need to type car data; the 8891 sync already feeds the runway. A transparent side PNG is optional via `RUNWAY_CUTOUTS`.
+**Next step:** Owner reviews the before/after screenshots. Deploy only after 上線.
 
-**Blockers:** None for review. Background removal is not automatic because listing photos include the garage and neighboring cars.
+**Blockers:** None for review.
 
 **Key knowledge:**
-- Inventory: MySQL `vehicles`, sync `server/sync8891.ts` shop `1726`, query `db.getAllVehicles` / `trpc.vehicle.list`.
-- Do not point a local server at production `DATABASE_URL` — startup runs `sync8891()`, which writes.
-- Do not invent prices or cars. Empty inventory stays empty.
+- Inventory: MySQL `vehicles`, `trpc.vehicle.list`. Do not point a local server at production `DATABASE_URL`.
+- Do not invent prices, cars, or badges. LINE green `#06C755` is only for LINE buttons.
