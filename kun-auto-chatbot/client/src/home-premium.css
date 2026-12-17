@@ -47,18 +47,18 @@
   pointer-events: none;
 }
 
-.home-stage .masthead,
-.home-stage .nav-item,
-.home-stage .cta-enter,
-.home-stage .hero-sub {
+html.js-reveal .home-stage:not(.is-booted) .masthead,
+html.js-reveal .home-stage:not(.is-booted) .nav-item,
+html.js-reveal .home-stage:not(.is-booted) .cta-enter,
+html.js-reveal .home-stage:not(.is-booted) .hero-sub {
   opacity: 0;
   transform: translate3d(0, 16px, 0);
 }
 
-.home-stage.is-booted .masthead,
-.home-stage.is-booted .nav-item,
-.home-stage.is-booted .cta-enter,
-.home-stage.is-booted .hero-sub {
+html.js-reveal .home-stage.is-booted .masthead,
+html.js-reveal .home-stage.is-booted .nav-item,
+html.js-reveal .home-stage.is-booted .cta-enter,
+html.js-reveal .home-stage.is-booted .hero-sub {
   opacity: 1;
   transform: none;
   transition:
@@ -66,13 +66,13 @@
     transform 500ms var(--ease-enter);
 }
 
-.home-stage.is-booted .masthead { transition-delay: 80ms; }
-.home-stage.is-booted .nav-item:nth-child(1) { transition-delay: 600ms; }
-.home-stage.is-booted .nav-item:nth-child(2) { transition-delay: 680ms; }
-.home-stage.is-booted .nav-item:nth-child(3) { transition-delay: 760ms; }
-.home-stage.is-booted .nav-item:nth-child(4) { transition-delay: 840ms; }
-.home-stage.is-booted .hero-sub { transition-delay: 480ms; }
-.home-stage.is-booted .cta-enter { transition-delay: 860ms; }
+html.js-reveal .home-stage.is-booted .masthead { transition-delay: 80ms; }
+html.js-reveal .home-stage.is-booted .nav-item:nth-child(1) { transition-delay: 600ms; }
+html.js-reveal .home-stage.is-booted .nav-item:nth-child(2) { transition-delay: 680ms; }
+html.js-reveal .home-stage.is-booted .nav-item:nth-child(3) { transition-delay: 760ms; }
+html.js-reveal .home-stage.is-booted .nav-item:nth-child(4) { transition-delay: 840ms; }
+html.js-reveal .home-stage.is-booted .hero-sub { transition-delay: 480ms; }
+html.js-reveal .home-stage.is-booted .cta-enter { transition-delay: 860ms; }
 
 .hero {
   display: grid;
@@ -86,17 +86,11 @@
   display: none;
 }
 
-/* Wishlist sits above the chat, on the right, so it never covers the hero links. */
+/* Both round buttons share the right edge. Desktop sits them in the page margin. */
 .home-stage .home-wishlist-float {
   left: auto;
   right: 1.5rem;
-  bottom: 9.25rem;
-}
-
-@media (min-width: 768px) {
-  .home-stage .home-wishlist-float {
-    bottom: 6rem;
-  }
+  bottom: 6rem;
 }
 
 .hero-copy {
@@ -117,16 +111,19 @@
 
 .hero-line > span {
   display: block;
+}
+
+html.js-reveal .home-stage:not(.is-booted) .hero-line > span {
   transform: translate3d(0, 110%, 0);
 }
 
-.home-stage.is-booted .hero-line > span {
+html.js-reveal .home-stage.is-booted .hero-line > span {
   transform: none;
   transition: transform 700ms var(--ease-enter);
 }
 
-.home-stage.is-booted .hero-line:nth-child(1) > span { transition-delay: 200ms; }
-.home-stage.is-booted .hero-line:nth-child(2) > span { transition-delay: 340ms; }
+html.js-reveal .home-stage.is-booted .hero-line:nth-child(1) > span { transition-delay: 200ms; }
+html.js-reveal .home-stage.is-booted .hero-line:nth-child(2) > span { transition-delay: 340ms; }
 
 .hero-sub {
   max-width: 36em;
@@ -153,11 +150,14 @@
   width: 100%;
   height: 124%;
   object-fit: cover;
-  clip-path: inset(0 100% 0 0);
   will-change: transform;
 }
 
-.home-stage.is-booted .hero-photo {
+html.js-reveal .home-stage:not(.is-booted) .hero-photo {
+  clip-path: inset(0 100% 0 0);
+}
+
+html.js-reveal .home-stage.is-booted .hero-photo {
   clip-path: inset(0 0 0 0);
   transition: clip-path 900ms var(--ease-enter);
   transition-delay: 120ms;
@@ -175,10 +175,13 @@
 
 .mask-heading > span {
   display: block;
+}
+
+html.js-reveal .home-stage .mask-heading:not(.is-in) > span {
   transform: translate3d(0, 110%, 0);
 }
 
-.mask-heading.is-in > span {
+html.js-reveal .home-stage .mask-heading.is-in > span {
   transform: none;
   transition: transform 700ms var(--ease-enter);
 }
@@ -245,14 +248,17 @@
   gap: 4px;
   padding: 24px;
   background: oklch(0.16 0.01 60 / 0.9);
+}
+
+html.js-reveal .accordion-caption {
   opacity: 0;
   transform: translate3d(0, 12px, 0);
   pointer-events: none;
 }
 
-.accordion-panel.is-open .accordion-caption,
-.accordion-panel:hover .accordion-caption,
-.accordion-panel:focus-within .accordion-caption {
+html.js-reveal .accordion-panel.is-open .accordion-caption,
+html.js-reveal .accordion-panel:hover .accordion-caption,
+html.js-reveal .accordion-panel:focus-within .accordion-caption {
   opacity: 1;
   transform: none;
   pointer-events: auto;
@@ -313,17 +319,19 @@
   border-radius: 2px;
   background: transparent;
   box-shadow: none;
+}
+
+html.js-reveal .home-stage .stock-card:not(.is-in) {
   opacity: 0;
   transform: translate3d(0, 28px, 0);
 }
 
-.home-stage .stock-grid.is-in .stock-card {
+html.js-reveal .home-stage .stock-card.is-in {
   opacity: 1;
   transform: none;
   transition:
     opacity 640ms var(--ease-enter),
     transform 640ms var(--ease-enter);
-  transition-delay: calc(var(--i, 0) * 70ms);
 }
 
 .home-stage .stock-card .card-lift {
@@ -373,6 +381,9 @@
   .stock-grid > :nth-child(2),
   .stock-grid > :nth-child(3) { grid-column: span 6; }
   .stock-grid > :nth-child(n + 4) { grid-column: span 4; }
+  html.js-reveal .home-stage .stock-card.is-in {
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
 }
 
 @media (max-width: 899px) {
@@ -382,19 +393,64 @@
   }
   .hero-photo-frame {
     order: -1;
-    min-height: 42vw;
+    min-height: 24vw;
     margin-right: 0;
   }
   .hero-title { font-size: clamp(2.5rem, 12vw, 3.4rem); }
-  .hero-copy { padding: 24px 16px 8.5rem; }
+  /*
+    The booking bar owns the bottom of the screen, including the safe area.
+    The page scrolls in the space above that bar, with a little extra padding
+    so the last card button, shop-sign link, and footer line can rest fully
+    in view. Heart and chat sit in a right rail above the bar.
+  */
+  html:has(.home-stage),
+  body:has(.home-stage) {
+    height: 100%;
+    overflow: hidden;
+  }
+  .home-stage {
+    --float-rail: 4rem;
+    --book-bar: 3.75rem;
+    box-sizing: border-box;
+    min-height: 0;
+    height: calc(100dvh - var(--book-bar));
+    height: calc(100dvh - var(--book-bar) - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  }
+  .home-stage .booking-bar {
+    transform: none;
+    translate: none;
+    box-sizing: border-box;
+    min-height: calc(var(--book-bar) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .home-stage .container {
+    padding-right: var(--float-rail);
+  }
+  .hero-copy { padding: 24px var(--float-rail) 8.5rem 16px; }
   .hero-actions {
     flex-direction: column;
     align-items: flex-start;
-    max-width: calc(100% - 4.5rem);
+    max-width: 100%;
+  }
+  .home-stage .home-chat-float {
+    right: 0.5rem;
+    bottom: calc(var(--book-bar) + 0.75rem + env(safe-area-inset-bottom, 0px));
+  }
+  .home-stage .home-chat-float button,
+  .home-stage .home-wishlist-float {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .home-stage .home-wishlist-float {
+    right: 0.5rem;
+    bottom: calc(var(--book-bar) + 3.75rem + env(safe-area-inset-bottom, 0px));
   }
   .accordion {
     height: auto;
-    margin-right: -16px;
+    margin-right: 0;
     padding-bottom: 8px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -404,7 +460,7 @@
     height: 22rem;
     scroll-snap-align: start;
   }
-  .accordion-caption {
+  html.js-reveal .accordion-caption {
     opacity: 1;
     transform: none;
     pointer-events: auto;

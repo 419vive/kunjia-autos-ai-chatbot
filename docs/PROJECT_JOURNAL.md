@@ -14,6 +14,26 @@
 
 ---
 
+## 2026-12-17 — Booking bar no longer covers the last buttons
+
+**Decision:** On phones the homepage scrolls inside the area above the fixed booking bar. The bar keeps a 3.75rem slot plus the safe-area inset, and the page has extra bottom padding so the last card button, shop-sign link, and footer line can rest fully above it. The heart and chat stay in the right rail, stacked above the bar. Not merged.
+
+---
+
+## 2026-12-17 — Floats stay in a right rail on phones
+
+**Decision:** On screens under 900px the heart and chat are 40px circles stacked above the booking bar, inside a 4rem right rail. Homepage content keeps that rail clear, so LINE 問車, 看詳情, the hero links, the filters, and the shop-sign links cannot scroll under the buttons. The stock-card reveal is unchanged. Not merged.
+
+---
+
+## 2026-12-17 — Mobile stock cards stay visible
+
+**Context:** After the editorial homepage went live, a phone showed filters and 「在售車輛 9輛」 then a blank list. The nine cards appeared only after a filter or search re-rendered them. Desktop and reduced motion were fine.
+
+**Decision:** `useHomeReveal` was watching the whole `.stock-grid` at `threshold: 0.18`. On a phone that grid is one column and several screens tall, so 18% of it never fits in the viewport and `.is-in` never arrives. Each card is observed on its own at `threshold: 0`. Cards, headlines, hero lines, and the photo wipe stay visible unless `html.js-reveal` is set, and a 2.5s timer forces the revealed state. Desktop still staggers cards by index. The shop-sign band was already fully visible. Not merged.
+
+---
+
 ## 2026-12-17 — Hero links stay clear of the wishlist
 
 **Decision:** On the homepage the wishlist heart moves to the right, stacked above the chat, on both widths. The hero keeps its phone, LINE, and 「看全部在售」 links. They are not hidden. Still not merged.
