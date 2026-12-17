@@ -841,9 +841,9 @@ export default function Home() {
       <WishlistDrawer />
 
       {/* Floating Chat Button with Tooltip */}
-      <div className="fixed bottom-20 md:bottom-6 right-6 z-50 flex items-center gap-3">
+      <div className="home-chat-float fixed bottom-20 md:bottom-6 right-6 z-50 flex items-center gap-3">
         {!chatOpen && (
-          <div className="rounded-full bg-primary/90 px-4 py-2 text-sm font-medium text-primary-foreground shadow-lg backdrop-blur-sm">
+          <div className="home-chat-label rounded-full bg-primary/90 px-4 py-2 text-sm font-medium text-primary-foreground shadow-lg backdrop-blur-sm">
             <span>有問題？阿家線上回答你</span>
             <div className="absolute -right-1.5 top-1/2 -translate-y-1/2 h-3 w-3 rotate-45 bg-primary/90" />
           </div>

@@ -3,6 +3,7 @@ import {
   RUNWAY_LIMIT,
   SHOP_LINE_PAGE,
   lineInquiryUrl,
+  pickDetailPhoto,
   resolveRunwayCars,
   type RunwaySourceVehicle,
 } from "../shared/carRunway";
@@ -120,6 +121,22 @@ describe("resolveRunwayCars", () => {
     expect(resolveRunwayCars([{ ...blank, price: "52.8" }])[0].price).toBe("52.8萬");
     expect(car.year).toBe("年份未提供");
     expect(car.mileage).toBe("里程未提供");
+  });
+});
+
+describe("pickDetailPhoto", () => {
+  it("uses the next listing photo when none is marked as an interior", () => {
+    expect(pickDetailPhoto(["https://photo.example/a.jpg", "https://photo.example/b.jpg"], "https://photo.example/a.jpg")).toBe("https://photo.example/b.jpg");
+  });
+
+  it("prefers a listing url that is already marked as the interior", () => {
+    const photos = [
+      "https://photo.8891.com.tw/front.jpg",
+      "https://photo.8891.com.tw/side.jpg",
+      "https://photo.8891.com.tw/內裝-cabin.jpg",
+    ];
+    expect(pickDetailPhoto(photos, photos[0])).toBe(photos[2]);
+    expect(pickDetailPhoto(["https://photo.example/only.jpg"], "https://photo.example/only.jpg")).toBe("");
   });
 });
 

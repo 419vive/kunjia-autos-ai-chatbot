@@ -4,6 +4,7 @@
  * vignette. A transparent PNG (RUNWAY_CUTOUTS) skips the vignette.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRunwayFloatClearance } from "./useRunwayFloatClearance";
 import { Car, ChevronLeft, ChevronRight } from "lucide-react";
 import {
   SHOP_LINE_PAGE,
@@ -190,6 +191,7 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
   }, [cars, index, near, reduced, xrayOk]);
 
   useEffect(() => () => cancelAnimationFrame(lensFrame.current), []);
+  useRunwayFloatClearance(rootRef, carKey, isLoading);
 
   if (isLoading) {
     return (
@@ -303,10 +305,9 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
               step(dx < 0 ? 1 : -1);
             }}
           >
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,oklch(0.72_0.05_250/0.42),transparent_62%)]" />
-            <div className="runway-stage relative h-56 sm:h-72 md:h-[24rem]">
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,oklch(0.62_0.04_250/0.28),transparent_68%)]" />
+            <div className="runway-stage relative h-44 sm:h-72 md:h-[24rem]">
               <div className="runway-floor pointer-events-none" />
-              <div className="runway-disc pointer-events-none absolute bottom-[8%] left-1/2 h-12 w-[68%] -translate-x-1/2 rounded-[50%] bg-black/35" />
               {leaving && (
                 <div className={`pointer-events-none absolute inset-x-2 bottom-16 top-1 flex items-end justify-center ${motionClass("out")}`}>
                   <StagePhoto car={leaving} className={frameClass(leaving)} />
@@ -325,10 +326,7 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
                 }}
                 onMouseLeave={() => setLens(null)}
               >
-                {car.photo && (
-                  <img src={car.photo} alt="" aria-hidden="true" loading="lazy" className="runway-reflection" />
-                )}
-                <div className={`pointer-events-none absolute inset-x-2 bottom-16 top-1 flex items-end justify-center ${motionClass("in")}`}>
+                <div className={`pointer-events-none absolute inset-x-2 bottom-10 top-1 flex items-end justify-center ${motionClass("in")}`}>
                   <StagePhoto car={car} className={frameClass(car)} />
                 </div>
                 {xrayOk && !reduced && lens && car.detailPhoto && (
@@ -370,7 +368,7 @@ export default function CarRunway({ vehicles, isLoading, isError }: Props) {
             )}
           </div>
 
-          <div className="flex flex-col justify-center py-1 md:py-4">
+          <div data-runway-specs className="flex flex-col justify-center py-1 max-md:pl-14 max-md:pr-16 md:py-4">
             <p aria-live="polite" className="text-2xl font-semibold leading-tight sm:text-3xl">
               {car.name}
             </p>

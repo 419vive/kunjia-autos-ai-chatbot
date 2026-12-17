@@ -37,7 +37,7 @@ export default function WishlistDrawer() {
       {/* Floating trigger button -- bottom-right, above sticky bar */}
       <button
         onClick={openDrawer}
-        className="fixed bottom-36 md:bottom-20 left-4 z-40 flex items-center justify-center w-11 h-11 rounded-full bg-[#1B3A5C] border border-[#C4A265]/30 shadow-lg transition-transform hover:scale-110 active:scale-95"
+        className="home-wishlist-float fixed bottom-36 md:bottom-20 left-4 z-40 flex items-center justify-center w-11 h-11 rounded-full bg-[#1B3A5C] border border-[#C4A265]/30 shadow-lg transition-transform hover:scale-110 active:scale-95"
         aria-label="收藏清單"
       >
         <Heart className="w-5 h-5 text-[#C4A265]" />

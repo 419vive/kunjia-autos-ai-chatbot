@@ -8,6 +8,7 @@
 - Runway reads that same list, newest first, max 8. No placeholder cars.
 - Photos stay the 8891 listing shots, with a CSS showroom floor and a desktop lens that uses the car's second listing photo only when one exists.
 - Arrow presses lock for 800ms so autoplay cannot skip a car. On a phone the LINE button sits above the points so it clears the booking bar.
+- The flipped floor photo is gone. The stage is a soft spotlight only. On a phone the chat button and heart sit on the photo, and the price stays visible. The lens prefers an interior URL only when the listing already marks one; these 8891 URLs are unlabeled, so it stays on the next real photo.
 
 **Next step:** Owner reviews the PR. Do not merge or deploy until they say so. They do not need to type car data; the 8891 sync already feeds the runway. A transparent side PNG is optional via `RUNWAY_CUTOUTS`.
 

@@ -14,6 +14,12 @@
 
 ---
 
+## 2026-12-17 — Runway floor and phone overlap
+
+**Decision:** The flipped listing photo is gone. The stage keeps one soft ellipse of light and shadow, with no rotated floor plane. On a phone, while the runway is on screen, the chat sentence hides and the chat button and heart sit on the photo; the spec column is inset so the price and LINE button stay clear of those controls. The lens uses an interior photo only when that photo’s URL already says so. These 8891 URLs are not labeled, so the lens stays on the next real photo.
+
+---
+
 ## 2026-12-17 — Runway review fixes
 
 **Decision:** A missing or zero price stays 「售價未提供」. A cutout that fails to load falls back to the listing photo. Phones do not preload the second photo, and no runway image loads until the section is near the viewport. The optional rembg script only writes inside `client/public/runway`.

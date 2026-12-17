@@ -70,6 +70,14 @@ function createdMs(vehicle: RunwaySourceVehicle): number {
   return 0;
 }
 
+const INTERIOR_HINT = /內裝|座艙|中控|interior|cabin|inside/i;
+
+/** Prefer a real interior URL when the listing marks one. Otherwise the next photo. */
+export function pickDetailPhoto(photos: readonly string[], hero: string): string {
+  const rest = photos.filter((url) => url && url !== hero);
+  return rest.find((url) => INTERIOR_HINT.test(decodeURIComponent(url))) ?? rest[0] ?? "";
+}
+
 function listingPhotos(photoUrls: string | null | undefined): string[] {
   if (!photoUrls) return [];
   const seen = new Set<string>();
@@ -150,7 +158,7 @@ function toRunwayCar(
     price: runwayPrice(vehicle),
     points: collectPoints(vehicle),
     photo,
-    detailPhoto: photos.find((url) => url !== photo) ?? "",
+    detailPhoto: pickDetailPhoto(photos, photo),
     cutout: Boolean(cutoutPhoto),
     href: `/vehicle/${vehicle.id}`,
   };
