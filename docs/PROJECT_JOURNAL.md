@@ -14,6 +14,16 @@
 
 ---
 
+## 2026-12-17 — Bright homepage is live
+
+**Context:** The owner saw the bright-homepage screenshots and said 上線.
+
+**Decision:** PR #119 was squash-merged as `406d8c7`. The production type check passed, and inspiring-exploration reported Success for `claude-code-remote-production.up.railway.app`. skillful-luck is not the live service. Railway settings and env vars were left alone.
+
+**Outcome:** The live header reads 崑家汽車. The runway is light. All 9 inventory photos load, and the Tucson card is the full side exterior. LINE links go to `@825oftez`. Search, the BMW filter, and the chat panel work. Address and hours are unchanged.
+
+---
+
 ## 2026-12-17 — Tucson cover is an exterior
 
 **Context:** On the bright homepage, the Tucson card stopped on a steering-wheel close-up. The wide title card was skipped once, and the next frame is a portrait detail shot. A portrait is not always an interior: the BMW X1's first photo is a portrait exterior.
