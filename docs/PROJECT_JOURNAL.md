@@ -14,6 +14,12 @@
 
 ---
 
+## 2026-12-17 — Floats stay in a right rail on phones
+
+**Decision:** On screens under 900px the heart and chat are 40px circles stacked above the booking bar, inside a 4rem right rail. Homepage content keeps that rail clear, so LINE 問車, 看詳情, the hero links, the filters, and the shop-sign links cannot scroll under the buttons. The stock-card reveal is unchanged. Not merged.
+
+---
+
 ## 2026-12-17 — Mobile stock cards stay visible
 
 **Context:** After the editorial homepage went live, a phone showed filters and 「在售車輛 9輛」 then a blank list. The nine cards appeared only after a filter or search re-rendered them. Desktop and reduced motion were fine.

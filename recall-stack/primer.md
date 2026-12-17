@@ -7,7 +7,7 @@
 - The stock reveal watched the whole tall grid at threshold 0.18, so phones never added `.is-in`.
 - Each card is observed at threshold 0. Content stays visible until `html.js-reveal`, with a 2.5s fail-safe. Desktop stagger remains.
 
-**Next step:** Owner reviews the screenshots. Deploy only after 上線.
+**Next step:** Owner reviews the screenshots, including the right-rail float fix. Deploy only after 上線.
 
 **Blockers:** None for review.
 
