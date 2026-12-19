@@ -53,7 +53,7 @@ export default function WishlistButton({ vehicle, size = "sm", className = "" }:
   );
 
   const iconSize = size === "md" ? "w-5 h-5" : "w-4 h-4";
-  const btnSize = size === "md" ? "w-9 h-9" : "w-7 h-7";
+  const btnSize = size === "md" ? "h-11 w-11" : "h-11 w-11";
 
   return (
     <button
@@ -66,7 +66,7 @@ export default function WishlistButton({ vehicle, size = "sm", className = "" }:
     >
       <Heart
         className={`${iconSize} transition-colors ${
-          saved ? "fill-[#C4A265] text-[#C4A265]" : "fill-none text-white/50"
+          saved ? "fill-gold text-gold" : "fill-none text-white/50"
         }`}
       />
     </button>

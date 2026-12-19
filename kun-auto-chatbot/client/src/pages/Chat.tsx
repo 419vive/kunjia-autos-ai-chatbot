@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect, useRef } from "react";
 import { AIChatBox, type Message } from "@/components/AIChatBox";
 import { useMessages } from "@/hooks/useMessages";
 import { nanoid } from "nanoid";
-import { Car, Phone } from "lucide-react";
+import PublicPageShell from "@/components/PublicPageShell";
 
 export default function Chat() {
   // Read vehicle context from URL params (from VehicleLanding → Chat flow)
@@ -259,50 +259,26 @@ export default function Chat() {
   );
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="sticky top-0 z-50 border-b bg-primary text-primary-foreground">
-        <div className="container flex h-14 items-center justify-between">
-          <div className="flex items-center gap-3">
-            <a href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
-              <Car className="h-6 w-6" />
-              <div>
-                <h1 className="text-base font-semibold leading-tight">
-                  崑家汽車
-                </h1>
-                <p className="text-xs opacity-80">
-                  {vehicleContext ? `正在詢問：${vehicleContext}` : "AI 智能客服"}
-                </p>
-              </div>
-            </a>
-          </div>
-          <div className="flex items-center gap-2">
-            <a
-              href="tel:0936812818"
-              className="flex items-center gap-1.5 rounded-md bg-white/15 px-3 py-1.5 text-xs font-medium transition-colors hover:bg-white/25"
-            >
-              <Phone className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">0936-812-818</span>
-            </a>
-          </div>
-        </div>
-      </header>
-
-      {/* Chat Area */}
-      <div className="container py-4">
+    <PublicPageShell
+      kicker="線上諮詢"
+      title={vehicleContext ? `詢問 ${vehicleContext}` : "線上諮詢"}
+      description={vehicleContext ? `正在詢問：${vehicleContext}` : "有車輛、貸款或看車問題，直接在這裡問。"}
+      crumbs={[{ label: "首頁", href: "/" }, { label: "線上諮詢" }]}
+    >
+      <div className="container py-6">
         <div className="mx-auto max-w-3xl">
           <AIChatBox
             messages={messages}
             onSendMessage={handleSend}
             isLoading={isLoading}
             placeholder={vehicleContext ? `詢問 ${vehicleContext} 的問題...` : "請輸入您想詢問的車輛問題..."}
-            height="calc(100vh - 8rem)"
-            emptyStateMessage={vehicleContext ? `想了解 ${vehicleContext} 嗎？選個問題或直接打字！` : "歡迎來到崑家汽車！有什麼我可以幫您的嗎？"}
+            height="calc(100vh - 16rem)"
+            emptyStateMessage={vehicleContext ? `想了解 ${vehicleContext} 嗎？選個問題或直接打字。` : "歡迎來到崑家汽車。有什麼我可以幫您的嗎？"}
             suggestedPrompts={suggestedPrompts}
-            className="border-0 shadow-none"
+            className="border border-border shadow-none"
           />
         </div>
       </div>
-    </div>
+    </PublicPageShell>
   );
 }
