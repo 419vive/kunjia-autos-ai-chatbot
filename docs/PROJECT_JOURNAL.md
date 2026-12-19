@@ -14,6 +14,14 @@
 
 ---
 
+## 2026-12-19 — Warm-paper showroom palette
+
+**Context:** The owner reviewed the forest homepage and said the dark green looked gloomy.
+
+**Decision:** The canonical palette is now a bright warm-paper showroom: canvas `#F8F6F1`, white cards, stone hairlines `#E4DFD6`, charcoal type `#1A1917`, stone secondary text `#5A564F`, and bronze-gold `#8A682E` for prices and editorial accents. `#9A7635` measured below WCAG AA on the paper canvas, so the gold token is the same bronze hue darkened until it clears AA. Primary buttons are charcoal with white text. LINE green `#06C755` with white text stays reserved for LINE CTAs. Noto Serif TC, Noto Sans TC, 3px radius, and the AI-cliche ban list stay. The forest tokens are removed. The homepage SEO block uses the same paper colors. Not merged.
+
+---
+
 ## 2026-12-19 — Homepage showroom design system
 
 **Context:** DESIGN.md mixed a newer editorial direction with an older BMW / Inter / 10px-radius setup. The homepage still read like a generic classifieds board.

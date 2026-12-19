@@ -55,7 +55,7 @@ export default function WelcomeBack() {
           <div className="flex items-center gap-2 shrink-0">
             <a
               href={`/vehicle/${lastCar.id}`}
-              className="flex items-center gap-1 bg-gold px-3 py-1.5 text-xs font-semibold text-gold-foreground"
+              className="flex items-center gap-1 bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground"
             >
               看看 <ArrowRight className="w-3 h-3" />
             </a>

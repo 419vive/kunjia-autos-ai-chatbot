@@ -36,7 +36,7 @@ export default function StickyBookingBar({ vehicleId, vehicleName }: StickyBooki
     >
       <a
         href={bookUrl}
-        className="flex flex-1 items-center justify-center gap-2 py-4 min-h-[44px] text-sm font-bold bg-gold text-gold-foreground"
+        className="flex flex-1 items-center justify-center gap-2 py-4 min-h-[44px] text-sm font-bold bg-primary text-primary-foreground"
       >
         <Calendar className="h-4 w-4" />
         免費預約看車

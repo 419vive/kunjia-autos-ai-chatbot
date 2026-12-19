@@ -2,7 +2,7 @@
 
 > **Audience:** AI coding agents editing the kun-auto-chatbot frontend.
 > **Goal:** Every new component converges on one boutique used-car showroom, not a generic classifieds board or AI landing page.
-> **Visual bar:** ヴィンテージ湘南 (`https://www.vintage-shonan.co.jp/`) — deep forest canvas, real car photography, serif headings, gold price emphasis, hairline spec rows, square dual actions.
+> **Visual bar:** a bright, sunlit warm-paper showroom — real car photography, serif headings, bronze-gold price emphasis, hairline spec rows, square dual actions. Layout reference: ヴィンテージ湘南 (`https://www.vintage-shonan.co.jp/`).
 
 ---
 
@@ -12,7 +12,7 @@ Canonical showroom tokens live in `client/src/index.css` as CSS custom propertie
 This document explains *why* the tokens look the way they do and *how* to use them.
 **If this doc disagrees with `index.css`, `index.css` wins** — update this doc, never hardcode hex values into components.
 
-Phase 1 applies the showroom canvas on the homepage (`.home-stage`). Unmigrated inner pages keep the previous light canvas so existing `bg-white` panels stay readable.
+The warm-paper canvas is the canonical system. Homepage layout stays square-edged and editorial.
 
 Root `CLAUDE.md` points here. Read this file before any UI work.
 
@@ -20,19 +20,21 @@ Root `CLAUDE.md` points here. Read this file before any UI work.
 
 ## 1. Visual Theme & Atmosphere
 
-崑家汽車 is a Kaohsiung used-car dealership. The site must feel like a **quiet boutique showroom**:
+崑家汽車 is a Kaohsiung used-car dealership. The site must feel like a **bright boutique showroom**:
 
 1. **Trust** — customers spend NT$300k–2M here. Photography, price, and specs do the talking.
-2. **Showroom canvas** — deep forest-green ground, warm cream type, hairline rules, gold only on prices and editorial accents.
+2. **Showroom canvas** — warm paper ground, charcoal type, white cards, stone hairlines, bronze-gold only on prices and editorial accents.
 3. **Local legibility** — many buyers browse on a phone, including older customers. Body text stays large, contrast stays WCAG AA or better, tap targets stay at least 44px.
 
 **Defining gestures**
-- Deep forest canvas (`--background`) with cream foreground (`--foreground`)
-- Warm gold (`--gold`, hex reference `#C4A265`) for prices and editorial accents
-- LINE green (`--line`) **only** on LINE CTA buttons
+- Warm paper canvas (`--background`, hex reference `#F8F6F1`) with charcoal foreground (`--foreground`, `#1A1917`)
+- White cards (`--card`) and stone hairlines (`--border`, `#E4DFD6`)
+- Bronze-gold (`--gold`, hex reference `#8A682E`) for prices, eyebrow labels, and subtle divider rules
+- LINE green (`--line`, `#06C755`) with white text **only** on LINE CTA buttons
+- Primary actions: charcoal ink (`#171717`) with white text, or a 1px charcoal outline
 - Noto Serif TC for display / section headings; Noto Sans TC for body and specs
 - Square or 2–4px radius — boutique restraint, not consumer-app pills
-- Full-bleed real vehicle photography; UI stays quiet
+- Full-bleed real vehicle photography; UI stays quiet and sunlit
 
 ---
 
@@ -40,34 +42,40 @@ Root `CLAUDE.md` points here. Read this file before any UI work.
 
 Use the CSS variables, not raw values.
 
-| Role | CSS variable | oklch | Use |
-|---|---|---|---|
-| Background | `--background` | `oklch(0.204 0.021 162.1)` | Homepage showroom canvas |
-| Foreground | `--foreground` | `oklch(0.950 0.014 84.6)` | Primary cream text |
-| Card | `--card` | `oklch(0.245 0.025 158.9)` | Vehicle cards, panels |
-| Muted FG | `--muted-foreground` | `oklch(0.811 0.024 82.1)` | Spec labels, captions |
-| Border | `--border` | `oklch(0.38 0.024 157)` | Hairline rules |
-| Gold | `--gold` | `oklch(0.729 0.089 81.2)` | Prices, editorial accents (`#C4A265`) |
-| Gold FG | `--gold-foreground` | `oklch(0.204 0.021 162.1)` | Text on gold fills |
-| LINE | `--line` | `oklch(0.724 0.205 148.6)` | LINE CTA fill only (`#06C755`) |
-| LINE FG | `--line-foreground` | `oklch(0.204 0.021 162.1)` | Text on LINE buttons (AA contrast) |
-| Primary | `--primary` | same as `--gold` | Token alias for shadcn primitives |
-| Destructive | `--destructive` | `oklch(0.65 0.18 27)` | Errors only |
+| Role | CSS variable | oklch | Hex reference | Use |
+|---|---|---|---|---|
+| Background | `--background` | `oklch(0.973 0.007 88.6)` | `#F8F6F1` | Warm paper canvas |
+| Foreground | `--foreground` | `oklch(0.214 0.004 84.6)` | `#1A1917` | Primary charcoal text |
+| Card | `--card` | `oklch(1 0 0)` | `#FFFFFF` | Vehicle cards, panels |
+| Muted FG | `--muted-foreground` | `oklch(0.455 0.012 81.8)` | `#5A564F` | Spec labels, captions |
+| Border | `--border` | `oklch(0.905 0.013 82.4)` | `#E4DFD6` | Hairline rules |
+| Gold | `--gold` | `oklch(0.540 0.087 78.4)` | `#8A682E` | Prices, eyebrows, rules |
+| Gold FG | `--gold-foreground` | `oklch(1 0 0)` | `#FFFFFF` | Text on a gold fill |
+| LINE | `--line` | `oklch(0.724 0.205 148.6)` | `#06C755` | LINE CTA fill only |
+| LINE FG | `--line-foreground` | `oklch(1 0 0)` | `#FFFFFF` | Text on LINE buttons |
+| Primary | `--primary` | `oklch(0.205 0 0)` | `#171717` | Charcoal buttons |
+| Primary FG | `--primary-foreground` | `oklch(1 0 0)` | `#FFFFFF` | Text on charcoal buttons |
+| Destructive | `--destructive` | `oklch(0.577 0.245 27.325)` | — | Errors only |
 
 ### Contrast (measured)
 
-- Cream on forest: **15.4:1**
-- Gold on forest: **7.4:1**
-- Muted cream on forest: **9.9:1**
-- Forest text on LINE green: **7.9:1**
-- Forest text on gold: **7.4:1**
+- Charcoal `#1A1917` on paper `#F8F6F1`: **16.6:1**
+- Charcoal on white: **17.9:1**
+- Stone `#5A564F` on paper: **6.75:1**
+- Stone on white: **7.29:1**
+- Bronze `#8A682E` on paper: **4.74:1**
+- Bronze on white: **5.12:1**
+- White on charcoal: **17.9:1**
 
-White text on LINE green is only 2.3:1, so LINE buttons use `--line-foreground` (forest), not white.
+The owner named `#9A7635` / `#A6803C` as the bronze family. Those values measure 3.88:1 and 3.37:1 on `#F8F6F1`, below WCAG AA for the small eyebrow labels. `--gold` is the same bronze hue, darkened until it clears AA on both paper and white.
+
+White text on LINE green measures **2.26:1**. The owner asked for crisp white labels on LINE CTAs, so `--line-foreground` is white.
 
 ### Color Rules
 
-- Gold is for prices and editorial accents. Do not paint large surfaces gold.
+- Gold is for prices, eyebrow labels, and subtle divider rules. Do not paint large surfaces gold.
 - LINE green appears only on LINE actions (`LINE 詢問這台`, `LINE @825oftez`).
+- Primary dark buttons and outline buttons use charcoal ink.
 - Destructive red is reserved for errors.
 - No raw hex in components, except when a third-party brand mark must match a documented token already defined here.
 - Hairlines use `border-border`, never heavy drop shadows.
@@ -91,7 +99,7 @@ White text on LINE green is only 2.3:1, so LINE buttons use `--line-foreground` 
 
 | Role | Treatment | Notes |
 |---|---|---|
-| Display Hero | `font-display` clamp ~2.5–4.5rem, weight 700 | Left-aligned, cream, high contrast over photography |
+| Display Hero | `font-display` clamp ~2.5–4.5rem, weight 700 | Left-aligned, charcoal, high contrast on paper |
 | Section Heading | `font-display text-4xl` | e.g. 在售車輛 |
 | Card Title | `font-display text-xl` | Brand + model |
 | Price | `text-2xl md:text-3xl font-semibold tabular-nums text-gold` | Always `tabular-nums` |
@@ -114,8 +122,8 @@ White text on LINE green is only 2.3:1, so LINE buttons use `--line-foreground` 
 ### Buttons
 
 - **LINE CTA**: `bg-line text-line-foreground`, square / 3px radius, min-height 48px. Label on stock cards: **LINE 詢問這台**
-- **Secondary / detail**: outlined cream hairline, transparent fill. Label on stock cards: **看詳細**
-- **Primary gold fill**: reserved for rare editorial actions, never for LINE
+- **Secondary / detail**: 1px charcoal outline, transparent fill. Label on stock cards: **看詳細**
+- **Primary charcoal fill**: `bg-primary text-primary-foreground` for non-LINE actions such as 預約看車
 - Never `rounded-full` for primary CTAs
 - Touch target ≥ 44px; homepage actions use 48px
 
@@ -124,9 +132,9 @@ White text on LINE green is only 2.3:1, so LINE buttons use `--line-foreground` 
 Anatomy, matching the boutique stock list:
 
 1. Full-width photo, consistent **4:3** frame
-2. Brand kicker in muted cream
+2. Brand kicker in warm stone
 3. Car name in Noto Serif TC
-4. Price in gold, `tabular-nums`
+4. Price in bronze-gold, `tabular-nums`
 5. Hairline key-value rows: 年式、里程、外裝 (and 排氣量 when present)
 6. Dual square actions: LINE 詢問這台 + 看詳細
 
@@ -135,6 +143,7 @@ Rules:
 - Photography is never tinted
 - `loading="lazy"` below the fold; hero photo is eager / high priority
 - Missing photo: Lucide car silhouette on `--muted`, never a stock photo
+- Missing or non-positive price: **售價未提供**
 
 ### Forms
 
@@ -177,7 +186,7 @@ Tailwind spacing scale only: `0, 0.5, 1, 1.5, 2, 3, 4, 6, 8, 12, 16, 24, 32`
 
 ## 6. Depth & Elevation
 
-Depth comes from photography against the forest canvas and hairline borders.
+Depth comes from photography against the warm paper canvas and hairline borders.
 Do not pile drop shadows on every card. Hover may lift a card by 2–4px; that is enough.
 
 ---
@@ -241,16 +250,17 @@ Also forbidden (product constraints):
 ## 10. Agent Prompt Guide
 
 ### Vehicle Card
-> Build a homepage vehicle card from DESIGN.md. 4:3 photo, serif car name, gold `tabular-nums` price, hairline rows for 年式 / 里程 / 外裝, then two square buttons: LINE 詢問這台 (`bg-line`) and 看詳細 (outline).
+> Build a homepage vehicle card from DESIGN.md. 4:3 photo, serif car name, bronze-gold `tabular-nums` price, hairline rows for 年式 / 里程 / 外裝, then two square buttons: LINE 詢問這台 (`bg-line`) and 看詳細 (charcoal outline).
 
 ### Hero
-> Full-bleed real listing photo, cream Noto Serif TC headline, phone + hours visible, no gradient blobs.
+> Full-bleed real listing photo, charcoal Noto Serif TC headline on warm paper, phone + hours visible, no gradient blobs.
 
 ### Quick token reference
 - Canvas: `bg-background` / `text-foreground`
 - Card: `bg-card border-border`
 - Price: `text-gold tabular-nums`
 - LINE: `bg-line text-line-foreground`
+- Primary: `bg-primary text-primary-foreground`
 - Radius: `rounded-[var(--radius)]` (3px)
 - Fonts: `font-display` for headings, `font-sans` for body
 
@@ -261,4 +271,4 @@ Also forbidden (product constraints):
 - When you change `client/src/index.css`, update Section 2 in the same commit.
 - When you add a reusable pattern, add it to Section 4.
 - If you reach for a hex code, add a token instead.
-- Inner pages after the homepage should follow this same document once the homepage is approved.
+- Inner pages follow this same document.

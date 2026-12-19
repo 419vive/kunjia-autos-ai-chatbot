@@ -522,7 +522,7 @@ export default function Home() {
       {chatOpen && (
         <div className="fixed bottom-36 md:bottom-24 right-6 z-50 w-full sm:w-[360px] max-w-[calc(100vw-2rem)] border border-border bg-card flex flex-col" style={{ height: 'min(540px, calc(100vh - 7rem))' }}>
           {/* Chat header */}
-          <div className="flex items-center justify-between bg-gold px-4 py-2.5 text-gold-foreground shrink-0">
+          <div className="flex items-center justify-between bg-primary px-4 py-2.5 text-primary-foreground shrink-0">
             <div className="flex items-center gap-2">
               <Car className="h-4 w-4" />
               <p className="text-sm font-semibold leading-tight">崑家汽車在線貼心諮詢</p>
@@ -578,7 +578,7 @@ export default function Home() {
         )}
         <button
           onClick={() => setChatOpen((prev) => !prev)}
-          className="relative flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-full bg-gold text-gold-foreground"
+          className="relative flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"
           aria-label={chatOpen ? "關閉聊天" : "開始聊天"}
         >
           {chatOpen ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
