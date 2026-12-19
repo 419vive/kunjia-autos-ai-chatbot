@@ -37,12 +37,12 @@ export default function WishlistDrawer() {
       {/* Floating trigger button -- bottom-right, above sticky bar */}
       <button
         onClick={openDrawer}
-        className="home-wishlist-float fixed bottom-36 md:bottom-20 left-4 z-40 flex items-center justify-center w-11 h-11 rounded-full bg-[#1B3A5C] border border-[#C4A265]/30 shadow-lg transition-transform hover:scale-110 active:scale-95"
+        className="home-wishlist-float fixed bottom-36 md:bottom-20 left-4 z-40 flex items-center justify-center w-11 h-11 rounded-full bg-card border border-border"
         aria-label="收藏清單"
       >
-        <Heart className="w-5 h-5 text-[#C4A265]" />
+        <Heart className="w-5 h-5 text-gold" />
         {count > 0 && (
-          <span className="absolute -top-1 -right-1 flex items-center justify-center min-w-[18px] h-[18px] rounded-full bg-[#C4A265] text-white text-[10px] font-bold px-1">
+          <span className="absolute -top-1 -right-1 flex items-center justify-center min-w-[18px] h-[18px] rounded-full bg-gold text-gold-foreground text-[10px] font-bold px-1">
             {count}
           </span>
         )}

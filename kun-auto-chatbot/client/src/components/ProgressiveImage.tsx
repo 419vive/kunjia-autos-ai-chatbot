@@ -54,7 +54,7 @@ export function ProgressiveImage({
       {/* Blur placeholder: solid color shimmer */}
       <div
         className={cn(
-          "absolute inset-0 bg-gradient-to-br from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-800 transition-opacity duration-500",
+          "absolute inset-0 bg-muted transition-opacity duration-500",
           loaded && reveal ? "opacity-0" : "opacity-100 animate-pulse"
         )}
       />

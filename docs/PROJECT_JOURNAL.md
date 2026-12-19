@@ -14,6 +14,14 @@
 
 ---
 
+## 2026-12-19 — Homepage showroom design system
+
+**Context:** DESIGN.md mixed a newer editorial direction with an older BMW / Inter / 10px-radius setup. The homepage still read like a generic classifieds board.
+
+**Decision:** Canonical tokens now live in `kun-auto-chatbot/client/src/index.css`: deep forest canvas, cream type, hairline borders, gold `#C4A265` for prices, LINE green only on LINE CTAs, Noto Serif TC + Noto Sans TC, 3px radius. DESIGN.md and root CLAUDE.md document that system and ban purple gradients, all-Inter stacks, emoji UI icons, generic 3-column AI feature grids, and heavy pill rounding. Phase 1 restyles the homepage header, hero, stock cards, and footer. Inner pages wait for homepage approval. Phone `0936-812-818` and hours `每日 09:30–20:00` stay visible. Stock cards keep LINE 詢問這台 and 看詳細. Mobile booking-bar and float-rail behavior from PR #122 stays. No fake social proof. Not merged.
+
+---
+
 ## 2026-12-17 — Booking bar no longer covers the last buttons
 
 **Decision:** On phones the homepage scrolls inside the area above the fixed booking bar. The bar keeps a 3.75rem slot plus the safe-area inset, and the page has extra bottom padding so the last card button, shop-sign link, and footer line can rest fully above it. The heart and chat stay in the right rail, stacked above the bar. Not merged.

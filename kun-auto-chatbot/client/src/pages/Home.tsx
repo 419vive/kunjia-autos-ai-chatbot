@@ -1,224 +1,31 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Car, MessageCircle, Search, ChevronLeft, ChevronRight, X, Expand } from "lucide-react";
+import { Car, MessageCircle, Search, X } from "lucide-react";
 import { useState, useMemo, useCallback, useEffect, useLayoutEffect, useRef, lazy, Suspense } from "react";
-import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { AIChatBox, type Message } from "@/components/AIChatBox";
-import { ProgressiveImage } from "@/components/ProgressiveImage";
 import { useCompareList, CompareBar } from "@/components/VehicleCompare";
 import { getRecentlyViewed, type RecentlyViewedItem } from "@/lib/recentlyViewed";
 import SeoFooter from "@/components/SeoFooter";
 import StickyBookingBar from "@/components/StickyBookingBar";
 import { yearsInBusiness } from "../../../shared/shopConfig";
 import WelcomeBack from "@/components/WelcomeBack";
-import WishlistButton from "@/components/WishlistButton";
 import WishlistDrawer from "@/components/WishlistDrawer";
 import { nanoid } from "nanoid";
-import { useListingCover } from "@/lib/useListingCover";
 import HomeHero from "@/components/home/HomeHero";
 import FeaturedAccordion from "@/components/home/FeaturedAccordion";
+import HomeVehicleCard from "@/components/home/HomeVehicleCard";
 import ScrollProgress from "@/components/home/ScrollProgress";
 import { useHomeReveal } from "@/components/home/useHomeReveal";
 import "../home-premium.css";
 
 const FullscreenGallery = lazy(() => import("@/components/FullscreenGallery"));
 
-function VehicleCard({ vehicle, index = 0, isComparing, onToggleCompare, onOpenGallery }: { vehicle: any; index?: number; isComparing: boolean; onToggleCompare: () => void; onOpenGallery?: (photos: string[], index: number, alt: string) => void }) {
-  const revealRef = useHomeReveal<HTMLDivElement>();
-  const [, setLocation] = useLocation();
-  const photos = useMemo(() => {
-    if (!vehicle.photoUrls) return [];
-    return vehicle.photoUrls.split("|").filter((url: string) => url.trim());
-  }, [vehicle.photoUrls]);
-
-  const [touchStart, setTouchStart] = useState<number | null>(null);
-  const [touchEnd, setTouchEnd] = useState<number | null>(null);
-
-  const totalPhotos = photos.length;
-  const cover = useListingCover(photos, [String(vehicle.id ?? ""), String(vehicle.externalId ?? "")].filter(Boolean));
-  const [manualPhoto, setManualPhoto] = useState<number | null>(null);
-  useEffect(() => setManualPhoto(null), [vehicle.id]);
-  const currentPhoto = manualPhoto ?? cover.index;
-  const showPhoto = (update: number | ((prev: number) => number)) => {
-    setManualPhoto((prev) => {
-      const base = prev ?? cover.index;
-      return typeof update === "function" ? update(base) : update;
-    });
-  };
-
-  const goNext = useCallback((e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (totalPhotos > 1) showPhoto((prev) => (prev + 1) % totalPhotos);
-  }, [totalPhotos, cover.index]);
-
-  const goPrev = useCallback((e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (totalPhotos > 1) showPhoto((prev) => (prev - 1 + totalPhotos) % totalPhotos);
-  }, [totalPhotos, cover.index]);
-
-  // Touch swipe handlers
-  const handleTouchStart = (e: React.TouchEvent) => {
-    setTouchEnd(null);
-    setTouchStart(e.targetTouches[0].clientX);
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    setTouchEnd(e.targetTouches[0].clientX);
-  };
-
-  const handleTouchEnd = () => {
-    if (!touchStart || !touchEnd) return;
-    const distance = touchStart - touchEnd;
-    const minSwipe = 50;
-    if (Math.abs(distance) >= minSwipe) {
-      if (distance > 0 && totalPhotos > 1) {
-        showPhoto((prev) => (prev + 1) % totalPhotos);
-      } else if (distance < 0 && totalPhotos > 1) {
-        showPhoto((prev) => (prev - 1 + totalPhotos) % totalPhotos);
-      }
-    }
-    setTouchStart(null);
-    setTouchEnd(null);
-  };
-
-  return (
-    <Card ref={revealRef} className="stock-card group overflow-hidden" style={{ ["--i" as string]: index }}>
-      <div className="card-lift">
-      <div
-        className="photo-frame relative aspect-[4/3] overflow-hidden bg-[var(--sand)]"
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-      >
-        {photos.length > 0 ? (
-          <>
-            <ProgressiveImage
-              src={photos[currentPhoto]}
-              alt={`${vehicle.modelYear ? vehicle.modelYear + '年 ' : ''}${vehicle.brand} ${vehicle.model}${vehicle.color ? ' ' + vehicle.color : ''} 崑家汽車高雄 - 照片 ${currentPhoto + 1}`}
-              containerClassName="h-full w-full"
-              aspectRatio="4/3"
-              reveal={manualPhoto != null || cover.settled}
-              onLoad={manualPhoto == null ? cover.onLoad : undefined}
-            />
-            {/* Navigation arrows - only show if multiple photos */}
-            {totalPhotos > 1 && (
-              <>
-                <button
-                  onClick={goPrev}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white shadow-md hover:bg-black/70 active:bg-black/80 transition-colors"
-                  aria-label="上一張"
-                >
-                  <ChevronLeft className="h-5 w-5" />
-                </button>
-                <button
-                  onClick={goNext}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white shadow-md hover:bg-black/70 active:bg-black/80 transition-colors"
-                  aria-label="下一張"
-                >
-                  <ChevronRight className="h-5 w-5" />
-                </button>
-              </>
-            )}
-          </>
-        ) : (
-          <div className="flex h-full items-center justify-center">
-            <Car className="h-12 w-12 text-muted-foreground/30" />
-          </div>
-        )}
-        {vehicle.status !== "available" && (
-          <Badge className="absolute top-3 left-3 bg-foreground text-background text-xs">
-            {vehicle.status === "reserved" ? "已預訂" : "已售出"}
-          </Badge>
-        )}
-        <div className="absolute top-3 right-3 flex items-center gap-2">
-          {vehicle.status === "available" && (
-            <WishlistButton
-              vehicle={{
-                id: vehicle.id,
-                brand: vehicle.brand,
-                model: vehicle.model,
-                price: vehicle.priceDisplay || `${vehicle.price}萬`,
-                photo: photos[currentPhoto] || photos[0],
-              }}
-              size="sm"
-            />
-          )}
-          {photos.length > 0 && onOpenGallery && (
-            <button
-              onClick={(e) => { e.stopPropagation(); onOpenGallery(photos, currentPhoto, `${vehicle.brand} ${vehicle.model}`); }}
-              className="flex items-center justify-center w-6 h-6 rounded bg-black/50 text-white hover:bg-black/70 transition-colors"
-              aria-label="全螢幕瀏覽"
-            >
-              <Expand className="w-3 h-3" />
-            </button>
-          )}
-        </div>
-      </div>
-      <CardContent className="space-y-4 p-4 md:p-5">
-        <div className="min-w-0">
-          <h3 className="truncate text-xl font-semibold text-foreground leading-tight">
-            {vehicle.brand} {vehicle.model}
-          </h3>
-          <p className="mt-2 text-base text-muted-foreground">
-            {[vehicle.modelYear ? `${vehicle.modelYear}年` : "", vehicle.mileage || "", vehicle.color || "", vehicle.transmission || ""].filter(Boolean).join(" · ")}
-          </p>
-          <p className="mt-3 text-3xl font-bold tabular-nums leading-none text-foreground">
-            {vehicle.priceDisplay || `${vehicle.price}萬`}
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={(e) => { e.stopPropagation(); onToggleCompare(); }}
-          className={`text-base font-medium ${isComparing ? "text-primary" : "text-muted-foreground"}`}
-        >
-          {isComparing ? "已加入比較" : "加入比較"}
-        </button>
-        <div className="flex gap-2">
-          <Button asChild variant="outline" className="h-12 flex-1 text-base">
-            <a
-              href={`/vehicle/${vehicle.id}`}
-              onClick={(e) => e.stopPropagation()}
-            >
-              看詳情
-            </a>
-          </Button>
-          {/*
-            LINE 問車 button — uses LINE brand green (#06C755) as a documented
-            exception to the "no raw hex" rule. LINE's branding guidelines
-            require this exact color for any "Add LINE friend" or "Open LINE"
-            CTA. Keep this hex inline; do not replace with a token.
-          */}
-          <Button
-            asChild
-            className="h-12 flex-1 bg-[#06C755] text-base text-white hover:bg-[#05b04c] active:bg-[#049a43]"
-          >
-            <a
-              href={`https://page.line.me/825oftez?openQrCodeReader=false&msg=${encodeURIComponent(`我想了解這台 ${vehicle.brand} ${vehicle.model} ${vehicle.modelYear}年款 ${vehicle.priceDisplay || vehicle.price + '萬'}`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" />
-              </svg>
-              LINE 問車
-            </a>
-          </Button>
-        </div>
-      </CardContent>
-      </div>
-    </Card>
-  );
-}
-
 export default function Home() {
   const years = yearsInBusiness();
-  const [, setLocation] = useLocation();
   const { data: vehiclesData, isLoading } = trpc.vehicle.list.useQuery();
   const vehicles = vehiclesData?.items;
   const { data: brands } = trpc.vehicle.brands.useQuery();
@@ -434,54 +241,43 @@ export default function Home() {
   }, [selectedBrand, brands]);
 
   return (
-    <div ref={stageRef} className="home-stage min-h-screen">
+    <div ref={stageRef} className="home-stage min-h-0 lg:min-h-screen">
       <ScrollProgress />
-      <header className="masthead border-b border-[var(--hairline)]">
-        <div className="container py-4 sm:py-6">
-          <div className="flex items-center justify-between gap-4">
-            <a href="/" className="flex min-w-0 items-center gap-3">
-              <img
-                src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663029682479/HUwsVqzcZmQPFDJR.jpg"
-                alt=""
-                className="h-12 w-28 shrink-0 rounded-lg object-cover object-center sm:h-14 sm:w-36"
-                fetchPriority="high"
-                decoding="sync"
-              />
-              <span className="min-w-0">
-                <span className="font-display block text-2xl leading-none sm:text-3xl">崑家汽車</span>
-                <span className="mt-1 block text-sm text-[var(--ink-soft)]">KUN MOTORS</span>
-              </span>
+      <header className="masthead border-b border-border">
+        <div className="container py-2.5 sm:py-4">
+          <div className="masthead-meta">
+            <a href="tel:0936812818">TEL 0936-812-818</a>
+            <span>每日 09:30–20:00</span>
+          </div>
+          <div className="mt-2 flex items-end justify-between gap-4 sm:mt-3">
+            <a href="/" className="min-w-0">
+              <span className="font-display block text-2xl leading-none sm:text-3xl">崑家汽車</span>
+              <span className="mt-1 hidden text-xs tracking-[0.18em] text-muted-foreground sm:block">KUN MOTORS</span>
             </a>
-            <nav className="hidden items-center gap-8 text-base lg:flex" aria-label="主要選單">
+            <nav className="hidden items-center gap-7 text-sm lg:flex" aria-label="主要選單">
               <a href="#featured" className="nav-item">展車</a>
               <a href="#stock" className="nav-item">在售車輛</a>
               <a href="/about" className="nav-item">關於我們</a>
               <a href="/book-visit" className="nav-item">預約賞車</a>
             </nav>
-            <div className="cta-enter hidden items-center gap-3 md:flex">
-              <a href="tel:0936812818" className="text-xl font-semibold tabular-nums">0936-812-818</a>
-              <a
-                href="https://page.line.me/825oftez"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="pressable inline-flex min-h-12 items-center bg-[#06C755] px-4 text-base text-white"
-              >
-                LINE @825oftez
-              </a>
-            </div>
-          </div>
-          <div className="cta-enter mt-4 flex flex-col gap-2 md:hidden">
-            <a href="tel:0936812818" className="text-2xl font-semibold tabular-nums">0936-812-818</a>
             <a
               href="https://page.line.me/825oftez"
               target="_blank"
               rel="noopener noreferrer"
-              className="pressable inline-flex min-h-12 items-center justify-center bg-[#06C755] px-4 text-lg text-white"
+              className="btn-line hidden min-h-11 px-4 text-sm md:inline-flex"
+            >
+              LINE @825oftez
+            </a>
+            <a
+              href="https://page.line.me/825oftez"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 text-sm text-gold md:hidden"
             >
               LINE @825oftez
             </a>
           </div>
-          <nav className="mt-4 flex gap-5 overflow-x-auto text-base lg:hidden" aria-label="主要選單">
+          <nav className="mt-2 flex gap-5 overflow-x-auto text-sm lg:hidden" aria-label="主要選單">
             <a href="#featured" className="nav-item shrink-0">展車</a>
             <a href="#stock" className="nav-item shrink-0">在售車輛</a>
             <a href="/about" className="nav-item shrink-0">關於我們</a>
@@ -497,7 +293,7 @@ export default function Home() {
       <FeaturedAccordion cars={featured} />
 
       {/* Search & Filter */}
-      <div className="sticky top-[3px] z-40 border-b border-[var(--hairline)] bg-[var(--paper)]">
+      <div className="filter-bar sticky top-[2px] z-40 border-b border-border">
         <div className="container py-4">
           <div ref={brandRowRef} className="brand-row mb-3" role="group" aria-label="品牌">
             <span className="brand-pill" style={{ width: pill.w, transform: `translate3d(${pill.x}px,0,0)` }} aria-hidden="true" />
@@ -586,9 +382,9 @@ export default function Home() {
               <a
                 key={item.id}
                 href={`/vehicle/${item.id}`}
-                className="shrink-0 flex items-center gap-3 rounded-xl border bg-background p-2 pr-4 hover:shadow-md transition-shadow"
+                className="shrink-0 flex items-center gap-3 border border-border bg-card p-2 pr-4"
               >
-                <div className="h-12 w-16 rounded-lg overflow-hidden bg-muted shrink-0">
+                <div className="h-12 w-16 overflow-hidden bg-muted shrink-0">
                   {item.photo ? (
                     <img src={item.photo} alt={`${item.brand} ${item.model}`} className="h-full w-full object-cover" loading="lazy" />
                   ) : (
@@ -597,7 +393,7 @@ export default function Home() {
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-semibold truncate">{item.brand} {item.model}</p>
-                  <p className="text-xs text-primary font-bold">{item.price}</p>
+                  <p className="text-xs text-gold font-semibold tabular-nums">{item.price}</p>
                 </div>
               </a>
             ))}
@@ -608,24 +404,25 @@ export default function Home() {
       {/* Vehicle Grid */}
       <main id="stock" className="container py-16 md:py-24">
         <div className="mb-8">
-          <p className="section-kicker">搜尋和品牌會改這一份清單</p>
+          <p className="section-kicker">STOCK LIST</p>
           <h2 ref={stockTitleRef} className="mask-heading font-display text-4xl sm:text-5xl">
             <span>
               在售車輛
               {!isLoading && (
-                <span className="ml-3 text-lg font-normal text-[var(--ink-soft)]">
+                <span className="ml-3 text-lg font-normal text-muted-foreground tabular-nums">
                   {sortedVehicles.length} 輛
                 </span>
               )}
             </span>
           </h2>
+          <hr className="section-rule" />
         </div>
 
         {isLoading ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="stock-grid">
             {Array.from({ length: 6 }).map((_, i) => (
-              <Card key={i} className="overflow-hidden">
-                <Skeleton className="aspect-[16/10]" />
+              <Card key={i} className="overflow-hidden py-0">
+                <Skeleton className="aspect-[4/3]" />
                 <CardContent className="p-4 space-y-2">
                   <Skeleton className="h-4 w-3/4" />
                   <Skeleton className="h-3 w-1/2" />
@@ -674,7 +471,7 @@ export default function Home() {
                         <a
                           key={v.id}
                           href={`/vehicle/${v.id}`}
-                          className="text-sm text-primary hover:underline px-2 py-1 rounded-md bg-primary/5 hover:bg-primary/10 transition-colors"
+                          className="border border-border px-2 py-1 text-sm text-gold hover:underline"
                         >
                           {v.brand} {v.model} ({Number(v.price)}萬)
                         </a>
@@ -700,7 +497,7 @@ export default function Home() {
         ) : (
           <div className="stock-grid">
             {sortedVehicles.map((v, index) => (
-              <VehicleCard key={v.id} vehicle={v} index={index} isComparing={compare.has(v.id)} onToggleCompare={() => compare.toggle(v.id)} onOpenGallery={openGallery} />
+              <HomeVehicleCard key={v.id} vehicle={v} index={index} isComparing={compare.has(v.id)} onToggleCompare={() => compare.toggle(v.id)} onOpenGallery={openGallery} />
             ))}
           </div>
         )}
@@ -708,9 +505,9 @@ export default function Home() {
 
       <section className="shop-sign" aria-labelledby="shop-sign-title">
         <div className="container">
-          <p className="text-sm tracking-wide text-[var(--paper)]/70">崑家汽車 · 1986年創立 · 在地 {years} 年</p>
+          <p className="text-sm tracking-wide text-muted-foreground">崑家汽車 · 1986年創立 · 在地 {years} 年</p>
           <h2 id="shop-sign-title" className="shop-address font-display">高雄市三民區大順二路269號</h2>
-          <p className="mt-6 text-xl">每日 9:30–20:00</p>
+          <p className="mt-6 text-xl">每日 09:30–20:00</p>
           <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4 text-lg">
             <a href="tel:0936812818" className="tabular-nums underline">0936-812-818</a>
             <a href="https://page.line.me/825oftez" target="_blank" rel="noopener noreferrer" className="underline">LINE @825oftez</a>
@@ -723,14 +520,14 @@ export default function Home() {
 
       {/* Floating Chat Popup */}
       {chatOpen && (
-        <div className="fixed bottom-36 md:bottom-24 right-6 z-50 w-full sm:w-[360px] max-w-[calc(100vw-2rem)] rounded-2xl border bg-background shadow-2xl flex flex-col" style={{ height: 'min(540px, calc(100vh - 7rem))' }}>
+        <div className="fixed bottom-36 md:bottom-24 right-6 z-50 w-full sm:w-[360px] max-w-[calc(100vw-2rem)] border border-border bg-card flex flex-col" style={{ height: 'min(540px, calc(100vh - 7rem))' }}>
           {/* Chat header */}
-          <div className="flex items-center justify-between bg-primary px-4 py-2.5 text-primary-foreground shrink-0">
+          <div className="flex items-center justify-between bg-gold px-4 py-2.5 text-gold-foreground shrink-0">
             <div className="flex items-center gap-2">
               <Car className="h-4 w-4" />
               <p className="text-sm font-semibold leading-tight">崑家汽車在線貼心諮詢</p>
             </div>
-            <button onClick={() => setChatOpen(false)} className="rounded-full p-1 hover:bg-white/20 transition-colors">
+            <button onClick={() => setChatOpen(false)} className="p-1 hover:bg-black/10 transition-colors">
               <X className="h-4 w-4" />
             </button>
           </div>
@@ -774,14 +571,14 @@ export default function Home() {
       {/* Floating Chat Button with Tooltip */}
       <div className="home-chat-float fixed bottom-20 md:bottom-6 right-6 z-50 flex items-center gap-3">
         {!chatOpen && (
-          <div className="home-chat-label rounded-full bg-primary/90 px-4 py-2 text-sm font-medium text-primary-foreground shadow-lg backdrop-blur-sm">
+          <div className="home-chat-label bg-card px-4 py-2 text-sm font-medium text-foreground border border-border">
             <span>有問題？阿家線上回答你</span>
-            <div className="absolute -right-1.5 top-1/2 -translate-y-1/2 h-3 w-3 rotate-45 bg-primary/90" />
+            <div className="absolute -right-1.5 top-1/2 -translate-y-1/2 h-3 w-3 rotate-45 bg-card" />
           </div>
         )}
         <button
           onClick={() => setChatOpen((prev) => !prev)}
-          className="relative flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xl transition-transform hover:scale-110 active:scale-95"
+          className="relative flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-full bg-gold text-gold-foreground"
           aria-label={chatOpen ? "關閉聊天" : "開始聊天"}
         >
           {chatOpen ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}

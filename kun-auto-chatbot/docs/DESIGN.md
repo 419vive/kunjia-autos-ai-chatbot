@@ -1,68 +1,74 @@
 # 崑家汽車 — Design System
 
-> **Audience:** AI coding agents (Claude, Copilot, Cursor) editing the kun-auto-chatbot frontend.
-> **Goal:** Every new component, page, or refactor produced by an AI converges toward a single, premium, automotive aesthetic instead of drifting.
-> **Inspiration:** Adapted from [VoltAgent's BMW DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/bmw/DESIGN.md), then rebuilt around the project's actual stack (Tailwind v4 + shadcn/ui + Inter + Noto Sans TC).
+> **Audience:** AI coding agents editing the kun-auto-chatbot frontend.
+> **Goal:** Every new component converges on one boutique used-car showroom, not a generic classifieds board or AI landing page.
+> **Visual bar:** ヴィンテージ湘南 (`https://www.vintage-shonan.co.jp/`) — deep forest canvas, real car photography, serif headings, gold price emphasis, hairline spec rows, square dual actions.
 
 ---
 
 ## 0. Source of Truth
 
-The **canonical** design tokens live in `client/src/index.css` as CSS custom properties (oklch + shadcn naming).
-This document explains *why* the tokens look the way they do and *how* to use them. **If this doc disagrees with `index.css`, `index.css` wins** — update this doc, never hardcode hex values into components.
+Canonical tokens live in `client/src/index.css` as CSS custom properties (oklch + shadcn naming).
+This document explains *why* the tokens look the way they do and *how* to use them.
+**If this doc disagrees with `index.css`, `index.css` wins** — update this doc, never hardcode hex values into components.
+
+Root `CLAUDE.md` points here. Read this file before any UI work.
 
 ---
 
 ## 1. Visual Theme & Atmosphere
 
-崑家汽車 is a Taiwanese used-car dealership. The site must feel like a **premium showroom**, not a classified-ad board. Three forces define the aesthetic:
+崑家汽車 is a Kaohsiung used-car dealership. The site must feel like a **quiet boutique showroom**:
 
-1. **Trust** — customers spend NT$300k–2M here. Every pixel should communicate "this is a real business that respects your money."
-2. **Editorial lot** — the homepage is warm paper (`#f7f5f0`) and warm ink, with Noto Serif TC for the display lines and Noto Sans TC for body. One navy accent. The hero is a left-aligned headline beside a real listing photo. LINE green stays on LINE buttons only. Do not put gradient blobs, emoji bullets, or a centered slogan strip back on that page.
-3. **Approachable warmth** — unlike BMW's cold German precision, kun-auto serves a Taiwanese local market. Corners are softened (10px radius), Chinese typography is honored, and the LINE-first communication channel is treated as a first-class surface.
+1. **Trust** — customers spend NT$300k–2M here. Photography, price, and specs do the talking.
+2. **Showroom canvas** — deep forest-green ground, warm cream type, hairline rules, gold only on prices and editorial accents.
+3. **Local legibility** — many buyers browse on a phone, including older customers. Body text stays large, contrast stays WCAG AA or better, tap targets stay at least 44px.
 
 **Defining gestures**
-- Deep navy as the only chromatic accent (`--primary` ≈ `oklch(0.35 0.08 250)`) — automotive trust, never decorative
-- Inter for Latin + Noto Sans TC for Chinese — paired explicitly so 中文 and English line up
-- 10px (`--radius`) base radius — softer than BMW, sharper than consumer apps; the "premium-but-not-corporate" sweet spot
-- Full-bleed vehicle photography drives emotion; UI is restrained
-- Tight line-heights (1.20–1.40) — efficient, never breathy
+- Deep forest canvas (`--background`) with cream foreground (`--foreground`)
+- Warm gold (`--gold`, hex reference `#C4A265`) for prices and editorial accents
+- LINE green (`--line`) **only** on LINE CTA buttons
+- Noto Serif TC for display / section headings; Noto Sans TC for body and specs
+- Square or 2–4px radius — boutique restraint, not consumer-app pills
+- Full-bleed real vehicle photography; UI stays quiet
 
 ---
 
 ## 2. Color Palette (oklch, source: `index.css`)
 
-> All values are oklch tokens defined in `client/src/index.css`. **Use the CSS variables**, not raw values.
+Use the CSS variables, not raw values.
 
-### Light Theme
-
-| Role | CSS variable | oklch value | Use |
+| Role | CSS variable | oklch | Use |
 |---|---|---|---|
-| Background | `--background` | `oklch(0.985 0.002 250)` | Page surface |
-| Foreground | `--foreground` | `oklch(0.18 0.02 250)` | Primary text |
-| Card | `--card` | `oklch(1 0 0)` | Vehicle cards, modals, surfaces |
-| Primary | `--primary` | `oklch(0.35 0.08 250)` | CTAs, links, key actions |
-| Secondary | `--secondary` | `oklch(0.96 0.005 250)` | Subtle backgrounds, chips |
-| Muted | `--muted` | `oklch(0.955 0.005 250)` | Form field backgrounds, dividers |
-| Muted FG | `--muted-foreground` | `oklch(0.5 0.02 250)` | Metadata, captions, year/mileage labels |
-| Border | `--border` | `oklch(0.91 0.005 250)` | Card borders, input borders |
-| Destructive | `--destructive` | `oklch(0.577 0.245 27.325)` | Errors, "刪除", validation failures |
+| Background | `--background` | `oklch(0.204 0.021 162.1)` | Page / showroom canvas |
+| Foreground | `--foreground` | `oklch(0.950 0.014 84.6)` | Primary cream text |
+| Card | `--card` | `oklch(0.245 0.025 158.9)` | Vehicle cards, panels |
+| Muted FG | `--muted-foreground` | `oklch(0.811 0.024 82.1)` | Spec labels, captions |
+| Border | `--border` | `oklch(0.38 0.024 157)` | Hairline rules |
+| Gold | `--gold` | `oklch(0.729 0.089 81.2)` | Prices, editorial accents (`#C4A265`) |
+| Gold FG | `--gold-foreground` | `oklch(0.204 0.021 162.1)` | Text on gold fills |
+| LINE | `--line` | `oklch(0.724 0.205 148.6)` | LINE CTA fill only (`#06C755`) |
+| LINE FG | `--line-foreground` | `oklch(0.204 0.021 162.1)` | Text on LINE buttons (AA contrast) |
+| Primary | `--primary` | same as `--gold` | Token alias for shadcn primitives |
+| Destructive | `--destructive` | `oklch(0.65 0.18 27)` | Errors only |
 
-### Dark Theme
+### Contrast (measured)
 
-| Role | CSS variable | oklch value |
-|---|---|---|
-| Background | `--background` | `oklch(0.14 0.01 250)` |
-| Foreground | `--foreground` | `oklch(0.88 0.005 250)` |
-| Card | `--card` | `oklch(0.19 0.012 250)` |
-| Primary | `--primary` | `oklch(0.55 0.12 250)` (lighter, more luminous) |
+- Cream on forest: **15.4:1**
+- Gold on forest: **7.4:1**
+- Muted cream on forest: **9.9:1**
+- Forest text on LINE green: **7.9:1**
+- Forest text on gold: **7.4:1**
+
+White text on LINE green is only 2.3:1, so LINE buttons use `--line-foreground` (forest), not white.
 
 ### Color Rules
 
-- **Navy is the ONLY accent.** Never introduce a second hue for decoration. If you need contrast inside a card, use the muted/secondary scale, not a new color.
-- **Destructive red is reserved for errors and confirmations.** Never use it for emphasis or "hot" badges (use foreground bold instead).
-- **No raw hex codes in components.** Always use `bg-primary`, `text-foreground`, `border-border`, etc. — never `bg-[#1c69d4]`.
-- **Charts:** use the `--chart-1` through `--chart-5` ramp. They are tuned to harmonize with the navy primary.
+- Gold is for prices and editorial accents. Do not paint large surfaces gold.
+- LINE green appears only on LINE actions (`LINE 詢問這台`, `LINE @825oftez`).
+- Destructive red is reserved for errors.
+- No raw hex in components, except when a third-party brand mark must match a documented token already defined here.
+- Hairlines use `border-border`, never heavy drop shadows.
 
 ---
 
@@ -70,230 +76,187 @@ This document explains *why* the tokens look the way they do and *how* to use th
 
 ### Font Stack
 
-Defined in `index.css`:
 ```css
---font-sans: "Inter", "Noto Sans TC", system-ui, sans-serif;
+--font-sans: "Noto Sans TC", system-ui, sans-serif;
+--font-display: "Noto Serif TC", "Noto Sans TC", serif;
 ```
 
-- **Inter** handles all Latin characters, numbers, and UI labels.
-- **Noto Sans TC** automatically picks up Chinese glyphs (Traditional Chinese — 繁體中文).
-- The fallback to `system-ui` keeps SSR snapshots correct before web fonts load.
+- **Noto Serif TC** — hero, section titles, shop name, vehicle names on cards
+- **Noto Sans TC** — body, navigation, specs, buttons, forms
+- Do **not** use an all-Inter stack
 
 ### Hierarchy
 
-| Role | Tailwind class | Size | Weight | Line height | Notes |
-|---|---|---|---|---|---|
-| Display Hero | `text-5xl md:text-6xl font-light tracking-tight` | 48–60px | 300 | 1.10 | Landing page headlines, vehicle detail title |
-| Section Heading | `text-3xl font-semibold tracking-tight` | 30px | 600 | 1.20 | Major page sections |
-| Card Title | `text-xl font-semibold` | 20px | 600 | 1.30 | Vehicle name on a card |
-| Price | `text-2xl font-bold tabular-nums` | 24px | 700 | 1.20 | Always `tabular-nums` so prices align |
-| Body | `text-base` | 16px | 400 | 1.50 | Default body |
-| Body Small | `text-sm` | 14px | 400 | 1.50 | Vehicle metadata (year, mileage) |
-| Meta / Caption | `text-xs text-muted-foreground` | 12px | 400 | 1.40 | Timestamps, "已下架", source labels |
-| Button | `text-sm font-medium` | 14px | 500 | 1.20 | Standard shadcn button |
-| Nav | `text-sm font-medium` | 14px | 500 | 1.20 | Navigation links |
+| Role | Treatment | Notes |
+|---|---|---|
+| Display Hero | `font-display` clamp ~2.5–4.5rem, weight 700 | Left-aligned, cream, high contrast over photography |
+| Section Heading | `font-display text-4xl` | e.g. 在售車輛 |
+| Card Title | `font-display text-xl` | Brand + model |
+| Price | `text-2xl md:text-3xl font-semibold tabular-nums text-gold` | Always `tabular-nums` |
+| Body | `text-base` / 17px on homepage | Line-height ~1.65 for Chinese |
+| Spec label | `text-sm text-muted-foreground` | 年式 / 里程 / 外裝 |
+| Spec value | `text-sm tabular-nums text-foreground` | Mileage and years |
+| Button | `text-base font-medium` | 16px minimum on mobile |
 
 ### Typography Principles
 
-1. **Light display, medium body** — weight 300 for hero headlines (whispered authority), weight 400/500 for body, weight 600/700 for emphasis. **Avoid weight 800/900** — too aggressive for the warm-Taiwanese tone.
-2. **`tabular-nums` for ALL prices and mileage.** Numbers must align in vertical lists. This is non-negotiable on vehicle cards.
-3. **Tight tracking on display, normal on body.** Use `tracking-tight` only at `text-3xl` and above.
-4. **Never uppercase Chinese.** BMW's signature uppercase display only applies to Latin headings — Chinese characters do not have case. For Chinese hero text, lean on weight contrast (300 for the headline, 700 for one accent word) instead.
-5. **Line heights stay tight.** 1.10–1.50 across the system. Never use Tailwind's default `leading-loose`.
-
-### Mixed-language headlines
-
-When a headline mixes Chinese and Latin (very common — "Toyota RAV4 2020 年式"), wrap with `font-sans` and trust the cascade. Do **not** manually swap fonts mid-string.
+1. **`tabular-nums` on every price and mileage.**
+2. Never uppercase Chinese.
+3. Mixed Chinese + Latin strings stay in one element; let the cascade pick glyphs.
+4. Avoid weight 800/900.
 
 ---
 
 ## 4. Components
 
-### Buttons (shadcn `Button`)
+### Buttons
 
-- **Primary CTA** (`variant="default"`): `bg-primary text-primary-foreground` — used for "聯繫業務", "預約賞車", "申請貸款"
-- **Secondary** (`variant="secondary"`): `bg-secondary text-secondary-foreground` — used for "看更多", "返回"
-- **Outline** (`variant="outline"`): used for tertiary actions
-- **Ghost** (`variant="ghost"`): used inside cards or toolbars
-- **Destructive** (`variant="destructive"`): only for "刪除", "取消預約", confirmation dialogs
-- Border radius: always `--radius` (10px). Never `rounded-full` for primary CTAs (looks consumer-app, not premium).
-- Use `gap-2` between icon and label inside buttons.
-- Sizing: `sm` for inline / table actions, `default` for forms, `lg` for landing-page CTAs.
+- **LINE CTA**: `bg-line text-line-foreground`, square / 3px radius, min-height 48px. Label on stock cards: **LINE 詢問這台**
+- **Secondary / detail**: outlined cream hairline, transparent fill. Label on stock cards: **看詳細**
+- **Primary gold fill**: reserved for rare editorial actions, never for LINE
+- Never `rounded-full` for primary CTAs
+- Touch target ≥ 44px; homepage actions use 48px
 
-### Vehicle Cards (the most important component)
+### Vehicle Cards
 
-**Anatomy:**
-1. Full-width photo, 4:3 aspect ratio, `rounded-t-[var(--radius)]`
-2. Brand + model — `text-xl font-semibold`
-3. Year, mileage, transmission — `text-sm text-muted-foreground`, separated by `·`
-4. Price — `text-2xl font-bold tabular-nums text-foreground` (NOT primary; price is data, not a CTA)
-5. Optional badge row — "認證好車", "新到貨" — small chips, `bg-secondary`
-6. CTA — `Button` primary, full width on mobile, auto on desktop
+Anatomy, matching the boutique stock list:
 
-**Rules:**
-- Card uses `bg-card border border-border` — never raw white, always the token (so dark mode works).
-- Hover state: subtle lift only — `hover:shadow-md transition-shadow`. **No** color shifts, no border color change.
-- Photography always loads from a CDN with `loading="lazy"` except above-the-fold. Use a skeleton (`Skeleton` from shadcn) for loading states, never a spinner.
+1. Full-width photo, consistent **4:3** frame
+2. Brand kicker in muted cream
+3. Car name in Noto Serif TC
+4. Price in gold, `tabular-nums`
+5. Hairline key-value rows: 年式、里程、外裝 (and 排氣量 when present)
+6. Dual square actions: LINE 詢問這台 + 看詳細
 
-### Forms (loan inquiry, book visit)
+Rules:
+- Card sits on `--card` with a hairline `border-border`
+- Photography is never tinted
+- `loading="lazy"` below the fold; hero photo is eager / high priority
+- Missing photo: Lucide car silhouette on `--muted`, never a stock photo
 
-- Labels: `text-sm font-medium mb-1.5`
-- Inputs: `h-11` (44px touch target — Taiwanese mobile users), `rounded-[var(--radius)]`, `border-border`
-- Required marker: small `text-destructive` asterisk after the label
-- Helper text: `text-xs text-muted-foreground mt-1`
-- Phone input: always allow `09xxxxxxxx` and `09xx-xxx-xxx` formats — never reject hyphens
-- Submit button: full width on mobile, `lg` size, primary variant
+### Forms
 
-### Navigation
+- Labels: `text-sm font-medium`
+- Inputs: `h-11` minimum, `rounded-[var(--radius)]`, `border-border`
+- Phone input accepts `09xxxxxxxx` and `09xx-xxx-xxx`
 
-- Desktop: horizontal nav, `text-sm font-medium`, items separated by generous space (32px)
-- Mobile: hamburger → full-screen sheet (shadcn `Sheet`), not a dropdown
-- Active state: `text-primary` (no underline, no background)
-- Logo position: top-left, fixed height 40px
+### Navigation / Header
 
-### LINE Flex Cards (server-rendered)
+- Phone `0936-812-818` as a `tel:` link, always visible
+- Hours `每日 09:30–20:00`, always visible
+- Quiet type, no clutter, no fake counters
 
-These live in `server/lineFlexTemplates.ts`. The DESIGN.md applies in spirit:
-- Hero image full-width, `aspectRatio: "320:213"` (close to 4:3)
-- Vehicle name: `weight: "bold"`, `size: "lg"`
-- Price: `weight: "bold"`, `color: "#1F2937"` (matches `--foreground` light mode)
-- CTA buttons: `style: "primary"`, `color: "#1F3A8A"` (matches `--primary` light mode)
-- See `lineFlexTemplates.ts` for the canonical templates — keep this doc and that file in sync.
+### LINE Flex Cards
+
+Server-rendered templates in `server/lineFlexTemplates.ts` stay in spirit with this doc: real photo, bold name, readable price, LINE CTA.
 
 ---
 
 ## 5. Layout & Spacing
 
-### Spacing Scale (Tailwind defaults — do not invent new ones)
+Tailwind spacing scale only: `0, 0.5, 1, 1.5, 2, 3, 4, 6, 8, 12, 16, 24, 32`
 
-`0, 0.5, 1, 1.5, 2, 3, 4, 6, 8, 12, 16, 24, 32` (× 4px)
+- Section padding: generous (`py-16 md:py-24`)
+- Card padding: `p-4 md:p-5`
+- Container: existing `.container`, max-width 1280px
+- Stock list: 1 column on mobile, 2 on tablet, 3 on desktop — even rhythm, same photo ratio
+- Hero: real listing photo, serif headline, no decorative blobs
 
-- Use `gap-*` for flex/grid, never margin-on-children
-- Section padding: `py-12 md:py-20` for major sections, `py-6 md:py-8` for compact ones
-- Card padding: `p-4 md:p-6`
-- Container: existing `.container` class in `index.css` already handles max-width 1280px
-
-### Grid
-
-- Vehicle list: `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6`
-- Form layout: single column on mobile, 2-column on `md:` (label left, field right) only for admin pages
-- Hero: full-bleed (`-mx-4` or absolute positioning)
-
-### Border Radius (the big BMW deviation)
-
-The BMW DESIGN.md says **0px radius everywhere**. We deliberately deviate.
+### Border Radius
 
 | Element | Radius |
 |---|---|
-| Cards, buttons, inputs | `var(--radius)` = 10px |
-| Small elements (badges, chips) | `var(--radius-sm)` = 6px |
-| Large elements (modals, drawers) | `var(--radius-lg)` = 10px (same as base in this system) |
-| Photos inside cards | `var(--radius)` top corners only when they sit at the top of a card |
-| Avatars | `rounded-full` (the only place full-round is allowed) |
-
-**Why softer than BMW:** kun-auto serves a Taiwanese local market where extreme German angularity feels cold and unfamiliar. 10px is the line where "premium" meets "approachable."
+| Cards, buttons, inputs | `var(--radius)` = 3px |
+| Small chips | 2px |
+| Photos | square corners inside the card frame |
+| Floating chat / wishlist | may stay circular as compact icon buttons |
 
 ---
 
 ## 6. Depth & Elevation
 
-| Level | Treatment | Use |
-|---|---|---|
-| 0 — Photography | Full-bleed image, no shadow | Hero sections, vehicle photos |
-| 1 — Flat | Token color (`bg-card`), `border-border` | Default cards |
-| 2 — Hover | `shadow-md` | Card hover |
-| 3 — Floating | `shadow-lg` | Modals, popovers |
-| 4 — Anchored | `shadow-xl` | Floating action buttons, sticky LINE button |
-
-**Shadow philosophy:** depth comes from the **dark hero / white content** rhythm, not from drop shadows piled on every card. Use shadows sparingly. If you find yourself adding `shadow-2xl`, you're probably solving the wrong problem.
+Depth comes from photography against the forest canvas and hairline borders.
+Do not pile drop shadows on every card. Hover may lift a card by 2–4px; that is enough.
 
 ---
 
 ## 7. Imagery
 
-- **Vehicle photos** are the emotional core of the site. Always full-color, never tinted, never with overlays unless absolutely required for legibility.
-- **Hero photos** should be wide cinematic crops (16:9 or 21:9), often dark-toned, with the headline overlaid bottom-left.
-- **Car listings** use 4:3 — close to what real estate listings use, gives space for the whole vehicle.
-- **Lazy load everything below the fold** (`loading="lazy"`) — Taiwanese mobile networks vary widely, performance is a feature.
-- **Use `<img>` with `srcset`**, not background-images, so users can long-press to save (a real customer behavior here).
-- **No stock photos.** Every car shown should be a real vehicle from inventory. If the inventory image is missing, show a clean placeholder card with the silhouette icon, never a generic "car" stock photo.
+- Real inventory photography only
+- Hero: eager, `fetchPriority="high"`
+- Below the fold: `loading="lazy"`
+- Use `<img>` so customers can long-press to save
+- Missing image: silhouette placeholder, never a generic stock car
 
 ---
 
-## 8. Do's and Don'ts
+## 8. AI-cliche ban list
+
+These are prohibited on every customer-facing surface:
+
+- Purple/indigo gradients or decorative gradient blobs
+- All-Inter font stacks
+- Emoji used as UI icons or bullet points (use clean SVG/Lucide icons or typography)
+- Generic 3-column AI feature-card grids
+- Overused pill / heavy rounded corners everywhere
+
+Also forbidden (product constraints):
+
+- Fake social proof, unverified Google ratings, 「2,000+ 車主」, live-viewer counters
+- Stock photography
+- Hardcoded palette hex in components
 
 ### Do
-- ✅ Use CSS variables (`bg-primary`, `text-foreground`) — never raw hex
-- ✅ Keep navy as the only chromatic accent
-- ✅ Use `tabular-nums` on every price and mileage value
-- ✅ Pair Inter + Noto Sans TC via the `--font-sans` cascade
-- ✅ 10px radius on cards/buttons, 6px on chips, full-round only on avatars
-- ✅ Tight line-heights (1.10–1.50)
-- ✅ Lazy-load below-the-fold images
-- ✅ Use shadcn primitives — don't roll custom inputs/buttons
 
-### Don't
-- ❌ Hardcode hex colors in components (`bg-[#1c69d4]`) — use tokens
-- ❌ Introduce a second accent color (orange "hot deal" badges, green "available" pills, etc.) — use weight + token grays instead
-- ❌ Use weight 800/900 for body text — too aggressive for Chinese
-- ❌ Use `rounded-full` for buttons (consumer-app feel)
-- ❌ Use stock car photos
-- ❌ Add drop shadows to compensate for unclear hierarchy — fix the hierarchy
-- ❌ Use generic spinners — use shadcn `Skeleton`
-- ❌ Mix font families mid-string (let the cascade handle CJK)
+- Use CSS variables (`bg-background`, `text-gold`, `bg-line`)
+- Keep gold for prices / editorial accents
+- Keep LINE green on LINE buttons only
+- Use `tabular-nums` on prices and mileage
+- Pair Noto Serif TC + Noto Sans TC
+- 2–4px radius on cards and buttons
+- Lazy-load below-the-fold images
 
 ---
 
 ## 9. Responsive Behavior
 
-### Breakpoints (Tailwind defaults)
-
 | Name | Min width | Primary use |
 |---|---|---|
-| Default | 0 | Mobile-first, single column |
-| `sm` | 640 | Phablet / small tablet |
-| `md` | 768 | Tablet — 2-column grids appear |
-| `lg` | 1024 | Desktop — 3-column grids, sidebar visible |
-| `xl` | 1280 | Wide desktop — max content width |
-| `2xl` | 1536 | Ultra-wide — limit content, expand hero |
+| Default | 0 | Mobile-first, single column stock |
+| `sm` | 640 | Small tablet |
+| `md` | 768 | 2-column stock |
+| `lg` | 1024 | Desktop header with inline phone |
+| `xl` | 1280 | Max content width |
 
-### Mobile-first defaults
-
-- Most users hit kun-auto from a LINE in-app browser on mobile. **Design mobile first**, then enhance for desktop.
-- Touch targets: minimum `h-11` (44px) for any interactive element
-- Tap-to-call links (`tel:`) on every phone number
-- LINE share button visible on every vehicle detail page
-- Sticky footer CTA on mobile vehicle pages: "聯繫業務" + "加 LINE" pair
+- Most visits come from a LINE in-app browser. Design mobile first.
+- Touch targets ≥ 44px
+- `tel:` links on every phone number
+- Homepage floating heart / chat stay in the right rail and must not cover card buttons (see PR #122)
+- Sticky booking bar must not hide the last card actions
 
 ---
 
 ## 10. Agent Prompt Guide
 
-When asking an AI agent to build or refactor a UI element, copy one of these prompts as a starter:
-
 ### Vehicle Card
-> "Build a vehicle card using the kunjia DESIGN.md. Use `bg-card border border-border rounded-[var(--radius)]`. Photo is 4:3 with `rounded-t-[var(--radius)]`. Brand + model in `text-xl font-semibold`, year/mileage in `text-sm text-muted-foreground`, price in `text-2xl font-bold tabular-nums`. CTA is shadcn Button primary, full-width on mobile."
+> Build a homepage vehicle card from DESIGN.md. 4:3 photo, serif car name, gold `tabular-nums` price, hairline rows for 年式 / 里程 / 外裝, then two square buttons: LINE 詢問這台 (`bg-line`) and 看詳細 (outline).
 
-### Hero Section
-> "Build a hero section using the kunjia DESIGN.md. Full-bleed dark vehicle photography background. Headline at `text-5xl md:text-6xl font-light tracking-tight` with mixed Chinese + brand name. CTA primary Button size `lg`. No drop shadows on the headline — let the photo carry it."
-
-### Form (loan inquiry, book visit)
-> "Build the form using the kunjia DESIGN.md and shadcn primitives. Inputs `h-11` for touch targets, labels `text-sm font-medium mb-1.5`, helper text `text-xs text-muted-foreground mt-1`. Required marker is a `text-destructive` asterisk. Submit is full-width primary Button size `lg`."
+### Hero
+> Full-bleed real listing photo, cream Noto Serif TC headline, phone + hours visible, no gradient blobs.
 
 ### Quick token reference
-- Primary: `bg-primary` / `text-primary`
-- Surface: `bg-background`, `bg-card`, `bg-muted`
-- Text: `text-foreground` / `text-muted-foreground`
-- Borders: `border-border`
-- Radius: `rounded-[var(--radius)]` (10px) / `rounded-sm` (6px)
-- Font weights: 300 (display only), 400 (body), 500 (UI), 600/700 (emphasis) — avoid 800/900
-- Always: `tabular-nums` on prices and mileage
+- Canvas: `bg-background` / `text-foreground`
+- Card: `bg-card border-border`
+- Price: `text-gold tabular-nums`
+- LINE: `bg-line text-line-foreground`
+- Radius: `rounded-[var(--radius)]` (3px)
+- Fonts: `font-display` for headings, `font-sans` for body
 
 ---
 
 ## 11. Maintenance
 
-- **When you change `client/src/index.css`**, update Section 2 of this doc in the same commit.
-- **When you add a new component pattern that other AI agents should reuse**, add it to Section 4.
-- **When you find yourself reaching for a hex code in a component**, that's a signal to add a token to `index.css` and reference it here — not to hardcode.
-- This doc is meant to be **read by AI agents at the start of UI work**. Reference it in `CLAUDE.md` so it loads automatically.
+- When you change `client/src/index.css`, update Section 2 in the same commit.
+- When you add a reusable pattern, add it to Section 4.
+- If you reach for a hex code, add a token instead.
+- Inner pages after the homepage should follow this same document once the homepage is approved.

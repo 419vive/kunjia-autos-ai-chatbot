@@ -44,7 +44,7 @@ function Panel({ car, open, onOpen }: { car: FeaturedCar; open: boolean; onOpen:
       />
       <div className="accordion-caption">
         <p className="font-display text-2xl leading-none">{name}</p>
-        <p className="text-sm tabular-nums">{year} · {price}</p>
+        <p className="text-sm tabular-nums text-gold">{year} · {price}</p>
         <a href={`/vehicle/${car.id}`}>看這台車</a>
       </div>
     </article>
@@ -65,10 +65,12 @@ export default function FeaturedAccordion({ cars }: { cars: FeaturedCar[] }) {
   return (
     <section id="featured" className="featured" aria-labelledby="featured-title">
       <div className="container">
-        <p className="section-kicker">8891 實拍，庫存裡最新的 {cars.length} 台</p>
+        <p className="section-kicker">FEATURED</p>
         <h2 ref={titleRef} id="featured-title" className="mask-heading font-display text-4xl sm:text-5xl">
           <span>先看這幾台</span>
         </h2>
+        <p className="mt-3 text-muted-foreground">8891 實拍，庫存裡最新的 {cars.length} 台</p>
+        <hr className="section-rule" />
         <div className="accordion">
           {cars.map((car) => (
             <Panel
