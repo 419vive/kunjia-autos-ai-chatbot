@@ -1376,20 +1376,20 @@ async function generateAeoContent(): Promise<string> {
         const price = v.priceDisplay || `${v.price}萬`;
         const mileage = v.mileage ? `｜${v.mileage}` : "";
         return `
-          <li style="margin-bottom:0.75rem;padding-bottom:0.75rem;border-bottom:1px solid rgba(255,255,255,0.1);">
-            <a href="${baseUrl}/vehicle/${v.id}" style="color:#C4A265;text-decoration:none;font-weight:500;">${v.brand} ${v.model} ${year}</a>
-            <span style="color:rgba(255,255,255,0.7);margin-left:0.5rem;">${price}${mileage}</span>
+          <li style="margin-bottom:0.75rem;padding-bottom:0.75rem;border-bottom:1px solid #E4DFD6;">
+            <a href="${baseUrl}/vehicle/${v.id}" style="color:#8A682E;text-decoration:none;font-weight:500;">${v.brand} ${v.model} ${year}</a>
+            <span style="color:#5A564F;margin-left:0.5rem;">${price}${mileage}</span>
           </li>`;
       }).join("");
       vehicleListHtml = `
         <div style="margin-bottom:2rem;">
-          <h3 style="font-size:1.125rem;font-weight:700;color:white;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:2px solid #C4A265;">
+          <h3 style="font-size:1.125rem;font-weight:700;color:#1A1917;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:2px solid #8A682E;">
             🚗 在售車輛庫存（${vehicleCount}台）
           </h3>
           <ul style="list-style:none;padding:0;margin:0;columns:1;">
             ${vehicleItems}
           </ul>
-          <a href="${baseUrl}/" style="display:inline-block;margin-top:1rem;color:#C4A265;text-decoration:none;font-weight:500;">
+          <a href="${baseUrl}/" style="display:inline-block;margin-top:1rem;color:#8A682E;text-decoration:none;font-weight:500;">
             → 查看全部 ${vehicleCount} 台車輛
           </a>
         </div>`;
@@ -1402,20 +1402,20 @@ async function generateAeoContent(): Promise<string> {
   const blogList = uniqueBlogPosts().slice(0, 8);
   const articleItems = blogList.map(p => `
     <li style="margin-bottom:0.75rem;">
-      <a href="${baseUrl}/blog/${p.slug}" style="color:#C4A265;text-decoration:none;font-weight:500;">${p.title}</a>
-      <p style="color:rgba(255,255,255,0.6);font-size:0.875rem;margin:0.25rem 0 0 0;">${p.description.slice(0, 60)}...</p>
+      <a href="${baseUrl}/blog/${p.slug}" style="color:#8A682E;text-decoration:none;font-weight:500;">${p.title}</a>
+      <p style="color:#5A564F;font-size:0.875rem;margin:0.25rem 0 0 0;">${p.description.slice(0, 60)}...</p>
     </li>`
   ).join("");
 
   const articlesHtml = `
     <div style="margin-bottom:2rem;">
-      <h3 style="font-size:1.125rem;font-weight:700;color:white;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:2px solid #C4A265;">
+      <h3 style="font-size:1.125rem;font-weight:700;color:#1A1917;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:2px solid #8A682E;">
         📚 購車攻略文章
       </h3>
       <ul style="list-style:none;padding:0;margin:0;">
         ${articleItems}
       </ul>
-      <a href="${baseUrl}/blog" style="display:inline-block;margin-top:1rem;color:#C4A265;text-decoration:none;font-weight:500;">
+      <a href="${baseUrl}/blog" style="display:inline-block;margin-top:1rem;color:#8A682E;text-decoration:none;font-weight:500;">
         → 查看全部購車攻略
       </a>
     </div>`;
@@ -1423,25 +1423,25 @@ async function generateAeoContent(): Promise<string> {
   // Business info section
   const businessHtml = `
     <div style="margin-bottom:2rem;" itemscope itemtype="https://schema.org/AutoDealer">
-      <h3 style="font-size:1.125rem;font-weight:700;color:white;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:2px solid #C4A265;">
+      <h3 style="font-size:1.125rem;font-weight:700;color:#1A1917;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:2px solid #8A682E;">
         📍 聯絡資訊
       </h3>
-      <p style="font-size:1.25rem;font-weight:700;color:white;margin-bottom:0.5rem;" itemprop="name">崑家汽車 KUN MOTORS</p>
-      <p style="color:rgba(255,255,255,0.8);margin-bottom:1rem;line-height:1.6;" itemprop="description">
+      <p style="font-size:1.25rem;font-weight:700;color:#1A1917;margin-bottom:0.5rem;" itemprop="name">崑家汽車 KUN MOTORS</p>
+      <p style="color:#5A564F;margin-bottom:1rem;line-height:1.6;" itemprop="description">
         高雄在地40年二手車行，全車第三方認證、實車實價、保證里程。精選Toyota、Honda、BMW、Benz等品牌優質中古車。
       </p>
-      <div style="display:grid;gap:0.5rem;color:rgba(255,255,255,0.9);" itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+      <div style="display:grid;gap:0.5rem;color:#1A1917;" itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
         <p style="margin:0;">📍 地址：<span itemprop="streetAddress">大順二路269號</span>，<span itemprop="addressLocality">三民區</span>，<span itemprop="addressRegion">高雄市</span> <span itemprop="postalCode">807</span>（肯德基斜對面）</p>
-        <p style="margin:0;">📞 電話：<a href="tel:+886936812818" style="color:#C4A265;text-decoration:none;" itemprop="telephone">0936-812-818</a>（賴先生）</p>
+        <p style="margin:0;">📞 電話：<a href="tel:+886936812818" style="color:#8A682E;text-decoration:none;" itemprop="telephone">0936-812-818</a>（賴先生）</p>
         <p style="margin:0;">⏰ 營業時間：${SHOP_HOURS}</p>
         <p style="margin:0;">💬 LINE官方帳號：<a href="${LINE_OA_URL}" style="color:#06C755;text-decoration:none;font-weight:500;" itemprop="sameAs" target="_blank" rel="noopener">@825oftez</a></p>
       </div>
-      <div style="margin-top:1rem;padding:1rem;background:rgba(255,255,255,0.05);border-radius:8px;">
-        <p style="color:rgba(255,255,255,0.9);margin:0;font-size:0.9375rem;">
-          <strong style="color:white;">服務項目：</strong>二手車買賣、汽車貸款、過戶代辦、外縣市免費接駁、舊車收購
+      <div style="margin-top:1rem;padding:1rem;background:#FFFFFF;border:1px solid #E4DFD6;border-radius:3px;">
+        <p style="color:#1A1917;margin:0;font-size:0.9375rem;">
+          <strong style="color:#1A1917;">服務項目：</strong>二手車買賣、汽車貸款、過戶代辦、外縣市免費接駁、舊車收購
         </p>
-        <p style="color:rgba(255,255,255,0.9);margin:0.5rem 0 0 0;font-size:0.9375rem;">
-          <strong style="color:white;">服務地區：</strong>高雄、台南、屏東、嘉義、台中及外縣市
+        <p style="color:#1A1917;margin:0.5rem 0 0 0;font-size:0.9375rem;">
+          <strong style="color:#1A1917;">服務地區：</strong>高雄、台南、屏東、嘉義、台中及外縣市
         </p>
       </div>
     </div>`;
@@ -1449,33 +1449,33 @@ async function generateAeoContent(): Promise<string> {
   // FAQ section for AEO
   const homepageFaqs = getHomepageFaqs();
   const faqItems = homepageFaqs.slice(0, 6).map((f: { q: string; a: string }) => `
-    <div style="margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,0.1);">
-      <dt style="color:white;font-weight:600;margin-bottom:0.5rem;">Q：${f.q}</dt>
-      <dd style="color:rgba(255,255,255,0.8);margin:0;line-height:1.6;">A：${f.a}</dd>
+    <div style="margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid #E4DFD6;">
+      <dt style="color:#1A1917;font-weight:600;margin-bottom:0.5rem;">Q：${f.q}</dt>
+      <dd style="color:#5A564F;margin:0;line-height:1.6;">A：${f.a}</dd>
     </div>`
   ).join("");
 
   const faqHtml = `
     <div style="margin-bottom:2rem;">
-      <h3 style="font-size:1.125rem;font-weight:700;color:white;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:2px solid #C4A265;">
+      <h3 style="font-size:1.125rem;font-weight:700;color:#1A1917;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:2px solid #8A682E;">
         ❓ 常見問題
       </h3>
       <dl style="margin:0;">
         ${faqItems}
       </dl>
-      <a href="${baseUrl}/faq" style="display:inline-block;margin-top:0.5rem;color:#C4A265;text-decoration:none;font-weight:500;">
+      <a href="${baseUrl}/faq" style="display:inline-block;margin-top:0.5rem;color:#8A682E;text-decoration:none;font-weight:500;">
         → 查看更多常見問題
       </a>
     </div>`;
 
   // Visible, styled section at the bottom of the page
   // Uses inline styles for consistency since this is outside React's control
-  // Matches site's dark navy theme (#1e2a38) used in footer
+  // Matches the warm-paper showroom canvas so the homepage stays sunlit below the footer.
   return `
     <!-- AEO Content: Server-rendered, visible section for SEO and non-JS clients -->
-    <div id="aeo-content" style="background:#1e2a38;color:white;font-family:system-ui,-apple-system,'Noto Sans TC',sans-serif;padding:3rem 1rem;margin-top:-1px;">
+    <div id="aeo-content" style="background:#F8F6F1;color:#1A1917;font-family:system-ui,-apple-system,'Noto Sans TC',sans-serif;padding:3rem 1rem;margin-top:-1px;border-top:1px solid #E4DFD6;">
       <div style="max-width:1200px;margin:0 auto;">
-        <h2 style="font-size:1.5rem;font-weight:700;color:white;margin-bottom:2rem;text-align:center;">
+        <h2 style="font-size:1.5rem;font-weight:700;color:#1A1917;margin-bottom:2rem;text-align:center;">
           崑家汽車｜高雄在地40年二手車行
         </h2>
         <div style="display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">

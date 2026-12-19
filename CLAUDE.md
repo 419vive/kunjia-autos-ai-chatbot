@@ -59,14 +59,23 @@ This repo has multiple memory layers. USE them — do not claim you'll "forget t
 ## Frontend Design System
 
 - **Read [`kun-auto-chatbot/docs/DESIGN.md`](kun-auto-chatbot/docs/DESIGN.md) before any UI work**
-- Defines tokens, typography (Inter + Noto Sans TC), components, vehicle-card patterns
-- Adapted from VoltAgent's BMW DESIGN.md, rebuilt around shadcn/ui + Tailwind v4 + oklch tokens
-- **Tokens, not hex codes**: use `bg-primary`, `text-foreground`, never `bg-[#1c69d4]`
-- **Single accent**: deep navy is the only chromatic color — never introduce a second hue
-- **Always `tabular-nums`** on prices and mileage
-- **10px radius** on cards/buttons (softer than BMW's 0px — Taiwanese local-business warmth)
-- If `DESIGN.md` and `client/src/index.css` disagree, `index.css` wins — update the doc
+- Canonical tokens live in `kun-auto-chatbot/client/src/index.css`. If `DESIGN.md` and `index.css` disagree, `index.css` wins — update the doc.
+- Palette: bright warm-paper showroom (`--background`, hex reference `#F8F6F1`), white cards, stone hairlines (`#E4DFD6`), charcoal type (`#1A1917`), warm stone secondary text (`#5A564F`), and bronze-gold (`--gold`, hex reference `#8A682E`) for prices and editorial accents. Primary buttons are charcoal ink with white text. LINE green (`--line`, `#06C755`) with white text is reserved for LINE CTA buttons only.
+- The warm-paper canvas is the canonical system for the site. Homepage layout stays square-edged and editorial.
+- Typography: **Noto Serif TC** for display and section headings; **Noto Sans TC** for body and specs. Always `tabular-nums` on prices and mileage.
+- Shape: square or 2–4px radius on cards and buttons. Touch targets stay at least 44px.
+- **Tokens, not hex codes**: use `bg-background`, `text-foreground`, `text-gold`, `bg-line`. Do not hardcode palette hex in components.
 - Ensure input validation at system boundaries
+
+### AI-cliche ban list
+
+Do not ship any of the following:
+
+- Purple/indigo gradients or decorative gradient blobs
+- All-Inter font stacks
+- Emoji used as UI icons or bullet points (use SVG/Lucide icons or typography)
+- Generic 3-column AI feature-card grids
+- Overused pill shapes or heavy rounded corners
 
 ### Project Config
 

@@ -35,19 +35,19 @@ export default function WelcomeBack() {
   };
 
   return (
-    <div className="border-b bg-gradient-to-r from-primary/5 via-primary/10 to-primary/5 animate-in slide-in-from-top duration-500">
+    <div className="border-b border-border bg-card">
       <div className="container py-3">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             {/* Thumbnail */}
             {lastCar.photo && (
-              <a href={`/vehicle/${lastCar.id}`} className="shrink-0 h-10 w-14 rounded-lg overflow-hidden bg-muted">
+              <a href={`/vehicle/${lastCar.id}`} className="shrink-0 h-10 w-14 overflow-hidden bg-muted">
                 <img src={lastCar.photo} alt={`${lastCar.brand} ${lastCar.model}`} className="h-full w-full object-cover" />
               </a>
             )}
             <div className="min-w-0">
               <p className="text-sm font-medium truncate">
-                歡迎回來！上次看了 <span className="text-primary font-bold">{lastCar.brand} {lastCar.model}</span>
+                歡迎回來！上次看了 <span className="text-gold font-bold">{lastCar.brand} {lastCar.model}</span>
               </p>
               <p className="text-xs text-muted-foreground">還有興趣嗎？點這裡繼續了解</p>
             </div>
@@ -55,7 +55,7 @@ export default function WelcomeBack() {
           <div className="flex items-center gap-2 shrink-0">
             <a
               href={`/vehicle/${lastCar.id}`}
-              className="flex items-center gap-1 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+              className="flex items-center gap-1 bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground"
             >
               看看 <ArrowRight className="w-3 h-3" />
             </a>

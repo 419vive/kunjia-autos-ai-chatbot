@@ -1,37 +1,31 @@
-/* Homepage only. Warm paper, one ink accent, motion on transform and opacity. */
+/* Homepage showroom. Tokens come from index.css. Motion uses transform and opacity. */
 
 .home-stage {
   overflow-x: clip;
-  --paper: #f7f5f0;
-  --sand: #efeae2;
-  --ink: #161512;
-  --ink-soft: #5c574e;
-  --hairline: #e4ddd2;
-  --accent: #1d3a5c;
   --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-hover: cubic-bezier(0.25, 1, 0.5, 1);
-  background: var(--paper);
-  color: var(--ink);
-  font-family: "Noto Sans TC", "Inter", system-ui, sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.65;
 }
 
 .home-stage ::selection {
-  background: var(--accent);
-  color: var(--paper);
+  background: var(--gold);
+  color: var(--gold-foreground);
 }
 
 .home-stage :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 
 .home-stage .font-display {
-  font-family: "Noto Serif TC", "Noto Sans TC", serif;
+  font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
   text-wrap: balance;
 }
 
@@ -41,10 +35,108 @@
   left: 0;
   z-index: 60;
   width: 100%;
-  height: 3px;
+  height: 2px;
   transform-origin: 0 50%;
-  background: var(--ink);
+  background: var(--gold);
   pointer-events: none;
+}
+
+.masthead {
+  background: var(--background);
+}
+
+.masthead-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 1.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+}
+
+.masthead-meta a {
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  min-height: min(72vh, 680px);
+  align-items: stretch;
+  background: var(--background);
+}
+
+.hero-photo-frame {
+  position: relative;
+  min-height: min(72vh, 680px);
+  overflow: hidden;
+  background: var(--card);
+  order: 2;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  min-height: min(72vh, 680px);
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: none;
+  padding: 3rem 2rem 3rem 1.5rem;
+  background: var(--background);
+  order: 1;
+}
+
+.hero-kicker {
+  margin: 0 0 0.75rem;
+  color: var(--gold);
+  font-size: 0.875rem;
+  letter-spacing: 0.16em;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(2.4rem, 4.6vw, 4.1rem);
+  line-height: 1.12;
+}
+
+.hero-line {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-line > span {
+  display: block;
+}
+
+.hero-sub {
+  max-width: 32em;
+  margin-top: 1rem;
+  color: var(--foreground);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.home-stage .home-chat-label {
+  display: none;
+}
+
+.home-stage .home-wishlist-float {
+  left: auto;
+  right: 1.5rem;
+  bottom: 6rem;
 }
 
 html.js-reveal .home-stage:not(.is-booted) .masthead,
@@ -66,53 +158,6 @@ html.js-reveal .home-stage.is-booted .hero-sub {
     transform 500ms var(--ease-enter);
 }
 
-html.js-reveal .home-stage.is-booted .masthead { transition-delay: 80ms; }
-html.js-reveal .home-stage.is-booted .nav-item:nth-child(1) { transition-delay: 600ms; }
-html.js-reveal .home-stage.is-booted .nav-item:nth-child(2) { transition-delay: 680ms; }
-html.js-reveal .home-stage.is-booted .nav-item:nth-child(3) { transition-delay: 760ms; }
-html.js-reveal .home-stage.is-booted .nav-item:nth-child(4) { transition-delay: 840ms; }
-html.js-reveal .home-stage.is-booted .hero-sub { transition-delay: 480ms; }
-html.js-reveal .home-stage.is-booted .cta-enter { transition-delay: 860ms; }
-
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  min-height: min(88vh, 820px);
-  align-items: center;
-  background: var(--sand);
-}
-
-.home-stage .home-chat-label {
-  display: none;
-}
-
-/* Both round buttons share the right edge. Desktop sits them in the page margin. */
-.home-stage .home-wishlist-float {
-  left: auto;
-  right: 1.5rem;
-  bottom: 6rem;
-}
-
-.hero-copy {
-  max-width: 42em;
-  padding: 96px 32px 64px;
-}
-
-.hero-title {
-  margin: 0;
-  font-size: clamp(3rem, 7vw, 7.5rem);
-  line-height: 1.05;
-}
-
-.hero-line {
-  display: block;
-  overflow: hidden;
-}
-
-.hero-line > span {
-  display: block;
-}
-
 html.js-reveal .home-stage:not(.is-booted) .hero-line > span {
   transform: translate3d(0, 110%, 0);
 }
@@ -122,50 +167,12 @@ html.js-reveal .home-stage.is-booted .hero-line > span {
   transition: transform 700ms var(--ease-enter);
 }
 
-html.js-reveal .home-stage.is-booted .hero-line:nth-child(1) > span { transition-delay: 200ms; }
-html.js-reveal .home-stage.is-booted .hero-line:nth-child(2) > span { transition-delay: 340ms; }
-
-.hero-sub {
-  max-width: 36em;
-  margin-top: 24px;
-  color: var(--ink-soft);
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 32px;
-}
-
-.hero-photo-frame {
-  position: relative;
-  min-height: 420px;
-  overflow: hidden;
-}
-
-.hero-photo {
-  position: absolute;
-  inset: -12% 0 auto;
-  width: 100%;
-  height: 124%;
-  object-fit: cover;
-  will-change: transform;
-}
-
-html.js-reveal .home-stage:not(.is-booted) .hero-photo {
-  clip-path: inset(0 100% 0 0);
-}
-
-html.js-reveal .home-stage.is-booted .hero-photo {
-  clip-path: inset(0 0 0 0);
-  transition: clip-path 900ms var(--ease-enter);
-  transition-delay: 120ms;
-}
+html.js-reveal .home-stage.is-booted .hero-line:nth-child(1) > span { transition-delay: 160ms; }
+html.js-reveal .home-stage.is-booted .hero-line:nth-child(2) > span { transition-delay: 280ms; }
 
 .featured {
-  padding: 96px 0 64px;
-  background: var(--paper);
+  padding: 5rem 0 3.5rem;
+  background: var(--background);
 }
 
 .mask-heading {
@@ -187,16 +194,25 @@ html.js-reveal .home-stage .mask-heading.is-in > span {
 }
 
 .section-kicker {
-  margin: 0 0 8px;
-  color: var(--ink-soft);
-  font-size: 15px;
+  margin: 0 0 0.5rem;
+  color: var(--gold);
+  font-size: 0.8125rem;
+  letter-spacing: 0.18em;
+}
+
+.section-rule {
+  width: 4.5rem;
+  height: 1px;
+  margin: 1rem 0 0;
+  background: var(--gold);
+  border: 0;
 }
 
 .accordion {
   display: flex;
   gap: 8px;
-  height: 32rem;
-  margin-top: 32px;
+  height: 28rem;
+  margin-top: 2rem;
 }
 
 .accordion-panel {
@@ -204,8 +220,9 @@ html.js-reveal .home-stage .mask-heading.is-in > span {
   flex: 1 1 0;
   min-width: 0;
   overflow: hidden;
-  background: var(--sand);
-  color: var(--paper);
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
   transition: flex-grow 560ms var(--ease-hover);
 }
 
@@ -219,14 +236,6 @@ html.js-reveal .home-stage .mask-heading.is-in > span {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.02);
-  transition: transform 560ms var(--ease-hover);
-}
-
-.accordion-panel:hover img,
-.accordion-panel.is-open img,
-.accordion-panel:focus-within img {
-  transform: scale(1.06);
 }
 
 .accordion-hit {
@@ -246,8 +255,10 @@ html.js-reveal .home-stage .mask-heading.is-in > span {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 24px;
-  background: oklch(0.16 0.01 60 / 0.9);
+  padding: 1.25rem;
+  background: oklch(1 0 0 / 0.94);
+  color: var(--foreground);
+  border-top: 1px solid var(--border);
 }
 
 html.js-reveal .accordion-caption {
@@ -268,30 +279,25 @@ html.js-reveal .accordion-panel:focus-within .accordion-caption {
 }
 
 .accordion-caption a {
-  margin-top: 8px;
-  color: var(--paper);
+  margin-top: 0.5rem;
+  color: var(--gold);
   text-underline-offset: 4px;
+}
+
+.filter-bar {
+  background: var(--background);
 }
 
 .brand-row {
   position: relative;
   display: flex;
-  gap: 4px;
+  gap: 0;
   overflow-x: auto;
-  padding: 4px;
-  background: var(--sand);
+  border-bottom: 1px solid var(--border);
 }
 
 .brand-pill {
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 0;
-  z-index: 0;
-  background: var(--ink);
-  transition:
-    transform 360ms var(--ease-hover),
-    width 360ms var(--ease-hover);
+  display: none;
 }
 
 .brand-chip {
@@ -299,26 +305,33 @@ html.js-reveal .accordion-panel:focus-within .accordion-caption {
   z-index: 1;
   border: 0;
   background: transparent;
-  color: var(--ink);
-  padding: 8px 16px;
-  font-size: 15px;
+  color: var(--muted-foreground);
+  padding: 0.7rem 1rem;
+  font-size: 0.9375rem;
   white-space: nowrap;
 }
 
 .brand-chip[aria-pressed="true"] {
-  color: var(--paper);
+  color: var(--foreground);
+  box-shadow: inset 0 -2px 0 var(--gold);
+}
+
+#stock,
+#featured {
+  scroll-margin-top: 7.5rem;
 }
 
 .stock-grid {
   display: grid;
-  gap: 48px 24px;
+  gap: 2.5rem 1.5rem;
 }
 
 .home-stage .stock-card {
-  border: 0;
-  border-radius: 2px;
-  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
   box-shadow: none;
+  overflow: hidden;
 }
 
 html.js-reveal .home-stage .stock-card:not(.is-in) {
@@ -339,26 +352,90 @@ html.js-reveal .home-stage .stock-card.is-in {
 }
 
 .home-stage .stock-card:hover .card-lift {
-  transform: translate3d(0, -4px, 0);
+  transform: translate3d(0, -3px, 0);
 }
 
-.home-stage .stock-card .photo-frame img,
-.home-stage .stock-card .photo-frame .h-full {
-  transition: transform 520ms var(--ease-hover);
+.spec-rows {
+  margin: 1rem 0 0;
+  border-top: 1px solid var(--border);
 }
 
-.home-stage .stock-card:hover .photo-frame img {
-  transform: scale(1.04);
+.spec-rows > div {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9375rem;
 }
 
-.home-stage .pressable:active {
-  transform: translate3d(0, 1px, 0);
+.spec-rows dt {
+  color: var(--muted-foreground);
+}
+
+.spec-rows dd {
+  margin: 0;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.stock-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.btn-line,
+.btn-detail,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-line.hidden,
+.btn-detail.hidden,
+.btn-ghost.hidden {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .btn-line.hidden,
+  .btn-detail.hidden,
+  .btn-ghost.hidden {
+    display: inline-flex;
+  }
+}
+
+.btn-line {
+  background: var(--line);
+  color: var(--line-foreground);
+}
+
+.btn-detail {
+  border: 1px solid var(--foreground);
+  background: transparent;
+  color: var(--foreground);
+}
+
+.btn-ghost {
+  border: 1px solid var(--border);
+  color: var(--foreground);
 }
 
 .shop-sign {
-  background: var(--ink);
-  color: var(--paper);
-  padding: 96px 0;
+  background: var(--card);
+  color: var(--foreground);
+  padding: 5.5rem 0;
+  border-top: 1px solid var(--border);
 }
 
 .shop-sign a {
@@ -367,42 +444,63 @@ html.js-reveal .home-stage .stock-card.is-in {
 }
 
 .shop-address {
-  margin: 16px 0 0;
+  margin: 1rem 0 0;
   max-width: 12em;
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  line-height: 1.12;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  line-height: 1.15;
+}
+
+.home-stage .site-footer {
+  background: var(--background);
+  color: var(--muted-foreground);
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 768px) {
+  .stock-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 900px) {
-  .stock-grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+  .home-stage main.container,
+  .home-stage #featured .container,
+  .home-stage .shop-sign .container,
+  .home-stage .site-footer .container {
+    padding-right: 5.5rem;
   }
-  .stock-grid > :first-child { grid-column: span 8; }
-  .stock-grid > :nth-child(2),
-  .stock-grid > :nth-child(3) { grid-column: span 6; }
-  .stock-grid > :nth-child(n + 4) { grid-column: span 4; }
+}
+
+@media (min-width: 1100px) {
+  .stock-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
   html.js-reveal .home-stage .stock-card.is-in {
-    transition-delay: calc(var(--i, 0) * 70ms);
+    transition-delay: calc(var(--i, 0) * 60ms);
   }
 }
 
 @media (max-width: 899px) {
   .hero {
-    grid-template-columns: 1fr;
     min-height: 0;
+    grid-template-columns: 1fr;
   }
-  .hero-photo-frame {
+  .hero-photo-frame,
+  .hero-photo {
+    min-height: 52vw;
     order: -1;
-    min-height: 24vw;
-    margin-right: 0;
   }
-  .hero-title { font-size: clamp(2.5rem, 12vw, 3.4rem); }
-  /*
-    The booking bar owns the bottom of the screen, including the safe area.
-    The page scrolls in the space above that bar, with a little extra padding
-    so the last card button, shop-sign link, and footer line can rest fully
-    in view. Heart and chat sit in a right rail above the bar.
-  */
+  .hero-copy {
+    max-width: none;
+    padding: 1.1rem var(--float-rail, 4rem) 2rem 1rem;
+    order: 0;
+  }
+  .hero-title { font-size: clamp(2.1rem, 9vw, 2.8rem); }
+  .stock-actions .btn-line,
+  .stock-actions .btn-detail {
+    font-size: 0.9375rem;
+    padding: 0 0.6rem;
+  }
   html:has(.home-stage),
   body:has(.home-stage) {
     height: 100%;
@@ -413,6 +511,7 @@ html.js-reveal .home-stage .stock-card.is-in {
     --book-bar: 3.75rem;
     box-sizing: border-box;
     min-height: 0;
+    max-height: calc(100dvh - var(--book-bar) - env(safe-area-inset-bottom, 0px));
     height: calc(100dvh - var(--book-bar));
     height: calc(100dvh - var(--book-bar) - env(safe-area-inset-bottom, 0px));
     overflow-y: auto;
@@ -429,11 +528,13 @@ html.js-reveal .home-stage .stock-card.is-in {
   .home-stage .container {
     padding-right: var(--float-rail);
   }
-  .hero-copy { padding: 24px var(--float-rail) 8.5rem 16px; }
   .hero-actions {
-    flex-direction: column;
-    align-items: flex-start;
-    max-width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+  .hero-actions .btn-ghost {
+    grid-column: 1 / -1;
   }
   .home-stage .home-chat-float {
     right: 0.5rem;
@@ -456,8 +557,8 @@ html.js-reveal .home-stage .stock-card.is-in {
     scroll-snap-type: x mandatory;
   }
   .accordion-panel {
-    flex: 0 0 78%;
-    height: 22rem;
+    flex: 0 0 82%;
+    height: 20rem;
     scroll-snap-align: start;
   }
   html.js-reveal .accordion-caption {
@@ -467,7 +568,7 @@ html.js-reveal .home-stage .stock-card.is-in {
   }
   .featured,
   .shop-sign {
-    padding: 64px 0;
+    padding: 3.5rem 0;
   }
 }
 
@@ -484,20 +585,10 @@ html.js-reveal .home-stage .stock-card.is-in {
     transform: none !important;
     transition: none !important;
   }
-  .home-stage .hero-photo {
-    clip-path: none !important;
-    transform: none !important;
-    transition: none !important;
-  }
   .accordion-panel,
-  .brand-pill,
   .home-stage .stock-card .card-lift,
-  .home-stage .stock-card .photo-frame img,
   .scroll-progress {
     transition: none !important;
-  }
-  .accordion-panel img {
-    transform: none !important;
   }
 }
 
@@ -512,8 +603,5 @@ html.js-reveal .home-stage .stock-card.is-in {
   .home-stage .accordion-caption {
     opacity: 1;
     transform: none;
-  }
-  .home-stage .hero-photo {
-    clip-path: none;
   }
 }

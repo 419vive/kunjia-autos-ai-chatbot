@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Calendar, Phone } from "lucide-react";
 
 interface StickyBookingBarProps {
   vehicleId?: number | string;
@@ -29,23 +30,23 @@ export default function StickyBookingBar({ vehicleId, vehicleName }: StickyBooki
         flex lg:hidden
         transition-transform duration-300 ease-out
         ${visible ? "translate-y-0" : "translate-y-full"}
-        shadow-[0_-4px_16px_rgba(0,0,0,0.15)]
+        border-t border-border
       `}
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       <a
         href={bookUrl}
-        className="flex flex-1 items-center justify-center gap-2 py-4 min-h-[44px] text-sm font-bold text-white transition-opacity hover:opacity-90 active:opacity-75"
-        style={{ backgroundColor: "#06C755" }}
+        className="flex flex-1 items-center justify-center gap-2 py-4 min-h-[44px] text-sm font-bold bg-primary text-primary-foreground"
       >
-        📅 免費預約看車
+        <Calendar className="h-4 w-4" />
+        免費預約看車
       </a>
       <a
         href="tel:0936812818"
-        className="flex flex-1 items-center justify-center gap-2 py-4 min-h-[44px] text-sm font-bold text-white transition-opacity hover:opacity-90 active:opacity-75"
-        style={{ backgroundColor: "#1a237e" }}
+        className="flex flex-1 items-center justify-center gap-2 py-4 min-h-[44px] text-sm font-bold bg-background text-foreground"
       >
-        📞 直撥電話
+        <Phone className="h-4 w-4" />
+        直撥電話
       </a>
     </div>
   );
