@@ -14,6 +14,14 @@
 
 ---
 
+## 2026-12-19 — Public inner pages use the warm-paper showroom
+
+**Context:** PR #123 restyled the homepage. Inner pages still used the old dark navy layouts, mixed hours, and a shop-name heading on vehicle detail.
+
+**Decision:** Public customer pages now share `PublicPageShell` and `inner-pages.css` on the warm-paper tokens. Vehicle detail uses the actual car title as `<h1>`, bronze-gold `tabular-nums` prices with `售價未提供` fallback, hairline specs, LINE `#06C755` inquiry, and phone `0936-812-818`. Hours stay `每日 09:30–20:00`. Admin pages keep their existing chrome and only inherit base tokens. Server code is unchanged. Not merged.
+
+---
+
 ## 2026-12-19 — Warm-paper showroom palette
 
 **Context:** The owner reviewed the forest homepage and said the dark green looked gloomy.

@@ -3,6 +3,7 @@ import { trpc } from "@/lib/trpc";
 import { Car, Phone, CheckCircle2, Loader2, X } from "lucide-react";
 import { useFormAutosave } from "@/hooks/useFormAutosave";
 import { trackLoanSubmit } from "@/lib/pixels";
+import PublicPageShell from "@/components/PublicPageShell";
 
 type FormData = {
   customerName: string;
@@ -197,97 +198,62 @@ export default function LoanInquiry() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center p-4">
-        <div className="text-center max-w-sm mx-auto space-y-4">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
-            <CheckCircle2 className="h-8 w-8 text-green-600" />
-          </div>
-          <h1 className="text-xl font-bold">已收到您的貸款諮詢！</h1>
-          <p className="text-muted-foreground text-sm">
-            我們的專業銷售人員會盡快與您聯繫，為您提供最適合的貸款方案。
-          </p>
-          {vehicleName && (
-            <p className="text-sm text-primary font-medium">
-              詢問車輛：{vehicleName}
-            </p>
-          )}
-          <div className="pt-2 space-y-2">
-            <a
-              href="tel:0936812818"
-              className="flex items-center justify-center gap-2 w-full rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
-            >
+      <PublicPageShell
+        kicker="貸款評估"
+        title="已收到您的貸款諮詢"
+        description="我們會盡快與您聯繫，為您提供適合的貸款方案。"
+        crumbs={[{ label: "首頁", href: "/" }, { label: "貸款評估" }]}
+      >
+        <div className="container mx-auto max-w-lg py-10">
+          <div className="inner-card space-y-4 p-6 text-center">
+            <CheckCircle2 className="mx-auto h-8 w-8 text-gold" />
+            {vehicleName && (
+              <p className="text-sm font-medium">詢問車輛：{vehicleName}</p>
+            )}
+            <a href="tel:0936812818" className="btn-primary min-h-12 w-full">
               <Phone className="h-4 w-4" />
               直接撥打 0936-812-818
             </a>
-            <a
-              href="https://page.line.me/825oftez"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 w-full rounded-lg bg-[#06C755] px-4 py-3 text-sm font-semibold text-white hover:bg-[#05b04c] transition-colors"
-            >
+            <a href="https://page.line.me/825oftez" target="_blank" rel="noopener noreferrer" className="btn-line min-h-12 w-full">
               LINE 聯繫我們
             </a>
-            <a
-              href="/"
-              className="block text-center text-sm text-muted-foreground hover:text-foreground transition-colors pt-2"
-            >
+            <a href="/" className="block pt-2 text-center text-sm text-muted-foreground hover:text-foreground">
               返回首頁看更多車輛
             </a>
           </div>
         </div>
-      </div>
+      </PublicPageShell>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="sticky top-0 z-50 border-b bg-primary text-primary-foreground">
-        <div className="container flex h-14 items-center justify-between">
-          <a href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-            <Car className="h-5 w-5" />
-            <span className="font-semibold">崑家汽車</span>
-          </a>
-          <a
-            href="tel:0936812818"
-            className="flex items-center gap-1.5 rounded-md bg-white/15 px-3 py-1.5 text-xs font-medium hover:bg-white/25 transition-colors"
-          >
-            <Phone className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">0936-812-818</span>
-          </a>
-        </div>
-      </header>
+    <PublicPageShell
+      kicker="貸款評估"
+      title="貸款利率評估表"
+      description="填寫以下資料，我們會盡快為您評估貸款方案。"
+      crumbs={[{ label: "首頁", href: "/" }, { label: "貸款評估" }]}
+    >
+      <div className="container mx-auto max-w-lg py-8">
+        {vehicleName && (
+          <div className="mb-4 inline-flex items-center gap-1.5 border border-border px-3 py-1 text-sm">
+            <Car className="h-3.5 w-3.5" />
+            {vehicleName}
+          </div>
+        )}
 
-      <div className="container max-w-lg mx-auto py-6 px-4">
-        {/* Title */}
-        <div className="text-center mb-6">
-          <h1 className="text-xl font-bold">💰 貸款利率評估表</h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            填寫以下資料，我們會盡快為您評估最佳貸款方案
-          </p>
-          {vehicleName && (
-            <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
-              <Car className="h-3.5 w-3.5" />
-              {vehicleName}
-            </div>
-          )}
+        <div className="mb-6 flex flex-wrap justify-center gap-4 border border-border px-4 py-3 text-sm text-muted-foreground">
+          <span>資料保密</span>
+          <span>免費評估</span>
+          <span>快速回覆</span>
         </div>
 
-        {/* Trust badges */}
-        <div className="flex flex-wrap justify-center gap-2 mb-6 text-xs text-muted-foreground">
-          <span className="rounded-full bg-muted px-2.5 py-1">🔒 資料保密</span>
-          <span className="rounded-full bg-muted px-2.5 py-1">✅ 免費評估</span>
-          <span className="rounded-full bg-muted px-2.5 py-1">⚡ 快速回覆</span>
-        </div>
-
-        {/* Draft restored banner */}
         {showRestoreBanner && (
-          <div className="rounded-lg bg-blue-50 border border-blue-200 px-4 py-2.5 mb-4 flex items-center justify-between text-sm text-blue-700 animate-in slide-in-from-top-2 duration-300">
-            <span>已恢復上次填寫的資料 ✓</span>
+          <div className="mb-4 flex items-center justify-between border border-border bg-card px-4 py-2.5 text-sm">
+            <span>已恢復上次填寫的資料</span>
             <button
               type="button"
               onClick={() => setShowRestoreBanner(false)}
-              className="ml-2 p-0.5 rounded hover:bg-blue-100 transition-colors"
+              className="ml-2 p-0.5"
               aria-label="關閉"
             >
               <X className="h-4 w-4" />
@@ -307,7 +273,7 @@ export default function LoanInquiry() {
               value={form.customerName}
               onChange={(e) => update("customerName")(e.target.value)}
               placeholder="請輸入您的姓名"
-              className="mt-1 w-full rounded-lg border bg-background px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
+              className="inner-field mt-1"
             />
           </div>
 
@@ -322,7 +288,7 @@ export default function LoanInquiry() {
               value={form.phone}
               onChange={(e) => update("phone")(e.target.value)}
               placeholder="手機號碼或 LINE ID"
-              className={`mt-1 w-full rounded-lg border bg-background px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors ${phoneError ? "border-red-500" : ""}`}
+              className={`inner-field mt-1 ${phoneError ? "border-destructive" : ""}`}
             />
             {phoneError && <p className="text-xs text-red-500 mt-1">{phoneError}</p>}
           </div>
@@ -344,7 +310,7 @@ export default function LoanInquiry() {
               value={form.age}
               onChange={(e) => update("age")(e.target.value)}
               placeholder="例如：28"
-              className="mt-1 w-full rounded-lg border bg-background px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
+              className="inner-field mt-1 tabular-nums"
             />
           </div>
 
@@ -376,7 +342,7 @@ export default function LoanInquiry() {
               value={form.employmentDuration}
               onChange={(e) => update("employmentDuration")(e.target.value)}
               placeholder="例如：目前在XX公司，做了3年"
-              className="mt-1 w-full rounded-lg border bg-background px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
+              className="inner-field mt-1"
             />
           </div>
 
@@ -400,10 +366,10 @@ export default function LoanInquiry() {
           />
 
           {/* Info box */}
-          <div className="rounded-lg bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 p-3 text-xs text-amber-800 dark:text-amber-300 space-y-1">
-            <p>✨ 確定車款才會做後續處理</p>
-            <p>🙋 信用瑕疵、信用小白也可以評估看看哦！有評估有機會</p>
-            <p>💪 除了銀行還有配合其他管道</p>
+          <div className="inner-card space-y-1 p-3 text-sm text-muted-foreground">
+            <p>確定車款才會做後續處理</p>
+            <p>信用瑕疵、信用小白也可以評估看看。有評估有機會</p>
+            <p>除了銀行還有配合其他管道</p>
           </div>
 
           {/* Notes */}
@@ -414,7 +380,7 @@ export default function LoanInquiry() {
               onChange={(e) => update("notes")(e.target.value)}
               placeholder="有什麼想補充的都可以寫在這裡..."
               rows={3}
-              className="mt-1 w-full rounded-lg border bg-background px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors resize-none"
+              className="inner-field mt-1 resize-none"
             />
           </div>
 
@@ -422,7 +388,7 @@ export default function LoanInquiry() {
           <button
             type="submit"
             disabled={mutation.isPending || !form.customerName || !form.phone}
-            className="w-full rounded-lg bg-primary px-4 py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+            className="btn-primary min-h-12 w-full disabled:cursor-not-allowed disabled:opacity-50"
           >
             {mutation.isPending ? (
               <>
@@ -441,10 +407,10 @@ export default function LoanInquiry() {
           )}
 
           <p className="text-center text-xs text-muted-foreground">
-            此表單僅供線上貸款評估使用，請您放心 ❤️
+            此表單僅供線上貸款評估使用。
           </p>
         </form>
       </div>
-    </div>
+    </PublicPageShell>
   );
 }

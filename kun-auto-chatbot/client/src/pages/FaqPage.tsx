@@ -1,6 +1,6 @@
 import { ChevronRight, HelpCircle } from "lucide-react";
-import { useState, useMemo } from "react";
-import SeoFooter from "@/components/SeoFooter";
+import { useState } from "react";
+import PublicPageShell from "@/components/PublicPageShell";
 import { yearsInBusiness } from "../../../shared/shopConfig";
 
 interface FaqItem {
@@ -30,7 +30,7 @@ const FAQ_DATA: FaqItem[] = [
   {
     category: "購車相關",
     question: "崑家汽車在哪裡？",
-    answer: `崑家汽車位於高雄市三民區大順二路269號（肯德基斜對面），在地經營超過${yearsInBusiness()}年。營業時間為週一至週日 9:30-20:00。`,
+    answer: `崑家汽車位於高雄市三民區大順二路269號（肯德基斜對面），在地經營超過${yearsInBusiness()}年。營業時間為每日 09:30–20:00。`,
   },
   {
     category: "購車相關",
@@ -178,24 +178,24 @@ const CATEGORIES = Array.from(new Set(FAQ_DATA.map((f) => f.category)));
 
 function FaqAccordion({ item, isOpen, onToggle }: { item: FaqItem; isOpen: boolean; onToggle: () => void }) {
   return (
-    <div className="border-b last:border-b-0">
+    <div className="border-b border-border last:border-b-0">
       <button
         onClick={onToggle}
-        className="flex w-full items-start gap-3 py-4 text-left hover:bg-muted/30 px-4 -mx-4 transition-colors"
+        className="flex min-h-11 w-full items-start gap-3 py-4 text-left transition-colors hover:bg-muted/40"
       >
-        <HelpCircle className={`h-4 w-4 mt-0.5 shrink-0 transition-colors ${isOpen ? "text-primary" : "text-muted-foreground"}`} />
+        <HelpCircle className={`mt-0.5 h-4 w-4 shrink-0 ${isOpen ? "text-gold" : "text-muted-foreground"}`} />
         <div className="flex-1">
-          <h3 className={`faq-question text-sm font-medium ${isOpen ? "text-primary" : "text-foreground"}`} data-speakable>
+          <h3 className={`faq-question text-base font-medium ${isOpen ? "text-foreground" : "text-foreground"}`} data-speakable>
             {item.question}
           </h3>
           {isOpen && (
-            <p className="faq-answer mt-2 text-sm text-muted-foreground leading-relaxed" data-speakable>
+            <p className="faq-answer mt-2 text-sm leading-relaxed text-muted-foreground" data-speakable>
               {item.answer}
             </p>
           )}
         </div>
         <ChevronRight
-          className={`h-4 w-4 mt-0.5 shrink-0 text-muted-foreground transition-transform ${isOpen ? "rotate-90" : ""}`}
+          className={`mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-transform ${isOpen ? "rotate-90" : ""}`}
         />
       </button>
     </div>
@@ -215,45 +215,22 @@ export default function FaqPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="bg-[#303d4e] text-white">
-        <div className="container py-6">
-          <a href="/" className="inline-flex items-center gap-1 text-xs text-white/60 hover:text-white/90 mb-3 transition-colors">
-            ← 回到首頁
-          </a>
-          <div className="flex items-center gap-3 mb-2">
-            <HelpCircle className="h-6 w-6 text-[#C4A265]" />
-            <h1 className="text-2xl font-bold">常見問題 FAQ｜崑家汽車</h1>
-          </div>
-          <p className="text-sm text-white/70 max-w-2xl">
-            買二手車常見問題一次解答：購車、貸款、認證、過戶、高雄二手車市場資訊。找不到答案？直接 LINE 問我們。
-          </p>
-        </div>
-      </header>
-
-      {/* Breadcrumb */}
-      <div className="border-b bg-muted/30">
-        <div className="container py-2">
-          <nav className="flex items-center gap-1 text-xs text-muted-foreground">
-            <a href="/" className="hover:text-foreground transition-colors">首頁</a>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-foreground">常見問題</span>
-          </nav>
-        </div>
-      </div>
-
-      {/* FAQ Content */}
+    <PublicPageShell
+      kicker="常見問題"
+      title="常見問題 FAQ｜崑家汽車"
+      description="買二手車常見問題一次解答：購車、貸款、認證、過戶、高雄二手車市場資訊。找不到答案？直接 LINE 問我們。"
+      crumbs={[{ label: "首頁", href: "/" }, { label: "常見問題" }]}
+    >
       <main className="container py-8">
         <div className="max-w-3xl mx-auto">
           {CATEGORIES.map((category) => {
             const items = FAQ_DATA.filter((f) => f.category === category);
             return (
               <section key={category} className="mb-10">
-                <h2 className="text-lg font-bold text-foreground mb-4 pb-2 border-b">
+                <h2 className="mb-4 border-b border-border pb-2 text-xl text-foreground">
                   {category}
                 </h2>
-                <div>
+                <div className="inner-card px-4">
                   {items.map((item) => {
                     const globalIndex = FAQ_DATA.indexOf(item);
                     return (
@@ -271,52 +248,46 @@ export default function FaqPage() {
           })}
 
           {/* Cross-links */}
-          <div className="mt-12 rounded-xl border bg-muted/30 p-6">
-            <h2 className="text-sm font-bold mb-4">延伸閱讀</h2>
+          <div className="inner-card mt-12 p-6">
+            <h2 className="mb-4 text-base">延伸閱讀</h2>
             <div className="grid gap-3 sm:grid-cols-2">
-              <a href="/blog/buy-used-car-guide" className="text-xs text-primary hover:underline">
+              <a href="/blog/buy-used-car-guide" className="text-sm text-foreground hover:text-gold">
                 買二手車必看！7大注意事項完整指南
               </a>
-              <a href="/blog/used-car-loan-guide" className="text-xs text-primary hover:underline">
+              <a href="/blog/used-car-loan-guide" className="text-sm text-foreground hover:text-gold">
                 二手車貸款全攻略（2026年最新）
               </a>
-              <a href="/blog/third-party-inspection-guide" className="text-xs text-primary hover:underline">
+              <a href="/blog/third-party-inspection-guide" className="text-sm text-foreground hover:text-gold">
                 二手車第三方認證完整指南
               </a>
-              <a href="/blog/used-car-transfer-guide" className="text-xs text-primary hover:underline">
+              <a href="/blog/used-car-transfer-guide" className="text-sm text-foreground hover:text-gold">
                 二手車過戶流程與費用指南
               </a>
-              <a href="/blog/kaohsiung-used-car-guide" className="text-xs text-primary hover:underline">
+              <a href="/blog/kaohsiung-used-car-guide" className="text-sm text-foreground hover:text-gold">
                 高雄買二手車推薦：崑家汽車評價
               </a>
-              <a href="/" className="text-xs text-primary hover:underline">
+              <a href="/" className="text-sm text-foreground hover:text-gold">
                 瀏覽全部在售車輛
               </a>
             </div>
           </div>
 
-          {/* CTA */}
-          <div className="mt-8 rounded-2xl bg-[#303d4e] p-6 text-white text-center">
-            <h2 className="text-lg font-bold mb-2">還有其他問題？</h2>
-            <p className="text-sm text-white/70 mb-4">
+          <div className="inner-card mt-8 p-6 text-center">
+            <h2 className="mb-2 text-xl">還有其他問題？</h2>
+            <p className="mb-4 text-sm text-muted-foreground">
               崑家汽車{yearsInBusiness()}年經驗，透過 LINE 免費諮詢，不收任何費用
             </p>
             <a
               href="https://page.line.me/825oftez"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#06C755] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#05b04c] transition-colors"
+              className="btn-line min-h-12 px-5"
             >
-              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" />
-              </svg>
               LINE 免費諮詢
             </a>
           </div>
         </div>
       </main>
-
-      <SeoFooter />
-    </div>
+    </PublicPageShell>
   );
 }

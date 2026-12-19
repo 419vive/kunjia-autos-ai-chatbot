@@ -24,48 +24,63 @@ export default function VideoShowcaseNudge({
     const key = `kun-video-nudge-${vehicleName}`;
     if (sessionStorage.getItem(key)) return;
 
-    const timer = setTimeout(() => {
+    let onScroll: (() => void) | undefined;
+    const reveal = () => {
       setShow(true);
       sessionStorage.setItem(key, "1");
+    };
+    const timer = setTimeout(() => {
+      if (window.scrollY < 160) {
+        onScroll = () => {
+          if (window.scrollY >= 160) {
+            reveal();
+            if (onScroll) window.removeEventListener("scroll", onScroll);
+          }
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return;
+      }
+      reveal();
     }, delay);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      if (onScroll) window.removeEventListener("scroll", onScroll);
+    };
   }, [delay, vehicleName]);
 
   if (!show || dismissed) return null;
 
   return (
     <div className="fixed bottom-24 md:bottom-20 right-4 z-40 max-w-[260px] animate-in slide-in-from-bottom-4 duration-500">
-      <div className="rounded-2xl bg-gradient-to-br from-[#1B3A5C] to-[#0f2440] shadow-2xl border border-[#C4A265]/30 overflow-hidden">
-        {/* Close button */}
+      <div className="relative overflow-hidden border border-border bg-card">
         <button
           onClick={() => setDismissed(true)}
-          className="absolute top-2 right-2 p-1 rounded-full hover:bg-white/10 transition-colors text-white/40 z-10"
+          className="absolute top-2 right-2 z-10 min-h-11 min-w-11 p-1 text-muted-foreground"
         >
-          <X className="w-3.5 h-3.5" />
+          <X className="h-3.5 w-3.5" />
         </button>
 
-        {/* Content */}
         <div className="px-4 py-3">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="w-8 h-8 rounded-full bg-[#C4A265] flex items-center justify-center flex-shrink-0">
-              <Play className="w-4 h-4 text-black fill-black" />
+          <div className="mb-2 flex items-center gap-2">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center bg-foreground">
+              <Play className="h-4 w-4 fill-primary-foreground text-primary-foreground" />
             </div>
-            <p className="text-white text-sm font-medium leading-tight">
+            <p className="pr-8 text-sm font-medium leading-tight">
               看 {vehicleName} 的精選影片？
             </p>
           </div>
-          <p className="text-white/50 text-xs mb-3">
-            15秒快速瀏覽車況・照片・規格
+          <p className="mb-3 text-xs text-muted-foreground">
+            15秒快速瀏覽車況、照片、規格
           </p>
           <button
             onClick={() => {
               setDismissed(true);
               onWatchClick();
             }}
-            className="w-full flex items-center justify-center gap-1.5 rounded-xl bg-[#C4A265] px-3 py-2 text-sm font-bold text-black hover:bg-[#b8963a] transition-colors"
+            className="flex min-h-11 w-full items-center justify-center gap-1.5 bg-primary px-3 text-sm font-medium text-primary-foreground"
           >
-            <Play className="w-3.5 h-3.5 fill-black" />
+            <Play className="h-3.5 w-3.5 fill-primary-foreground" />
             播放影片
           </button>
         </div>

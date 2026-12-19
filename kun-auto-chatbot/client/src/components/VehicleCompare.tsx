@@ -44,15 +44,15 @@ export function CompareBar({ ids, onClear }: { ids: number[]; onClear: () => voi
   return (
     <>
       {/* Floating bar */}
-      <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 rounded-full bg-primary px-5 py-2.5 text-primary-foreground shadow-xl">
-        <span className="text-sm font-medium">{ids.length} 台車待比較</span>
+      <div className="fixed bottom-20 left-1/2 z-40 flex -translate-x-1/2 items-center gap-3 border border-border bg-card px-5 py-2.5">
+        <span className="text-sm font-medium tabular-nums">{ids.length} 台車待比較</span>
         <button
           onClick={() => setOpen(true)}
-          className="rounded-full bg-white/20 px-4 py-1.5 text-sm font-semibold hover:bg-white/30 transition-colors"
+          className="min-h-11 border border-foreground px-4 text-sm font-medium"
         >
           開始比較
         </button>
-        <button onClick={onClear} className="rounded-full p-1 hover:bg-white/20 transition-colors">
+        <button onClick={onClear} className="min-h-11 min-w-11 p-1">
           <X className="h-4 w-4" />
         </button>
       </div>
@@ -92,14 +92,13 @@ function CompareModal({ ids, onClose }: { ids: number[]; onClose: () => void }) 
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-start justify-center pt-8 sm:pt-16 px-4 overflow-y-auto">
-      <div className="bg-background rounded-2xl shadow-2xl w-full max-w-[95vw] sm:max-w-2xl md:max-w-3xl lg:max-w-4xl mb-8">
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b">
-          <h2 className="text-lg font-bold flex items-center gap-2">
-            <Car className="h-5 w-5 text-primary" />
+      <div className="mb-8 w-full max-w-[95vw] border border-border bg-background sm:max-w-2xl md:max-w-3xl lg:max-w-4xl">
+        <div className="flex items-center justify-between border-b border-border px-6 py-4">
+          <h2 className="flex items-center gap-2 font-display text-lg">
+            <Car className="h-5 w-5" />
             車輛比較 ({vehicles.length} 台)
           </h2>
-          <button onClick={onClose} className="rounded-full p-2 hover:bg-muted transition-colors">
+          <button onClick={onClose} className="min-h-11 min-w-11 p-2">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -124,8 +123,8 @@ function CompareModal({ ids, onClose }: { ids: number[]; onClose: () => void }) 
                             <div className="w-full h-full flex items-center justify-center"><Car className="h-8 w-8 text-muted-foreground/30" /></div>
                           )}
                         </div>
-                        <p className="font-bold text-sm">{v.brand} {v.model}</p>
-                        <p className="text-primary font-bold text-base mt-0.5">{v.priceDisplay || `${v.price}萬`}</p>
+                        <p className="font-display text-sm">{v.brand} {v.model}</p>
+                        <p className="mt-0.5 text-base font-semibold tabular-nums text-gold">{v.priceDisplay || `${v.price}萬`}</p>
                       </th>
                     );
                   })}
@@ -155,10 +154,10 @@ function CompareModal({ ids, onClose }: { ids: number[]; onClose: () => void }) 
         )}
 
         {/* CTA footer */}
-        <div className="flex flex-wrap items-center justify-center gap-3 px-6 py-4 border-t bg-muted/20">
+        <div className="flex flex-wrap items-center justify-center gap-3 border-t border-border px-6 py-4">
           <a
             href="tel:0936812818"
-            className="flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+            className="flex min-h-12 items-center gap-2 bg-primary px-5 text-sm font-medium text-primary-foreground"
           >
             <Phone className="h-4 w-4" />
             打電話問阿家
@@ -167,7 +166,7 @@ function CompareModal({ ids, onClose }: { ids: number[]; onClose: () => void }) 
             href="https://page.line.me/825oftez"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 rounded-lg bg-[#06C755] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#05b04c] transition-colors"
+            className="flex min-h-12 items-center gap-2 bg-line px-5 text-sm font-medium text-line-foreground"
           >
             LINE 問車
           </a>
