@@ -4,10 +4,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --radius-sm: 2px;
-  --radius-md: 3px;
-  --radius-lg: 4px;
-  --radius-xl: 4px;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -49,11 +49,93 @@
 }
 
 :root {
-  --radius: 3px;
-  /* Warm gold — prices and editorial accents. Hex reference: #C4A265 */
+  --radius: 0.625rem;
+  /* Shared accents. Homepage showroom tokens override the canvas below. */
   --gold: oklch(0.729 0.089 81.2);
   --gold-foreground: oklch(0.204 0.021 162.1);
-  /* LINE green — reserved for LINE CTA buttons only. Hex reference: #06C755 */
+  --line: oklch(0.724 0.205 148.6);
+  --line-foreground: oklch(0.204 0.021 162.1);
+  /* Inner pages keep the previous light canvas until they are migrated. */
+  --primary: oklch(0.35 0.08 250);
+  --primary-foreground: oklch(0.98 0 0);
+  --sidebar-primary: oklch(0.35 0.08 250);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --chart-1: oklch(0.65 0.15 250);
+  --chart-2: oklch(0.55 0.12 250);
+  --chart-3: oklch(0.72 0.14 160);
+  --chart-4: oklch(0.65 0.18 45);
+  --chart-5: oklch(0.55 0.08 250);
+  --background: oklch(0.985 0.002 250);
+  --foreground: oklch(0.18 0.02 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 250);
+  --secondary: oklch(0.96 0.005 250);
+  --secondary-foreground: oklch(0.35 0.03 250);
+  --muted: oklch(0.955 0.005 250);
+  --muted-foreground: oklch(0.5 0.02 250);
+  --accent: oklch(0.955 0.005 250);
+  --accent-foreground: oklch(0.18 0.02 250);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.91 0.005 250);
+  --input: oklch(0.91 0.005 250);
+  --ring: oklch(0.45 0.12 250);
+  --sidebar: oklch(0.98 0.003 250);
+  --sidebar-foreground: oklch(0.18 0.02 250);
+  --sidebar-accent: oklch(0.955 0.005 250);
+  --sidebar-accent-foreground: oklch(0.18 0.02 250);
+  --sidebar-border: oklch(0.91 0.005 250);
+  --sidebar-ring: oklch(0.45 0.12 250);
+}
+
+.dark {
+  --gold: oklch(0.729 0.089 81.2);
+  --gold-foreground: oklch(0.204 0.021 162.1);
+  --line: oklch(0.724 0.205 148.6);
+  --line-foreground: oklch(0.204 0.021 162.1);
+  --primary: oklch(0.55 0.12 250);
+  --primary-foreground: oklch(0.98 0 0);
+  --sidebar-primary: oklch(0.55 0.12 250);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --background: oklch(0.14 0.01 250);
+  --foreground: oklch(0.88 0.005 250);
+  --card: oklch(0.19 0.012 250);
+  --card-foreground: oklch(0.88 0.005 250);
+  --popover: oklch(0.19 0.012 250);
+  --popover-foreground: oklch(0.88 0.005 250);
+  --secondary: oklch(0.23 0.01 250);
+  --secondary-foreground: oklch(0.75 0.01 250);
+  --muted: oklch(0.26 0.01 250);
+  --muted-foreground: oklch(0.65 0.015 250);
+  --accent: oklch(0.26 0.01 250);
+  --accent-foreground: oklch(0.92 0.005 250);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.55 0.12 250);
+  --chart-1: oklch(0.65 0.15 250);
+  --chart-2: oklch(0.55 0.12 250);
+  --chart-3: oklch(0.72 0.14 160);
+  --chart-4: oklch(0.65 0.18 45);
+  --chart-5: oklch(0.55 0.08 250);
+  --sidebar: oklch(0.19 0.012 250);
+  --sidebar-foreground: oklch(0.88 0.005 250);
+  --sidebar-accent: oklch(0.26 0.01 250);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.55 0.12 250);
+}
+
+/* Canonical showroom tokens. Applied on the homepage until inner pages migrate. */
+html:has(.home-stage),
+body:has(.home-stage),
+.home-stage {
+  --radius: 3px;
+  --gold: oklch(0.729 0.089 81.2);
+  --gold-foreground: oklch(0.204 0.021 162.1);
   --line: oklch(0.724 0.205 148.6);
   --line-foreground: oklch(0.204 0.021 162.1);
   --primary: oklch(0.729 0.089 81.2);
@@ -65,7 +147,6 @@
   --chart-3: oklch(0.72 0.04 90);
   --chart-4: oklch(0.45 0.03 155);
   --chart-5: oklch(0.81 0.024 82);
-  /* Deep forest showroom canvas */
   --background: oklch(0.204 0.021 162.1);
   --foreground: oklch(0.950 0.014 84.6);
   --card: oklch(0.245 0.025 158.9);
@@ -91,45 +172,6 @@
   --sidebar-ring: oklch(0.729 0.089 81.2);
 }
 
-.dark {
-  --gold: oklch(0.729 0.089 81.2);
-  --gold-foreground: oklch(0.204 0.021 162.1);
-  --line: oklch(0.724 0.205 148.6);
-  --line-foreground: oklch(0.204 0.021 162.1);
-  --primary: oklch(0.729 0.089 81.2);
-  --primary-foreground: oklch(0.204 0.021 162.1);
-  --sidebar-primary: oklch(0.729 0.089 81.2);
-  --sidebar-primary-foreground: oklch(0.204 0.021 162.1);
-  --background: oklch(0.172 0.015 162.6);
-  --foreground: oklch(0.950 0.014 84.6);
-  --card: oklch(0.228 0.025 158.6);
-  --card-foreground: oklch(0.950 0.014 84.6);
-  --popover: oklch(0.228 0.025 158.6);
-  --popover-foreground: oklch(0.950 0.014 84.6);
-  --secondary: oklch(0.26 0.022 158);
-  --secondary-foreground: oklch(0.909 0.021 81.8);
-  --muted: oklch(0.26 0.022 158);
-  --muted-foreground: oklch(0.811 0.024 82.1);
-  --accent: oklch(0.26 0.022 158);
-  --accent-foreground: oklch(0.950 0.014 84.6);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.36 0.022 157);
-  --input: oklch(0.36 0.022 157);
-  --ring: oklch(0.729 0.089 81.2);
-  --chart-1: oklch(0.729 0.089 81.2);
-  --chart-2: oklch(0.55 0.04 155);
-  --chart-3: oklch(0.72 0.04 90);
-  --chart-4: oklch(0.45 0.03 155);
-  --chart-5: oklch(0.81 0.024 82);
-  --sidebar: oklch(0.228 0.025 158.6);
-  --sidebar-foreground: oklch(0.950 0.014 84.6);
-  --sidebar-accent: oklch(0.26 0.022 158);
-  --sidebar-accent-foreground: oklch(0.950 0.014 84.6);
-  --sidebar-border: oklch(0.36 0.022 157);
-  --sidebar-ring: oklch(0.729 0.089 81.2);
-}
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -137,7 +179,10 @@
   body {
     @apply bg-background text-foreground font-sans;
   }
-  h1, h2, h3, .font-display {
+  .font-display,
+  .home-stage h1,
+  .home-stage h2,
+  .home-stage h3 {
     font-family: var(--font-display);
   }
   button:not(:disabled),

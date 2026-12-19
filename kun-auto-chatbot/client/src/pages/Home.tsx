@@ -272,7 +272,7 @@ export default function Home() {
               href="https://page.line.me/825oftez"
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 text-sm text-gold md:hidden"
+              className="inline-flex min-h-11 shrink-0 items-center text-sm text-gold md:hidden"
             >
               LINE @825oftez
             </a>

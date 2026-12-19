@@ -10,8 +10,9 @@ import { useHomeReveal } from "@/components/home/useHomeReveal";
 function priceOf(vehicle: { priceDisplay?: string | null; price?: string | number | null }): string {
   const display = (vehicle.priceDisplay ?? "").trim();
   if (display) return display;
-  if (vehicle.price == null || vehicle.price === "") return "售價未提供";
-  return `${vehicle.price}萬`;
+  const amount = Number(vehicle.price);
+  if (!Number.isFinite(amount) || amount <= 0) return "售價未提供";
+  return `${amount}萬`;
 }
 
 function specValue(value: string | number | null | undefined, fallback = "未提供"): string {
@@ -156,7 +157,7 @@ export default function HomeVehicleCard({
             {photos.length > 0 && onOpenGallery && (
               <button
                 onClick={(e) => { e.stopPropagation(); onOpenGallery(photos, currentPhoto, `${vehicle.brand} ${vehicle.model}`); }}
-                className="flex h-8 w-8 items-center justify-center bg-black/55 text-white"
+                className="flex h-11 w-11 items-center justify-center bg-black/55 text-white"
                 aria-label="全螢幕瀏覽"
               >
                 <Expand className="h-3.5 w-3.5" />

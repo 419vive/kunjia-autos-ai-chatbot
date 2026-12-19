@@ -61,6 +61,7 @@ This repo has multiple memory layers. USE them — do not claim you'll "forget t
 - **Read [`kun-auto-chatbot/docs/DESIGN.md`](kun-auto-chatbot/docs/DESIGN.md) before any UI work**
 - Canonical tokens live in `kun-auto-chatbot/client/src/index.css`. If `DESIGN.md` and `index.css` disagree, `index.css` wins — update the doc.
 - Palette: deep forest showroom canvas, warm cream text, hairline borders, warm gold (`--gold`, hex reference `#C4A265`) for prices and editorial accents. LINE green (`--line`) is reserved for LINE CTA buttons only.
+- Phase 1 applies the showroom canvas on the homepage. Unmigrated inner pages keep the previous light canvas so white panels stay readable.
 - Typography: **Noto Serif TC** for display and section headings; **Noto Sans TC** for body and specs. Always `tabular-nums` on prices and mileage.
 - Shape: square or 2–4px radius on cards and buttons. Touch targets stay at least 44px.
 - **Tokens, not hex codes**: use `bg-background`, `text-foreground`, `text-gold`, `bg-line`. Do not hardcode palette hex in components.

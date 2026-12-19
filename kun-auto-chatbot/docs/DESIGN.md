@@ -8,9 +8,11 @@
 
 ## 0. Source of Truth
 
-Canonical tokens live in `client/src/index.css` as CSS custom properties (oklch + shadcn naming).
+Canonical showroom tokens live in `client/src/index.css` as CSS custom properties (oklch + shadcn naming).
 This document explains *why* the tokens look the way they do and *how* to use them.
 **If this doc disagrees with `index.css`, `index.css` wins** — update this doc, never hardcode hex values into components.
+
+Phase 1 applies the showroom canvas on the homepage (`.home-stage`). Unmigrated inner pages keep the previous light canvas so existing `bg-white` panels stay readable.
 
 Root `CLAUDE.md` points here. Read this file before any UI work.
 
@@ -40,7 +42,7 @@ Use the CSS variables, not raw values.
 
 | Role | CSS variable | oklch | Use |
 |---|---|---|---|
-| Background | `--background` | `oklch(0.204 0.021 162.1)` | Page / showroom canvas |
+| Background | `--background` | `oklch(0.204 0.021 162.1)` | Homepage showroom canvas |
 | Foreground | `--foreground` | `oklch(0.950 0.014 84.6)` | Primary cream text |
 | Card | `--card` | `oklch(0.245 0.025 158.9)` | Vehicle cards, panels |
 | Muted FG | `--muted-foreground` | `oklch(0.811 0.024 82.1)` | Spec labels, captions |

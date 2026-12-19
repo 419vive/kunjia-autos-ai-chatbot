@@ -16,8 +16,9 @@ type FeaturedCar = {
 function priceOf(car: FeaturedCar): string {
   const display = (car.priceDisplay ?? "").trim();
   if (display) return display;
-  if (car.price == null || car.price === "") return "售價未提供";
-  return `${car.price}萬`;
+  const amount = Number(car.price);
+  if (!Number.isFinite(amount) || amount <= 0) return "售價未提供";
+  return `${amount}萬`;
 }
 
 function Panel({ car, open, onOpen }: { car: FeaturedCar; open: boolean; onOpen: () => void }) {

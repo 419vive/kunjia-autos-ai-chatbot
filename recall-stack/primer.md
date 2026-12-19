@@ -3,7 +3,7 @@
 **Active project:** 崑家汽車 homepage showroom restyle. Phase 1 is the design system plus homepage. Inner pages wait until the owner approves the homepage. Do not merge or deploy until the owner says 上線.
 
 **Done this session:**
-- Canonical tokens live in `kun-auto-chatbot/client/src/index.css`: forest canvas, cream type, gold prices, LINE green only on LINE CTAs, Noto Serif TC + Noto Sans TC, 3px radius.
+- Canonical showroom tokens live in `kun-auto-chatbot/client/src/index.css` and apply on the homepage. Unmigrated inner pages keep the previous light canvas so white panels stay readable.
 - `kun-auto-chatbot/docs/DESIGN.md` and root `CLAUDE.md` now share that system and the AI-cliche ban list.
 - Homepage header keeps TEL 0936-812-818 and 每日 09:30–20:00. Hero uses a real listing photo and a serif headline. Stock cards use 4:3 photos, gold tabular prices, hairline specs, LINE 詢問這台, and 看詳細.
 - Mobile page still scrolls above the booking bar. Heart and chat stay in the right rail.
