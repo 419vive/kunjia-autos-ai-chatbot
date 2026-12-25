@@ -132,7 +132,10 @@ export default function VehicleLanding() {
 
   useEffect(() => {
     if (vehicle) {
-      document.title = `${vehicle.brand} ${vehicle.model} ${vehicle.modelYear || ""}年 ${priceOf(vehicle)} | 崑家汽車`;
+      const sold = vehicle.status === "sold" || vehicle.status === "reserved";
+      document.title = sold
+        ? `【已售出】${vehicle.brand} ${vehicle.model} ${vehicle.modelYear ? `${vehicle.modelYear}年` : ""}｜崑家汽車高雄二手車`.replace(/\s+/g, " ").trim()
+        : `${vehicle.brand} ${vehicle.model} ${vehicle.modelYear || ""}年 ${priceOf(vehicle)} | 崑家汽車`;
       addRecentlyViewed({
         id: vehicle.id,
         brand: vehicle.brand,

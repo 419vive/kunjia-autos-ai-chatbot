@@ -14,6 +14,14 @@
 
 ---
 
+## 2026-12-25 — SEO, AEO, and GEO crawler fixes
+
+**Context:** Inner pages served almost no readable HTML to non-JS crawlers, missing routes returned HTTP 200, `/og-default.jpg` fell through to HTML, JSON-LD still listed a dead SUM URL, and the sitemap omitted several public pages.
+
+**Decision:** Inner routes now emit page-specific `<noscript>` HTML. Unknown routes, missing vehicles/blog posts, and unknown brand slugs return HTTP 404 with `noindex, follow`. Sold cars keep `【已售出】`, use `SoldOut`, and drop the booking FAQ. Zero-stock brand pages stay 200 and `noindex`. Sitemap includes `/about`, `/media`, `/car-valuation`, and area pages. Phone `0936-812-818`, hours `每日 09:30–20:00`, and the Railway URL stay unchanged. Not merged.
+
+---
+
 ## 2026-12-25 — Keep homepage chrome off public inner pages
 
 **Context:** Merging the full-bleed homepage onto the inner-page branch loaded `home-premium.css` on every route, because `Home` is imported eagerly. Unlayered homepage rules then painted inner-page nav the paper color, zeroed container padding through a reversed cascade-layer order, and hid charcoal button labels.

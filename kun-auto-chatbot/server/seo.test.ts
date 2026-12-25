@@ -1,0 +1,158 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const getVehicleById = vi.fn();
+const getAllVehicles = vi.fn();
+
+vi.mock("./db", () => ({
+  getVehicleById: (...args: unknown[]) => getVehicleById(...args),
+  getAllVehicles: (...args: unknown[]) => getAllVehicles(...args),
+}));
+
+import { injectSeoTags } from "./seo";
+import { resolveSeoHttpStatus, vehicleCrawlerTitle, vehiclePriceText } from "./seoCrawlerHtml";
+
+const BASE_HTML = `<!doctype html>
+<html>
+  <head>
+    <title>default</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div itemscope itemtype="https://schema.org/AutoDealer" style="max-width:800px;">
+        <h1>崑家汽車 KUN MOTORS</h1>
+      </div>
+    </noscript>
+  </body>
+</html>`;
+
+const availableCar = {
+  id: 30,
+  brand: "Hyundai",
+  model: "Tucson",
+  modelYear: "2025",
+  price: "89.8",
+  priceDisplay: "89.8萬",
+  mileage: "1.2萬公里",
+  color: "白色",
+  displacement: "1.6L",
+  transmission: "自排",
+  fuelType: "汽油",
+  location: "高雄市",
+  description: "實車實價，第三方認證。",
+  features: "環景、電尾門",
+  photoUrls: "[]",
+  status: "available",
+};
+
+const soldCar = {
+  ...availableCar,
+  id: 2,
+  brand: "Mazda",
+  model: "CX-30",
+  modelYear: "2023",
+  price: "63.8",
+  priceDisplay: "63.8萬",
+  status: "sold",
+};
+
+describe("SEO helpers", () => {
+  it("keeps 【已售出】 in sold vehicle crawler titles", () => {
+    expect(vehicleCrawlerTitle(soldCar)).toBe("【已售出】2023年 Mazda CX-30");
+    expect(vehicleCrawlerTitle(availableCar)).toBe("2025年 Hyundai Tucson");
+  });
+
+  it("uses 售價未提供 when price is missing", () => {
+    expect(vehiclePriceText({ price: null, priceDisplay: "" })).toBe("售價未提供");
+    expect(vehiclePriceText({ price: "0", priceDisplay: null })).toBe("售價未提供");
+  });
+});
+
+describe("injectSeoTags", () => {
+  beforeEach(() => {
+    getVehicleById.mockReset();
+    getAllVehicles.mockReset();
+    getAllVehicles.mockResolvedValue([availableCar]);
+  });
+
+  it("returns 404 and noindex for unknown routes", async () => {
+    const result = await injectSeoTags(BASE_HTML, "/nonexistent-page-xyz");
+    expect(result.statusCode).toBe(404);
+    expect(result.html).toContain('content="noindex, follow"');
+    expect(result.html).toContain("找不到這個頁面");
+  });
+
+  it("returns 404 for missing vehicles", async () => {
+    getVehicleById.mockResolvedValue(undefined);
+    expect(await resolveSeoHttpStatus("/vehicle/9999")).toBe(404);
+    const result = await injectSeoTags(BASE_HTML, "/vehicle/9999");
+    expect(result.statusCode).toBe(404);
+    expect(result.html).toContain('content="noindex, follow"');
+  });
+
+  it("returns 404 for unknown blog slugs", async () => {
+    const result = await injectSeoTags(BASE_HTML, "/blog/not-a-real-post");
+    expect(result.statusCode).toBe(404);
+    expect(result.html).toContain("找不到這篇文章");
+  });
+
+  it("injects page-specific about and FAQ crawler HTML", async () => {
+    const about = await injectSeoTags(BASE_HTML, "/about");
+    expect(about.statusCode).toBe(200);
+    expect(about.html).toContain("<h1>關於崑家汽車</h1>");
+    expect(about.html).toContain("崑家汽車成立於1986年");
+
+    const faq = await injectSeoTags(BASE_HTML, "/faq");
+    expect(faq.statusCode).toBe(200);
+    expect(faq.html).toContain("<h1>常見問題 FAQ｜崑家汽車</h1>");
+    expect(faq.html).toContain("預約看車要付費嗎？");
+  });
+
+  it("injects vehicle specs and sold handling", async () => {
+    getVehicleById.mockResolvedValue(soldCar);
+    const result = await injectSeoTags(BASE_HTML, "/vehicle/2");
+    expect(result.statusCode).toBe(200);
+    expect(result.html).toContain("【已售出】");
+    expect(result.html).toContain("<h1>【已售出】2023年 Mazda CX-30</h1>");
+    expect(result.html).toContain("https://schema.org/SoldOut");
+    expect(result.html).not.toContain("可以預約看這台Mazda CX-30嗎？");
+    expect(result.html).toContain("這台車已售出，無法預約賞車");
+    expect(result.html).toContain("0936-812-818");
+    expect(result.html).toContain("每日 09:30–20:00");
+    expect(result.html).toContain("@825oftez");
+    expect(result.html).toContain("高雄市三民區大順二路269號");
+  });
+
+  it("marks in-stock vehicles as InStock and keeps booking FAQ", async () => {
+    getVehicleById.mockResolvedValue(availableCar);
+    const result = await injectSeoTags(BASE_HTML, "/vehicle/30");
+    expect(result.html).toContain("https://schema.org/InStock");
+    expect(result.html).toContain("可以預約看這台Hyundai Tucson嗎？");
+    expect(result.html).not.toContain("【已售出】");
+  });
+
+  it("noindexes 0-stock brand pages", async () => {
+    getAllVehicles.mockResolvedValue([availableCar]);
+    const result = await injectSeoTags(BASE_HTML, "/brand/Benz");
+    expect(result.statusCode).toBe(200);
+    expect(result.html).toContain('content="noindex, follow"');
+    expect(result.html).toContain("Benz 二手車推薦");
+  });
+
+  it("returns 404 for unknown brand slugs", async () => {
+    getAllVehicles.mockResolvedValue([availableCar]);
+    expect(await resolveSeoHttpStatus("/brand/NotARealBrandXYZ")).toBe(404);
+    const result = await injectSeoTags(BASE_HTML, "/brand/NotARealBrandXYZ");
+    expect(result.statusCode).toBe(404);
+    expect(result.html).toContain('content="noindex, follow"');
+    expect(result.html).toContain("找不到這個頁面");
+  });
+
+  it("removes the dead SUM sameAs URL and keeps the Railway base URL", async () => {
+    const result = await injectSeoTags(BASE_HTML, "/");
+    expect(result.statusCode).toBe(200);
+    expect(result.html).not.toContain("sum.com.tw/storeinfo-71008.php");
+    expect(result.html).toContain("https://claude-code-remote-production.up.railway.app");
+    expect(result.html).toContain("0936-812-818");
+  });
+});

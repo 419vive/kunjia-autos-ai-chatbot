@@ -42,8 +42,8 @@ export async function setupVite(app: Express, server: Server) {
       );
       let page = await vite.transformIndexHtml(url, template);
       // Inject full SEO: meta tags, OG, JSON-LD, canonical, etc.
-      page = await injectSeoTags(page, url);
-      res.status(200).set({ "Content-Type": "text/html" }).end(page);
+      const seo = await injectSeoTags(page, url);
+      res.status(seo.statusCode).set({ "Content-Type": "text/html" }).end(seo.html);
     } catch (e) {
       vite.ssrFixStacktrace(e as Error);
       next(e);
@@ -79,8 +79,8 @@ export function serveStatic(app: Express) {
     const indexPath = path.resolve(distPath, "index.html");
     try {
       let html = await fs.promises.readFile(indexPath, "utf-8");
-      html = await injectSeoTags(html, req.originalUrl);
-      res.status(200).set({ "Content-Type": "text/html" }).end(html);
+      const seo = await injectSeoTags(html, req.originalUrl);
+      res.status(seo.statusCode).set({ "Content-Type": "text/html" }).end(seo.html);
     } catch {
       res.sendFile(indexPath);
     }
