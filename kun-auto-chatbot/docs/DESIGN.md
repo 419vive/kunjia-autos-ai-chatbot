@@ -153,8 +153,11 @@ Rules:
 
 ### Navigation / Header
 
+- Thin sticky bar, about 56px, overlaying the full-bleed hero
+- Over the hero the bar is transparent; after a short scroll it settles on warm paper with a stone hairline
 - Phone `0936-812-818` as a `tel:` link, always visible
 - Hours `每日 09:30–20:00`, always visible
+- Mobile: typographic slide-over drawer, 44px+ tap targets, easing `cubic-bezier(0.22, 1, 0.36, 1)`
 - Quiet type, no clutter, no fake counters
 
 ### LINE Flex Cards
@@ -171,7 +174,7 @@ Tailwind spacing scale only: `0, 0.5, 1, 1.5, 2, 3, 4, 6, 8, 12, 16, 24, 32`
 - Card padding: `p-4 md:p-5`
 - Container: existing `.container`, max-width 1280px
 - Stock list: 1 column on mobile, 2 on tablet, 3 on desktop — even rhythm, same photo ratio
-- Hero: real listing photo, serif headline, no decorative blobs
+- Hero: edge-to-edge real listing photo under the thin nav, restrained serif headline, quiet CTA, no decorative blobs
 
 ### Border Radius
 
@@ -253,7 +256,7 @@ Also forbidden (product constraints):
 > Build a homepage vehicle card from DESIGN.md. 4:3 photo, serif car name, bronze-gold `tabular-nums` price, hairline rows for 年式 / 里程 / 外裝, then two square buttons: LINE 詢問這台 (`bg-line`) and 看詳細 (charcoal outline).
 
 ### Hero
-> Full-bleed real listing photo, charcoal Noto Serif TC headline on warm paper, phone + hours visible, no gradient blobs.
+> Full-bleed real listing photo under a thin nav, Noto Serif TC headline, phone + hours visible, no gradient blobs.
 
 ### Quick token reference
 - Canvas: `bg-background` / `text-foreground`
