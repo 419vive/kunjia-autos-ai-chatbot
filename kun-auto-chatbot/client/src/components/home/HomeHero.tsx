@@ -1,5 +1,6 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useListingCover } from "@/lib/useListingCover";
+import { getHomeScroller, homeScrollTop } from "./homeScroller";
 
 type HeroCar = {
   id?: number | string;
@@ -12,7 +13,7 @@ type HeroCar = {
 
 /**
  * Full-bleed real listing photo with a serif headline.
- * Below-the-fold motion is limited to the headline reveal.
+ * Motion is a settle on load and a short parallax on scroll.
  */
 export default function HomeHero({ car, count }: { car?: HeroCar | null; count: number }) {
   const photos = useMemo(
@@ -23,22 +24,53 @@ export default function HomeHero({ car, count }: { car?: HeroCar | null; count: 
     photos,
     [String(car?.id ?? ""), String(car?.externalId ?? "")].filter(Boolean),
   );
+  const shiftRef = useRef<HTMLDivElement>(null);
 
   const title = car ? `${car.modelYear ? car.modelYear + "年 " : ""}${car.brand ?? ""} ${car.model ?? ""}`.trim() : "在售車輛";
   const countLine = count > 0 ? `${count} 台在售` : "在售車輛";
 
+  useEffect(() => {
+    const shift = shiftRef.current;
+    if (!shift) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      shift.style.transform = "none";
+      return;
+    }
+    const target = getHomeScroller();
+    let frame = 0;
+    const paint = () => {
+      frame = 0;
+      const y = Math.min(homeScrollTop(target), 520);
+      shift.style.transform = `translate3d(0, ${y * 0.16}px, 0)`;
+    };
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(paint);
+    };
+    paint();
+    target.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      target.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [cover.src]);
+
   return (
     <section className="hero" aria-labelledby="home-hero-title">
       <div className="hero-photo-frame">
-        {cover.src ? (
-          <img
-            className="hero-photo"
-            src={cover.src}
-            alt={title}
-            fetchPriority="high"
-            decoding="async"
-          />
-        ) : null}
+        <div ref={shiftRef} className="hero-photo-shift">
+          {cover.src ? (
+            <img
+              className="hero-photo"
+              src={cover.src}
+              alt={title}
+              fetchPriority="high"
+              decoding="async"
+            />
+          ) : null}
+        </div>
+        <div className="hero-scrim" aria-hidden="true" />
       </div>
       <div className="hero-copy">
         <p className="hero-kicker">高雄 · 三民區 · 大順二路</p>
@@ -66,6 +98,10 @@ export default function HomeHero({ car, count }: { car?: HeroCar | null; count: 
           </a>
         </div>
       </div>
+      <a href="#featured" className="hero-scroll-cue">
+        <span className="hero-scroll-line" aria-hidden="true" />
+        往下看
+      </a>
     </section>
   );
 }

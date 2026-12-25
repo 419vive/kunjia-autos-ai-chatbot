@@ -108,6 +108,7 @@ export default function HomeVehicleCard({
                 src={photos[currentPhoto]}
                 alt={`${vehicle.modelYear ? vehicle.modelYear + "年 " : ""}${vehicle.brand} ${vehicle.model}${vehicle.color ? " " + vehicle.color : ""} 崑家汽車高雄 - 照片 ${currentPhoto + 1}`}
                 containerClassName="h-full w-full"
+                className="card-photo"
                 aspectRatio="4/3"
                 reveal={manualPhoto != null || cover.settled}
                 onLoad={manualPhoto == null ? cover.onLoad : undefined}
