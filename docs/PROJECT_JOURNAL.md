@@ -14,6 +14,22 @@
 
 ---
 
+## 2026-12-25 — Keep homepage chrome off public inner pages
+
+**Context:** Merging the full-bleed homepage onto the inner-page branch loaded `home-premium.css` on every route, because `Home` is imported eagerly. Unlayered homepage rules then painted inner-page nav the paper color, zeroed container padding through a reversed cascade-layer order, and hid charcoal button labels.
+
+**Decision:** Homepage selectors in `home-premium.css` are scoped under `.home-stage`. Inner-page CSS stays unlayered and restates Tailwind’s layer order, with an explicit `.hidden` exception so the desktop LINE button stays off phones. Sold and reserved vehicle pages no longer offer a booking for that car. Not merged.
+
+---
+
+## 2026-12-25 — Full-bleed hero and thin editorial navigation
+
+**Context:** The owner asked for a The Row–like browsing feel: full-bleed photography, a thin top bar, and crisp motion, while keeping the warm-paper showroom.
+
+**Decision:** The homepage header is now a thin sticky bar that sits over the full-bleed listing photo, then settles on `#F8F6F1` with a `#E4DFD6` hairline after a short scroll. Mobile uses a typographic slide-over drawer with 44px targets and `cubic-bezier(0.22, 1, 0.36, 1)`. The hero photo settles on load and shifts slightly on scroll. Inventory cards reveal with a short clip/opacity motion and scale the photo inside the frame on hover. Phone `0936-812-818`, hours `每日 09:30–20:00`, LINE `@825oftez`, Traditional Chinese copy, and reduced-motion fallbacks stay. Not merged.
+
+---
+
 ## 2026-12-19 — Public inner pages use the warm-paper showroom
 
 **Context:** PR #123 restyled the homepage. Inner pages still used the old dark navy layouts, mixed hours, and a shop-name heading on vehicle detail.

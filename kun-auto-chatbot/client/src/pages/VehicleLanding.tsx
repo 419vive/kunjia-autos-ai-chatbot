@@ -386,7 +386,11 @@ export default function VehicleLanding() {
 
         <section className="mt-8 grid gap-3 sm:grid-cols-2">
           <a href={`/loan-inquiry?vehicleId=${vehicle.id}&vehicle=${encodeURIComponent(name)}`} className="inner-card flex min-h-12 items-center px-4 text-sm">貸款利率怎麼算？</a>
-          <a href={`/book-visit?vehicleId=${vehicle.id}&vehicle=${encodeURIComponent(name)}`} className="inner-card flex min-h-12 items-center px-4 text-sm">我想預約看這台車</a>
+          {isSold ? (
+            <a href="/" className="inner-card flex min-h-12 items-center px-4 text-sm">看看其他在售車輛</a>
+          ) : (
+            <a href={`/book-visit?vehicleId=${vehicle.id}&vehicle=${encodeURIComponent(name)}`} className="inner-card flex min-h-12 items-center px-4 text-sm">我想預約看這台車</a>
+          )}
         </section>
 
         {recommendations.length > 0 && (
@@ -411,7 +415,7 @@ export default function VehicleLanding() {
         )}
       </div>
 
-      <StickyBookingBar vehicleId={vehicleId ?? undefined} vehicleName={name} />
+      {!isSold && <StickyBookingBar vehicleId={vehicleId ?? undefined} vehicleName={name} />}
       <ProactiveChatTrigger vehicleName={name} delay={15000} />
       {photos.length >= 1 && (
         <Suspense fallback={null}>

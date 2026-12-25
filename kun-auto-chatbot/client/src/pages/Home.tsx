@@ -16,6 +16,7 @@ import WelcomeBack from "@/components/WelcomeBack";
 import WishlistDrawer from "@/components/WishlistDrawer";
 import { nanoid } from "nanoid";
 import HomeHero from "@/components/home/HomeHero";
+import HomeNav from "@/components/home/HomeNav";
 import FeaturedAccordion from "@/components/home/FeaturedAccordion";
 import HomeVehicleCard from "@/components/home/HomeVehicleCard";
 import ScrollProgress from "@/components/home/ScrollProgress";
@@ -243,57 +244,17 @@ export default function Home() {
   return (
     <div ref={stageRef} className="home-stage min-h-0 lg:min-h-screen">
       <ScrollProgress />
-      <header className="masthead border-b border-border">
-        <div className="container py-2.5 sm:py-4">
-          <div className="masthead-meta">
-            <a href="tel:0936812818">TEL 0936-812-818</a>
-            <span>每日 09:30–20:00</span>
-          </div>
-          <div className="mt-2 flex items-end justify-between gap-4 sm:mt-3">
-            <a href="/" className="min-w-0">
-              <span className="font-display block text-2xl leading-none sm:text-3xl">崑家汽車</span>
-              <span className="mt-1 hidden text-xs tracking-[0.18em] text-muted-foreground sm:block">KUN MOTORS</span>
-            </a>
-            <nav className="hidden items-center gap-7 text-sm lg:flex" aria-label="主要選單">
-              <a href="#featured" className="nav-item">展車</a>
-              <a href="#stock" className="nav-item">在售車輛</a>
-              <a href="/about" className="nav-item">關於我們</a>
-              <a href="/book-visit" className="nav-item">預約賞車</a>
-            </nav>
-            <a
-              href="https://page.line.me/825oftez"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-line hidden min-h-11 px-4 text-sm md:inline-flex"
-            >
-              LINE @825oftez
-            </a>
-            <a
-              href="https://page.line.me/825oftez"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 shrink-0 items-center text-sm text-gold md:hidden"
-            >
-              LINE @825oftez
-            </a>
-          </div>
-          <nav className="mt-2 flex gap-5 overflow-x-auto text-sm lg:hidden" aria-label="主要選單">
-            <a href="#featured" className="nav-item shrink-0">展車</a>
-            <a href="#stock" className="nav-item shrink-0">在售車輛</a>
-            <a href="/about" className="nav-item shrink-0">關於我們</a>
-            <a href="/book-visit" className="nav-item shrink-0">預約賞車</a>
-          </nav>
-        </div>
-      </header>
+      <HomeNav />
+
+      <HomeHero car={heroCar} count={vehicles?.length ?? 0} />
 
       {/* Smart Welcome Back Banner */}
       <WelcomeBack />
 
-      <HomeHero car={heroCar} count={vehicles?.length ?? 0} />
       <FeaturedAccordion cars={featured} />
 
       {/* Search & Filter */}
-      <div className="filter-bar sticky top-[2px] z-40 border-b border-border">
+      <div className="filter-bar sticky z-40 border-b border-border">
         <div className="container py-4">
           <div ref={brandRowRef} className="brand-row mb-3" role="group" aria-label="品牌">
             <span className="brand-pill" style={{ width: pill.w, transform: `translate3d(${pill.x}px,0,0)` }} aria-hidden="true" />
@@ -495,7 +456,7 @@ export default function Home() {
             </Button>
           </div>
         ) : (
-          <div className="stock-grid">
+          <div className="stock-grid" key={`${selectedBrand}-${priceRange}-${sortBy}-${searchQuery}`}>
             {sortedVehicles.map((v, index) => (
               <HomeVehicleCard key={v.id} vehicle={v} index={index} isComparing={compare.has(v.id)} onToggleCompare={() => compare.toggle(v.id)} onOpenGallery={openGallery} />
             ))}

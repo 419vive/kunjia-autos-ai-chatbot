@@ -1,4 +1,6 @@
-/* Public inner pages. Tokens come from index.css. */
+/* Public inner pages. Tokens come from index.css.
+   Keep Tailwind layer order even if this file is injected before index.css. */
+@layer theme, base, components, utilities;
 
 .public-stage {
   background: var(--background);
@@ -85,6 +87,23 @@
 .public-stage .btn-primary {
   background: var(--primary);
   color: var(--primary-foreground);
+}
+
+/* Unlayered button display must not override Tailwind's responsive hidden. */
+.public-stage .btn-line.hidden,
+.public-stage .btn-detail.hidden,
+.public-stage .btn-ghost.hidden,
+.public-stage .btn-primary.hidden {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .public-stage .btn-line.hidden,
+  .public-stage .btn-detail.hidden,
+  .public-stage .btn-ghost.hidden,
+  .public-stage .btn-primary.hidden {
+    display: inline-flex;
+  }
 }
 
 .page-intro {
