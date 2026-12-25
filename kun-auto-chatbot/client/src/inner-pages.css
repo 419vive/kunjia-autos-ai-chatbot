@@ -1,0 +1,316 @@
+/* Public inner pages. Tokens come from index.css.
+   Keep Tailwind layer order even if this file is injected before index.css. */
+@layer theme, base, components, utilities;
+
+.public-stage {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.public-stage ::selection {
+  background: var(--gold);
+  color: var(--gold-foreground);
+}
+
+.public-stage :focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.public-stage .font-display,
+.public-stage h1,
+.public-stage h2,
+.public-stage h3 {
+  font-family: var(--font-display);
+}
+
+.public-stage .masthead {
+  background: var(--background);
+}
+
+.public-stage .masthead-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 1.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+}
+
+.public-stage .masthead-meta a {
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.public-stage .nav-item {
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.public-stage .nav-item:hover {
+  color: var(--gold);
+}
+
+.public-stage .btn-line,
+.public-stage .btn-detail,
+.public-stage .btn-ghost,
+.public-stage .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.public-stage .btn-line {
+  background: var(--line);
+  color: var(--line-foreground);
+}
+
+.public-stage .btn-detail,
+.public-stage .btn-ghost {
+  border: 1px solid var(--foreground);
+  background: transparent;
+  color: var(--foreground);
+}
+
+.public-stage .btn-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* Unlayered button display must not override Tailwind's responsive hidden. */
+.public-stage .btn-line.hidden,
+.public-stage .btn-detail.hidden,
+.public-stage .btn-ghost.hidden,
+.public-stage .btn-primary.hidden {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .public-stage .btn-line.hidden,
+  .public-stage .btn-detail.hidden,
+  .public-stage .btn-ghost.hidden,
+  .public-stage .btn-primary.hidden {
+    display: inline-flex;
+  }
+}
+
+.page-intro {
+  border-bottom: 1px solid var(--border);
+}
+
+.page-kicker {
+  margin: 0 0 0.5rem;
+  color: var(--gold);
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
+}
+
+.page-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.page-lead {
+  max-width: 40rem;
+  margin: 0.85rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 1rem;
+}
+
+.inner-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.inner-section {
+  padding: 2.5rem 0;
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.spec-table th,
+.spec-table td {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.spec-table th {
+  width: 7.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.spec-table td {
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.vehicle-detail-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 960px) {
+  .vehicle-detail-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+    gap: 2rem;
+  }
+}
+
+.vehicle-gallery {
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.vehicle-gallery-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--muted);
+}
+
+.vehicle-gallery-frame .vehicle-gallery-photo,
+.vehicle-gallery-frame img.vehicle-gallery-photo {
+  object-fit: contain;
+  background: var(--muted);
+}
+
+.vehicle-price {
+  color: var(--gold);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.media-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.media-tab {
+  min-height: 2.75rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.media-tab[aria-pressed="true"] {
+  border-color: var(--foreground);
+  color: var(--foreground);
+}
+
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-50%);
+  background: color-mix(in oklch, var(--foreground) 62%, transparent);
+  color: var(--card);
+}
+
+.gallery-expand {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  top: auto;
+  display: flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  transform: none;
+  background: color-mix(in oklch, var(--foreground) 62%, transparent);
+  color: var(--card);
+}
+
+.public-stage .masthead-meta a,
+.public-stage .nav-item {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+}
+
+.cta-row {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .cta-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.public-stage .inner-field {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--foreground);
+}
+
+.public-stage .filter-chip {
+  min-height: 2.75rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.public-stage .filter-chip.is-active {
+  border-color: var(--foreground);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.public-stage .related-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+}
+
+@media (max-width: 899px) {
+  .public-stage {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}

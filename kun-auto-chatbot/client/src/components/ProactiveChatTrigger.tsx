@@ -39,57 +39,69 @@ export default function ProactiveChatTrigger({
     const key = `kun-proactive-${vehicleName || "home"}`;
     if (sessionStorage.getItem(key)) return;
 
-    const timer = setTimeout(() => {
+    let onScroll: (() => void) | undefined;
+    const reveal = () => {
       setShow(true);
       sessionStorage.setItem(key, "1");
+    };
+    const timer = setTimeout(() => {
+      if (window.scrollY < 160) {
+        onScroll = () => {
+          if (window.scrollY >= 160) {
+            reveal();
+            if (onScroll) window.removeEventListener("scroll", onScroll);
+          }
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return;
+      }
+      reveal();
     }, delay);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      if (onScroll) window.removeEventListener("scroll", onScroll);
+    };
   }, [delay, vehicleName]);
 
   if (!show || dismissed) return null;
 
   return (
     <div className="fixed bottom-24 md:bottom-20 left-4 z-40 max-w-[280px] animate-in slide-in-from-bottom-4 duration-500">
-      <div className="rounded-2xl bg-white shadow-2xl border border-gray-100 overflow-hidden">
-        {/* Header */}
-        <div className="flex items-center justify-between bg-[#1B3A5C] px-3 py-2">
-          <div className="flex items-center gap-2 text-white">
-            <div className="w-7 h-7 rounded-full bg-[#C4A265] flex items-center justify-center text-xs">阿</div>
+      <div className="overflow-hidden border border-border bg-card">
+        <div className="flex items-center justify-between border-b border-border px-3 py-2">
+          <div className="flex items-center gap-2">
+            <div className="flex h-7 w-7 items-center justify-center bg-foreground text-xs text-primary-foreground">阿</div>
             <span className="text-xs font-medium">高雄阿家</span>
           </div>
           <button
             onClick={() => setDismissed(true)}
-            className="p-1 rounded-full hover:bg-white/10 transition-colors text-white/60"
+            className="min-h-11 min-w-11 p-1 text-muted-foreground"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="h-3.5 w-3.5" />
           </button>
         </div>
-        {/* Body */}
         <div className="px-4 py-3">
-          <p className="text-sm text-gray-700 leading-relaxed">{message || defaultMessage}</p>
+          <p className="text-sm leading-relaxed text-foreground">{message || defaultMessage}</p>
         </div>
-        {/* CTA */}
-        <div className="px-4 pb-3 flex gap-2">
+        <div className="flex gap-2 px-4 pb-3">
           <a
             href={ctaHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 flex items-center justify-center gap-1.5 rounded-lg bg-[#06C755] px-3 py-2 text-xs font-bold text-white hover:bg-[#05b04c] transition-colors"
+            className="flex min-h-11 flex-1 items-center justify-center gap-1.5 bg-line px-3 text-xs font-medium text-line-foreground"
           >
-            <MessageCircle className="w-3.5 h-3.5" />
+            <MessageCircle className="h-3.5 w-3.5" />
             {ctaLabel}
           </a>
           <a
             href="/book-visit"
-            className="flex items-center justify-center rounded-lg bg-gray-100 px-3 py-2 text-xs font-medium text-gray-600 hover:bg-gray-200 transition-colors"
+            className="flex min-h-11 items-center justify-center border border-foreground px-3 text-xs font-medium"
           >
             預約看車
           </a>
         </div>
       </div>
-      {/* Speech bubble tail */}
-      <div className="ml-6 w-3 h-3 bg-white border-r border-b border-gray-100 transform rotate-45 -mt-1.5" />
     </div>
   );
 }
