@@ -12,6 +12,12 @@ import { logger } from "./logger";
 // blogPosts.ts is pure data (no React / browser deps), so it bundles cleanly
 // into the esbuild server build.
 import { blogPosts, type BlogPost } from "../client/src/data/blogPosts";
+import {
+  AREA_SLUGS,
+  generateCrawlerNoscript,
+  normalizeSeoPath,
+  resolveSeoHttpStatus,
+} from "./seoCrawlerHtml";
 
 // ============ IndexNow: Instant URL notification to Bing/Yandex ============
 
@@ -54,7 +60,9 @@ const BUSINESS_HOURS = SHOP_HOURS_SCHEMA;
 const LINE_OA_URL = "https://page.line.me/825oftez";
 
 function getBaseUrl(): string {
-  if (process.env.BASE_URL) return process.env.BASE_URL;
+  const configured = process.env.BASE_URL?.trim();
+  // Vite exposes BASE_URL="/" for the app base path. Canonical / OG URLs need an absolute origin.
+  if (configured && /^https?:\/\//i.test(configured)) return configured.replace(/\/$/, "");
   if (process.env.RAILWAY_PUBLIC_DOMAIN) return `https://${process.env.RAILWAY_PUBLIC_DOMAIN}`;
   return "https://claude-code-remote-production.up.railway.app";
 }
@@ -175,7 +183,6 @@ function autoDealer(): object {
     "sameAs": [
       LINE_OA_URL,
       "https://www.facebook.com/hong0961/",
-      "https://www.sum.com.tw/storeinfo-71008.php",
       "https://www.twcar.com.tw/store_web/?mode=car&SID=2487",
       "https://www.abccar.com.tw/dealer/53764",
       "https://maps.google.com/?q=崑家汽車+高雄市三民區大順二路269號",
@@ -587,12 +594,17 @@ function breadcrumb(items: Array<{ name: string; url: string }>): object {
 
 // ============ MAIN: Inject SEO tags into HTML ============
 
-export async function injectSeoTags(html: string, url: string): Promise<string> {
+export type SeoInjectResult = { html: string; statusCode: number };
+
+export async function injectSeoTags(html: string, url: string): Promise<SeoInjectResult> {
   const baseUrl = getBaseUrl();
-  const path = url.split("?")[0];
+  const path = normalizeSeoPath(url);
 
   // Skip admin pages
-  if (path.startsWith("/admin")) return html;
+  if (path.startsWith("/admin")) return { html, statusCode: 200 };
+
+  const statusCode = await resolveSeoHttpStatus(path);
+  const notFound = statusCode === 404;
 
   const years = yearsInBusiness();
   let title = `高雄二手車推薦｜${SITE_NAME}｜在地${years}年正派經營中古車行｜實車實價第三方認證`;
@@ -638,12 +650,19 @@ export async function injectSeoTags(html: string, url: string): Promise<string> 
         ]));
 
         // Vehicle-specific FAQs (concise for AI extraction)
-        jsonLdBlocks.push(faqSchema([
-          { q: `這台${name}多少錢？`, a: `${year} ${name}售價${price}。歡迎LINE詢問最新優惠。` },
-          { q: `${name}可以貸款嗎？`, a: `可以，合作多家銀行，最快一天核准。` },
-          { q: `可以預約看這台${name}嗎？`, a: `可以，LINE預約看車，外縣市免費接駁。` },
-          { q: `這台${name}有第三方認證嗎？`, a: `有，全車第三方認證，可現場索取認證報告。` },
-        ]));
+        jsonLdBlocks.push(faqSchema(isSold
+          ? [
+              { q: `這台${name}多少錢？`, a: `此車輛已售出。歡迎瀏覽崑家汽車其他在售車款，或LINE詢問類似車輛。` },
+              { q: `${name}可以貸款嗎？`, a: `此車輛已售出。其他在售車款可貸款，合作多家銀行，最快一天核准。` },
+              { q: `這台${name}還可以預約看車嗎？`, a: `這台車已售出，無法預約賞車。歡迎瀏覽其他在售車輛，或LINE詢問類似車款。` },
+              { q: `這台${name}有第三方認證嗎？`, a: `有，全車第三方認證，可現場索取認證報告。` },
+            ]
+          : [
+              { q: `這台${name}多少錢？`, a: `${year} ${name}售價${price}。歡迎LINE詢問最新優惠。` },
+              { q: `${name}可以貸款嗎？`, a: `可以，合作多家銀行，最快一天核准。` },
+              { q: `可以預約看這台${name}嗎？`, a: `可以，LINE預約看車，外縣市免費接駁。` },
+              { q: `這台${name}有第三方認證嗎？`, a: `有，全車第三方認證，可現場索取認證報告。` },
+            ]));
       }
     } catch (err) {
       logger.error("SEO", "Failed to fetch vehicle for meta tags:", err);
@@ -806,11 +825,20 @@ export async function injectSeoTags(html: string, url: string): Promise<string> 
   }
 
   // ---------- Brand category pages (/brand/:brand) ----------
-  else if (path.startsWith("/brand/")) {
+  else if (path.startsWith("/brand/") && !notFound) {
     const brand = decodeURIComponent(path.replace("/brand/", ""));
     if (brand) {
       title = `${brand} 二手車推薦｜高雄${brand}中古車買賣｜${SITE_NAME}實車實價`;
       description = `高雄買 ${brand} 二手車推薦崑家汽車！精選${brand}各車型中古車，全車第三方認證、實車實價、保證里程。提供貸款方案、外縣市免費接駁。在地${years}年正派經營。`;
+      try {
+        const available = await db.getAllVehicles();
+        const stock = available.filter((v: any) => String(v.brand).toLowerCase() === brand.toLowerCase());
+        if (stock.length === 0) {
+          robotsMeta = "noindex, follow";
+        }
+      } catch (err) {
+        logger.error("SEO", "Failed to fetch vehicles for brand robots:", err);
+      }
       jsonLdBlocks.push(breadcrumb([
         { name: "首頁", url: baseUrl },
         { name: `${brand} 二手車`, url: canonicalUrl },
@@ -1278,6 +1306,13 @@ export async function injectSeoTags(html: string, url: string): Promise<string> 
     ]));
   }
 
+  if (notFound) {
+    title = `找不到頁面｜${SITE_NAME}`;
+    description = `這個網址不存在。崑家汽車高雄二手車行，歡迎回到首頁瀏覽在售車輛。`;
+    robotsMeta = "noindex, follow";
+    canonicalUrl = `${baseUrl}${path === "/" ? "" : path}`;
+  }
+
   // ---------- Build the meta tag block ----------
   const seoBlock = `
     <!-- SEO Meta Tags -->
@@ -1347,9 +1382,17 @@ export async function injectSeoTags(html: string, url: string): Promise<string> 
     if (aeoContent) {
       result = result.replace("</body>", `${aeoContent}\n</body>`);
     }
+  } else {
+    const crawlerNoscript = await generateCrawlerNoscript(path, notFound);
+    if (crawlerNoscript) {
+      result = result.replace(
+        /<noscript>\s*<div itemscope itemtype="https:\/\/schema.org\/AutoDealer"[\s\S]*?<\/noscript>/,
+        crawlerNoscript.trim(),
+      );
+    }
   }
 
-  return result;
+  return { html: result, statusCode };
 }
 
 /**
@@ -1941,14 +1984,19 @@ Toyota、Honda、BMW、Benz、Mazda、Nissan、Ford、Volkswagen、Mitsubishi、
         { loc: "/",               changefreq: "daily",   priority: "1.0", lastmod: mostRecentVehicleDate },
         { loc: "/faq",            changefreq: "monthly", priority: "0.8", lastmod: STATIC_FALLBACK_DATE },
         { loc: "/blog",           changefreq: "weekly",  priority: "0.8", lastmod: mostRecentBlogDate },
+        { loc: "/about",          changefreq: "monthly", priority: "0.7", lastmod: STATIC_FALLBACK_DATE },
+        { loc: "/media",          changefreq: "monthly", priority: "0.6", lastmod: STATIC_FALLBACK_DATE },
+        { loc: "/car-valuation",  changefreq: "monthly", priority: "0.7", lastmod: STATIC_FALLBACK_DATE },
         { loc: "/price/under-30", changefreq: "weekly",  priority: "0.6", lastmod: mostRecentVehicleDate },
         { loc: "/price/30-50",    changefreq: "weekly",  priority: "0.6", lastmod: mostRecentVehicleDate },
         { loc: "/price/50-80",    changefreq: "weekly",  priority: "0.6", lastmod: mostRecentVehicleDate },
         { loc: "/price/over-80",  changefreq: "weekly",  priority: "0.6", lastmod: mostRecentVehicleDate },
-        { loc: "/area/tainan",    changefreq: "weekly",  priority: "0.8", lastmod: mostRecentVehicleDate },
-        { loc: "/area/pingtung",  changefreq: "weekly",  priority: "0.8", lastmod: mostRecentVehicleDate },
-        { loc: "/area/taichung",  changefreq: "weekly",  priority: "0.8", lastmod: mostRecentVehicleDate },
-        { loc: "/area/chiayi",    changefreq: "weekly",  priority: "0.8", lastmod: mostRecentVehicleDate },
+        ...AREA_SLUGS.map((slug) => ({
+          loc: `/area/${slug}`,
+          changefreq: "weekly",
+          priority: "0.8",
+          lastmod: mostRecentVehicleDate,
+        })),
         // New SEO pages
         { loc: "/sell-car-kaohsiung", changefreq: "monthly", priority: "0.7", lastmod: STATIC_FALLBACK_DATE },
         { loc: "/guarantee",          changefreq: "monthly", priority: "0.7", lastmod: STATIC_FALLBACK_DATE },

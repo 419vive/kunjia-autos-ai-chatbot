@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="崑家汽車">
+  <rect width="32" height="32" fill="#F8F6F1"/>
+  <rect x="2.5" y="2.5" width="27" height="27" fill="none" stroke="#1A1917" stroke-width="1.5"/>
+  <path d="M8 20.5h16l-1.6-5.2A2 2 0 0 0 20.5 14h-9a2 2 0 0 0-1.9 1.3L8 20.5z" fill="#1A1917"/>
+  <circle cx="11.2" cy="21.6" r="1.7" fill="#8A682E"/>
+  <circle cx="20.8" cy="21.6" r="1.7" fill="#8A682E"/>
+  <path d="M10.2 14.2h11.6" stroke="#8A682E" stroke-width="1.2"/>
+</svg>
