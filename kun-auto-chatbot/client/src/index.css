@@ -55,6 +55,11 @@
   --gold-foreground: oklch(1 0 0);
   --line: oklch(0.724 0.205 148.6);
   --line-foreground: oklch(1 0 0);
+  /* Walk-in showroom palette */
+  --showroom-green: oklch(0.32 0.04 160);
+  --showroom-green-light: oklch(0.38 0.045 160);
+  --showroom-cream: oklch(0.973 0.007 88.6);
+  --showroom-stone: oklch(0.905 0.013 82.4);
   --primary: oklch(0.205 0 0);
   --primary-foreground: oklch(1 0 0);
   --sidebar-primary: oklch(0.205 0 0);

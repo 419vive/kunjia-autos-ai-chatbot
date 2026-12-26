@@ -61,6 +61,117 @@
   border-bottom-color: var(--border);
 }
 
+/* Showroom masthead with dark green header */
+.home-stage .masthead-showroom {
+  background: var(--showroom-green, #1d4438);
+  border-bottom-color: transparent;
+}
+
+.home-stage .masthead-showroom.is-scrolled {
+  background: var(--showroom-green, #1d4438);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.home-stage .masthead-showroom .masthead-brand,
+.home-stage .masthead-showroom .nav-item,
+.home-stage .masthead-showroom .masthead-phone,
+.home-stage .masthead-showroom .nav-toggle,
+.home-stage .masthead-showroom .nav-toggle-label {
+  color: white;
+}
+
+.home-stage .masthead-showroom .masthead-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.home-stage .masthead-logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: white;
+  color: var(--showroom-green, #1d4438);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  border-radius: 2px;
+}
+
+.home-stage .masthead-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.home-stage .masthead-logo-text .font-display {
+  font-size: 1.125rem;
+  color: white;
+}
+
+.home-stage .masthead-subtitle {
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 0.125rem;
+}
+
+.home-stage .masthead-showroom .masthead-phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  color: white;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.home-stage .masthead-showroom .masthead-phone:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.home-stage .masthead-line-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  background: white;
+  color: var(--showroom-green, #1d4438);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background-color 200ms ease, transform 100ms ease;
+}
+
+.home-stage .masthead-line-btn:hover {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.home-stage .masthead-line-btn:active {
+  transform: scale(0.98);
+}
+
+.home-stage .masthead-showroom .nav-item {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.home-stage .masthead-showroom .nav-item:hover {
+  color: white;
+}
+
+.home-stage .masthead-showroom .nav-toggle-bars span {
+  background: white;
+}
+
 .home-stage .masthead-bar {
   display: flex;
   align-items: center;
@@ -955,5 +1066,710 @@ body:has(.home-stage) {
   }
   .home-stage .hero-photo {
     transform: none;
+  }
+}
+
+/* =================================================================
+   WALK-IN SHOWROOM
+   3-step scroll experience: Entrance → Inside → Vehicle close-up
+   ================================================================= */
+
+.walkin-showroom {
+  position: relative;
+  min-height: 300vh;
+  background: var(--background);
+}
+
+.walkin-showroom.reduce-motion {
+  min-height: auto;
+}
+
+.walkin-sticky {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  grid-template-rows: 1fr auto auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+.walkin-showroom.reduce-motion .walkin-sticky {
+  position: relative;
+}
+
+/* Hero content (left side) */
+.walkin-hero-content {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 2rem 4rem 4rem;
+  background: var(--background);
+  z-index: 10;
+}
+
+.walkin-address {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+}
+
+.walkin-headline {
+  margin: 0;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.15;
+  color: var(--foreground);
+  letter-spacing: -0.01em;
+}
+
+.walkin-sub {
+  margin-top: 1.25rem;
+  max-width: 28em;
+  color: var(--muted-foreground);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.walkin-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.walkin-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition: background-color 200ms ease;
+}
+
+.walkin-btn-primary:hover {
+  background: var(--muted-foreground);
+}
+
+.walkin-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  background: transparent;
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.walkin-btn-outline:hover {
+  border-color: var(--foreground);
+  background: var(--secondary);
+}
+
+.walkin-hours {
+  margin-top: 2.5rem;
+  font-size: 0.9375rem;
+  color: var(--foreground);
+}
+
+/* Visual area (right side) */
+.walkin-visual {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Showroom backdrop */
+.walkin-backdrop {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--showroom-cream, #f6f3ec);
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Storefront exterior */
+.walkin-storefront {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 10%;
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+
+.walkin-showroom[data-step="inside"] .walkin-storefront,
+.walkin-showroom[data-step="vehicle"] .walkin-storefront {
+  opacity: 0;
+  transform: scale(1.15);
+  pointer-events: none;
+}
+
+.walkin-signboard {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 2rem;
+  background: var(--showroom-green, #1d4438);
+  color: white;
+  border-radius: 2px;
+}
+
+.walkin-signboard-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  background: white;
+  color: var(--showroom-green, #1d4438);
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.walkin-signboard-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.walkin-signboard-year {
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+
+.walkin-door {
+  position: absolute;
+  bottom: 10%;
+  width: 20%;
+  height: 55%;
+  background: var(--showroom-green, #1d4438);
+  border: 3px solid var(--showroom-green-light, #2a5a4a);
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.walkin-door-left {
+  left: 25%;
+  transform-origin: left center;
+}
+
+.walkin-door-right {
+  right: 25%;
+  transform-origin: right center;
+}
+
+.walkin-showroom[data-step="inside"] .walkin-door-left,
+.walkin-showroom[data-step="vehicle"] .walkin-door-left {
+  transform: perspective(800px) rotateY(-85deg);
+}
+
+.walkin-showroom[data-step="inside"] .walkin-door-right,
+.walkin-showroom[data-step="vehicle"] .walkin-door-right {
+  transform: perspective(800px) rotateY(85deg);
+}
+
+/* Interior showroom */
+.walkin-interior {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 500ms ease 200ms, transform 500ms ease 200ms;
+}
+
+.walkin-showroom[data-step="inside"] .walkin-interior,
+.walkin-showroom[data-step="vehicle"] .walkin-interior {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.walkin-ceiling {
+  position: absolute;
+  top: 0;
+  left: 5%;
+  right: 5%;
+  height: 15%;
+  background: linear-gradient(to bottom, #e8e4dc 0%, #f0ece4 100%);
+  border-bottom: 2px solid var(--showroom-stone);
+}
+
+.walkin-wall {
+  position: absolute;
+  top: 15%;
+  bottom: 15%;
+  width: 12%;
+  background: linear-gradient(to bottom, #f8f5ef 0%, #f0ece4 100%);
+}
+
+.walkin-wall-left {
+  left: 0;
+  border-right: 2px solid var(--showroom-stone);
+}
+
+.walkin-wall-right {
+  right: 0;
+  border-left: 2px solid var(--showroom-stone);
+}
+
+.walkin-floor {
+  position: absolute;
+  bottom: 0;
+  left: 5%;
+  right: 5%;
+  height: 20%;
+  background: linear-gradient(to top, #e4dfd6 0%, #ebe7df 100%);
+  border-top: 2px solid var(--showroom-stone);
+}
+
+.walkin-pillar {
+  position: absolute;
+  top: 15%;
+  bottom: 20%;
+  width: 4%;
+  background: linear-gradient(to right, #c4bfb4 0%, #d8d3c8 50%, #c4bfb4 100%);
+}
+
+.walkin-pillar-left {
+  left: 18%;
+}
+
+.walkin-pillar-right {
+  right: 18%;
+}
+
+/* Vehicle card overlay */
+.walkin-vehicle-card {
+  position: absolute;
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  max-width: 90%;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 400ms ease, transform 400ms ease;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.walkin-vehicle-card.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.walkin-showroom.reduce-motion .walkin-vehicle-card {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.walkin-vehicle-info {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 15%;
+  width: min(22rem, 45%);
+  padding: 1.5rem;
+  background: white;
+  border: 1px solid var(--showroom-stone);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+.walkin-vehicle-photo {
+  position: absolute;
+  right: 8%;
+  bottom: 18%;
+  width: 55%;
+  aspect-ratio: 4 / 3;
+}
+
+.walkin-vehicle-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.15));
+}
+
+.walkin-vehicle-meta {
+  margin: 0 0 0.25rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.walkin-vehicle-name {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--foreground);
+}
+
+.walkin-vehicle-price {
+  margin: 0.75rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.walkin-vehicle-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1rem;
+  margin: 1rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--border);
+}
+
+.walkin-vehicle-specs > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.walkin-vehicle-specs dt {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.walkin-vehicle-specs dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--foreground);
+}
+
+.walkin-vehicle-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.walkin-btn-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  background: var(--showroom-green, #1d4438);
+  color: white;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition: background-color 200ms ease;
+}
+
+.walkin-btn-line:hover {
+  background: var(--showroom-green-light, #2a5a4a);
+}
+
+.walkin-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  background: transparent;
+  color: var(--foreground);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 200ms ease;
+}
+
+.walkin-btn-secondary:hover {
+  border-color: var(--foreground);
+}
+
+/* Step progress indicator */
+.walkin-progress {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0.75rem 2rem;
+  background: white;
+  border-top: 1px solid var(--border);
+}
+
+.walkin-step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease;
+}
+
+.walkin-step:hover {
+  color: var(--foreground);
+}
+
+.walkin-step.is-active {
+  background: var(--showroom-green, #1d4438);
+  border-color: var(--showroom-green, #1d4438);
+  color: white;
+}
+
+.walkin-step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.walkin-step.is-active .walkin-step-number {
+  background: white;
+  color: var(--showroom-green, #1d4438);
+  border-color: white;
+}
+
+.walkin-step-label {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .walkin-step-label {
+    display: inline;
+  }
+}
+
+/* Skip to inventory */
+.walkin-skip {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 2rem;
+  background: var(--secondary);
+  border-top: 1px solid var(--border);
+}
+
+.walkin-caption {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+.walkin-skip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0;
+  background: transparent;
+  border: none;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.walkin-skip-btn:hover {
+  color: var(--gold);
+}
+
+/* Mobile layout */
+@media (max-width: 899px) {
+  .walkin-showroom {
+    min-height: auto;
+  }
+
+  .walkin-sticky {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .walkin-hero-content {
+    order: 1;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .walkin-headline {
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
+  }
+
+  .walkin-sub {
+    font-size: 0.9375rem;
+  }
+
+  .walkin-hero-actions {
+    flex-direction: row;
+  }
+
+  .walkin-btn-primary,
+  .walkin-btn-outline {
+    flex: 1;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .walkin-visual {
+    order: 2;
+    min-height: 24rem;
+    aspect-ratio: auto;
+  }
+
+  .walkin-vehicle-info {
+    left: 1rem;
+    right: auto;
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(18rem, 60%);
+    padding: 1rem;
+  }
+
+  .walkin-vehicle-photo {
+    right: 2%;
+    bottom: 10%;
+    width: 50%;
+  }
+
+  .walkin-vehicle-name {
+    font-size: 1.25rem;
+  }
+
+  .walkin-vehicle-price {
+    font-size: 1.125rem;
+  }
+
+  .walkin-vehicle-specs {
+    grid-template-columns: 1fr;
+    gap: 0.375rem;
+  }
+
+  .walkin-progress {
+    order: 3;
+    padding: 0.5rem 1rem;
+  }
+
+  .walkin-step {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .walkin-skip {
+    order: 4;
+    padding: 0.5rem 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .walkin-caption {
+    font-size: 0.75rem;
+    flex: 1 0 100%;
+    text-align: center;
+  }
+
+  .walkin-skip-btn {
+    margin-left: auto;
+  }
+
+  .walkin-signboard {
+    padding: 0.75rem 1.25rem;
+    gap: 0.75rem;
+  }
+
+  .walkin-signboard-logo {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1.25rem;
+  }
+
+  .walkin-signboard-text .font-display {
+    font-size: 1.25rem !important;
+  }
+
+  .walkin-signboard-year {
+    font-size: 0.6875rem;
+  }
+
+  .walkin-door {
+    width: 25%;
+    height: 45%;
+  }
+
+  .walkin-door-left {
+    left: 15%;
+  }
+
+  .walkin-door-right {
+    right: 15%;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .walkin-showroom {
+    min-height: auto;
+  }
+
+  .walkin-sticky {
+    position: relative;
+  }
+
+  .walkin-storefront,
+  .walkin-interior,
+  .walkin-door,
+  .walkin-vehicle-card {
+    transition: none;
+    animation: none;
+  }
+
+  .walkin-backdrop[data-step="entrance"] .walkin-storefront {
+    opacity: 0;
+  }
+
+  .walkin-interior {
+    opacity: 1;
+    transform: none;
+  }
+
+  .walkin-vehicle-card {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
   }
 }
