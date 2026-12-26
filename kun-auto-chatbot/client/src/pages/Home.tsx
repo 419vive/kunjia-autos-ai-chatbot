@@ -15,12 +15,12 @@ import { yearsInBusiness } from "../../../shared/shopConfig";
 import WelcomeBack from "@/components/WelcomeBack";
 import WishlistDrawer from "@/components/WishlistDrawer";
 import { nanoid } from "nanoid";
-import HomeHero from "@/components/home/HomeHero";
 import HomeNav from "@/components/home/HomeNav";
 import FeaturedAccordion from "@/components/home/FeaturedAccordion";
 import HomeVehicleCard from "@/components/home/HomeVehicleCard";
 import ScrollProgress from "@/components/home/ScrollProgress";
 import { useHomeReveal } from "@/components/home/useHomeReveal";
+import WalkInShowroom from "@/components/home/WalkInShowroom";
 import "../home-premium.css";
 
 const FullscreenGallery = lazy(() => import("@/components/FullscreenGallery"));
@@ -242,11 +242,11 @@ export default function Home() {
   }, [selectedBrand, brands]);
 
   return (
-    <div ref={stageRef} className="home-stage min-h-0 lg:min-h-screen">
+    <div ref={stageRef} className="home-stage home-stage-showroom min-h-0 lg:min-h-screen">
       <ScrollProgress />
       <HomeNav />
 
-      <HomeHero car={heroCar} count={vehicles?.length ?? 0} />
+      <WalkInShowroom car={heroCar} count={vehicles?.length ?? 0} />
 
       {/* Smart Welcome Back Banner */}
       <WelcomeBack />
