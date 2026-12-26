@@ -19,7 +19,7 @@ type FeaturedCar = {
 
 function priceOf(car: FeaturedCar): string {
   const display = (car.priceDisplay ?? "").trim();
-  if (display) return display;
+  if (display) return display.replace(/萬+$/, "").trim();
   const amount = Number(car.price);
   if (!Number.isFinite(amount) || amount <= 0) return "售價未提供";
   return `${amount}`;
@@ -43,6 +43,7 @@ export default function WalkInShowroom({ car, count, onSkipToInventory }: WalkIn
   const containerRef = useRef<HTMLDivElement>(null);
   const [currentStep, setCurrentStep] = useState<Step>("entrance");
   const [reduceMotion, setReduceMotion] = useState(false);
+  const programmaticScrollRef = useRef(false);
 
   const photos = useMemo(
     () => (car?.photoUrls || "").split("|").map((url) => url.trim()).filter(Boolean),
@@ -71,6 +72,8 @@ export default function WalkInShowroom({ car, count, onSkipToInventory }: WalkIn
     if (!container) return;
 
     const onScroll = () => {
+      if (programmaticScrollRef.current) return;
+
       const rect = container.getBoundingClientRect();
       const viewportHeight = window.innerHeight;
       const scrolled = -rect.top;
@@ -95,6 +98,28 @@ export default function WalkInShowroom({ car, count, onSkipToInventory }: WalkIn
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
+  }, [reduceMotion]);
+
+  const goToStep = useCallback((step: Step, stepIndex: number) => {
+    setCurrentStep(step);
+
+    const container = containerRef.current;
+    if (!container || reduceMotion) return;
+
+    const viewportHeight = window.innerHeight;
+    const totalScroll = container.offsetHeight - viewportHeight;
+    const containerTop = container.getBoundingClientRect().top + window.scrollY;
+
+    const progressMap = [0, 0.5, 0.95];
+    const targetProgress = progressMap[stepIndex] ?? 0;
+    const targetY = containerTop + totalScroll * targetProgress;
+
+    programmaticScrollRef.current = true;
+    window.scrollTo({ top: targetY, behavior: "smooth" });
+
+    setTimeout(() => {
+      programmaticScrollRef.current = false;
+    }, 700);
   }, [reduceMotion]);
 
   const handleSkip = useCallback(() => {
@@ -231,9 +256,9 @@ export default function WalkInShowroom({ car, count, onSkipToInventory }: WalkIn
             全車第三方認證，實車實價不二價。
           </p>
           <div className="actions">
-            <a href="#featured" className="btn primary">
+            <button type="button" className="btn primary" onClick={() => goToStep("inside", 1)}>
               走進展示間 →
-            </a>
+            </button>
             <a href="#stock" className="btn secondary" onClick={(e) => { e.preventDefault(); handleSkip(); }}>
               看全部 {count} 台在售車
             </a>
@@ -247,7 +272,7 @@ export default function WalkInShowroom({ car, count, onSkipToInventory }: WalkIn
             <p className="brandline">{year && `${year} · `}{car.brand}</p>
             <h2 className="font-display">{car.model}</h2>
             <p className="price text-gold tabular-nums">
-              {price}<small>萬</small>
+              {price}{price !== "售價未提供" && <small>萬</small>}
             </p>
             <dl className="specs">
               <div>
@@ -296,19 +321,7 @@ export default function WalkInShowroom({ car, count, onSkipToInventory }: WalkIn
                 aria-selected={currentStep === step.id}
                 aria-current={currentStep === step.id ? "step" : undefined}
                 className="stop"
-                onClick={() => {
-                  const container = containerRef.current;
-                  if (!container || reduceMotion) {
-                    setCurrentStep(step.id);
-                    return;
-                  }
-                  const targetProgress = index / (STEPS.length - 1);
-                  const totalScroll = container.offsetHeight - window.innerHeight;
-                  window.scrollTo({
-                    top: container.offsetTop + totalScroll * targetProgress,
-                    behavior: "smooth",
-                  });
-                }}
+                onClick={() => goToStep(step.id, index)}
               >
                 <span className="num">{index + 1}</span>
                 {step.label}
