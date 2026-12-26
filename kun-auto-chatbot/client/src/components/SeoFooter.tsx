@@ -1,4 +1,4 @@
-import { MapPin, Shield, Clock } from "lucide-react";
+import { MapPin, Shield, Clock, Phone } from "lucide-react";
 import { yearsInBusiness } from "../../../shared/shopConfig";
 
 const LINE_OA_URL = "https://page.line.me/825oftez";
@@ -70,6 +70,13 @@ export default function SeoFooter() {
               >
                 <MapPin className="h-3 w-3 shrink-0" />
                 高雄市三民區大順二路269號
+              </a>
+              <a
+                href="tel:0936812818"
+                className="flex items-center gap-1.5 hover:text-foreground transition-colors"
+              >
+                <Phone className="h-3 w-3 shrink-0" />
+                0936-812-818
               </a>
               <div className="flex items-center gap-1.5">
                 <Clock className="h-3 w-3 shrink-0" />

@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useCallback } from "react";
 import { trpc } from "@/lib/trpc";
 import { ProgressiveImage } from "@/components/ProgressiveImage";
 import { Car, X, Gauge, Fuel, Calendar, ArrowRight, Phone } from "lucide-react";
@@ -75,10 +75,10 @@ function CompareModal({ ids, onClose }: { ids: number[]; onClose: () => void }) 
     return ids.map(id => allVehicles.find(v => v.id === id)).filter(Boolean) as any[];
   }, [allVehicles, ids]);
 
-  // Spec rows to compare
+  // Spec rows to compare - only show rows where at least one vehicle has data
   const specRows = useMemo(() => {
     if (vehicles.length === 0) return [];
-    return [
+    const allRows = [
       { label: "售價", key: "price", format: (v: any) => v.priceDisplay || `${v.price}萬` },
       { label: "年份", key: "modelYear", format: (v: any) => v.modelYear ? `${v.modelYear}年` : "-" },
       { label: "里程", key: "mileage", format: (v: any) => v.mileage || "-" },
@@ -88,17 +88,33 @@ function CompareModal({ ids, onClose }: { ids: number[]; onClose: () => void }) 
       { label: "顏色", key: "color", format: (v: any) => v.color || "-" },
       { label: "車型", key: "bodyType", format: (v: any) => v.bodyType || "-" },
     ];
+    return allRows.filter(row => {
+      if (row.key === "price" || row.key === "modelYear") return true;
+      return vehicles.some((v: any) => v[row.key] && String(v[row.key]).trim());
+    });
   }, [vehicles]);
 
+  // Close on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
+
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-start justify-center pt-8 sm:pt-16 px-4 overflow-y-auto">
+    <div
+      className="fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm flex items-start justify-center pt-8 sm:pt-16 px-4 overflow-y-auto"
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+    >
       <div className="mb-8 w-full max-w-[95vw] border border-border bg-background sm:max-w-2xl md:max-w-3xl lg:max-w-4xl">
         <div className="flex items-center justify-between border-b border-border px-6 py-4">
           <h2 className="flex items-center gap-2 font-display text-lg">
             <Car className="h-5 w-5" />
             車輛比較 ({vehicles.length} 台)
           </h2>
-          <button onClick={onClose} className="min-h-11 min-w-11 p-2">
+          <button onClick={onClose} className="min-h-11 min-w-11 p-2" aria-label="關閉車輛比較">
             <X className="h-5 w-5" />
           </button>
         </div>

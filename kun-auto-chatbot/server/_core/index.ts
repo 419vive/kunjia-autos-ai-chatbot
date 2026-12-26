@@ -273,8 +273,8 @@ async function startServer() {
       directives: {
         defaultSrc: ["'self'"],
         scriptSrc: process.env.NODE_ENV === "production"
-          ? ["'self'", "'unsafe-inline'"] // unsafe-inline needed for Vite's module preload in LINE in-app browser
-          : ["'self'", "'unsafe-inline'", "'unsafe-eval'"], // unsafe-eval only for Vite HMR in dev
+          ? ["'self'", "'unsafe-inline'", "https://connect.facebook.net", "https://www.googletagmanager.com"]
+          : ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https://connect.facebook.net", "https://www.googletagmanager.com"],
         styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
         fontSrc: ["'self'", "https://fonts.gstatic.com"],
         imgSrc: ["'self'", "data:", "blob:", "https:", "http:"], // Allow external vehicle images

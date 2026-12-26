@@ -7,7 +7,7 @@ const LINKS = [
   { href: "#stock", label: "在售車輛" },
   { href: "/about", label: "關於我們" },
   { href: "/book-visit", label: "到店看車" },
-  { href: "/book-visit", label: "預約買車" },
+  { href: "/loan-calculator", label: "貸款試算" },
 ] as const;
 
 const LINE_HREF = "https://page.line.me/825oftez";
