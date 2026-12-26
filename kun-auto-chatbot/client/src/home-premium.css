@@ -499,10 +499,14 @@ html.js-reveal .home-stage.is-booted .hero-photo {
   display: none;
 }
 
+.home-stage .home-chat-float {
+  bottom: 6rem;
+}
+
 .home-stage .home-wishlist-float {
   left: auto;
   right: 1.5rem;
-  bottom: 6rem;
+  bottom: 9rem;
 }
 
 html.js-reveal .home-stage:not(.is-booted) .masthead,
@@ -951,7 +955,7 @@ body:has(.home-stage) {
   }
   .home-stage .home-chat-float {
     right: 0.5rem;
-    bottom: calc(var(--book-bar) + 0.75rem + env(safe-area-inset-bottom, 0px));
+    bottom: calc(var(--book-bar) + 1rem + env(safe-area-inset-bottom, 0px));
   }
   .home-stage .home-chat-float button,
 .home-stage .home-wishlist-float {
@@ -960,7 +964,7 @@ body:has(.home-stage) {
   }
   .home-stage .home-wishlist-float {
     right: 0.5rem;
-    bottom: calc(var(--book-bar) + 3.75rem + env(safe-area-inset-bottom, 0px));
+    bottom: calc(var(--book-bar) + 4rem + env(safe-area-inset-bottom, 0px));
   }
   .home-stage .accordion {
     height: auto;
@@ -984,28 +988,35 @@ body:has(.home-stage) {
     padding: 3.5rem 0;
   }
   .home-stage {
-    --nav-h: 4.25rem;
+    --nav-h: 3.5rem;
   }
   .home-stage .masthead-bar {
-    flex-wrap: wrap;
-    align-content: center;
+    flex-wrap: nowrap;
+    align-items: center;
     row-gap: 0;
-    padding-top: 0.2rem;
-    padding-bottom: 0.2rem;
+    padding-top: 0;
+    padding-bottom: 0;
+    overflow: visible;
   }
   .home-stage .masthead-hours {
-    order: 5;
-    flex: 1 0 100%;
-    padding-left: 3.2rem;
-    font-size: 0.75rem;
-    line-height: 1.2;
+    display: none;
   }
   .home-stage .masthead-contact {
     gap: 0.5rem;
     flex-wrap: nowrap;
   }
+  .home-stage .masthead-contact .masthead-phone {
+    display: none;
+  }
   .home-stage .masthead-brand .font-display {
-    font-size: 1.05rem;
+    font-size: 1rem;
+  }
+  .home-stage .masthead-brand {
+    flex-shrink: 0;
+  }
+  .home-stage .masthead-line-btn {
+    padding: 0 0.75rem;
+    font-size: 0.8125rem;
   }
 }
 

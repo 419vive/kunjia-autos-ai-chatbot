@@ -188,10 +188,14 @@ export default function VehicleLanding() {
     ["外裝", specValue(vehicle.color)],
     ["排氣量", specValue(vehicle.displacement)],
     ["變速系統", specValue(vehicle.transmission)],
-    ["燃料", specValue(vehicle.fuelType)],
-    ["車型", specValue(vehicle.bodyType)],
-    ["所在地", specValue(vehicle.location, "高雄")],
   ];
+  if (vehicle.fuelType && String(vehicle.fuelType).trim()) {
+    specRows.push(["燃料", specValue(vehicle.fuelType)]);
+  }
+  if (vehicle.bodyType && String(vehicle.bodyType).trim()) {
+    specRows.push(["車型", specValue(vehicle.bodyType)]);
+  }
+  specRows.push(["所在地", specValue(vehicle.location, "高雄")]);
   if (vehicle.manufactureYear) specRows.push(["出廠年份", `${vehicle.manufactureYear}年`]);
   if (vehicle.licenseDate) specRows.push(["領牌日期", String(vehicle.licenseDate)]);
 

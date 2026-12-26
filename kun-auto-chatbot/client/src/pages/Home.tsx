@@ -425,7 +425,7 @@ export default function Home() {
                     };
                     const mid = priceMids[priceRange] || 50;
 
-                    return vehicles
+                    return [...vehicles]
                       .sort((a, b) => Math.abs((Number(a.price) || 0) - mid) - Math.abs((Number(b.price) || 0) - mid))
                       .slice(0, 3)
                       .map(v => (
