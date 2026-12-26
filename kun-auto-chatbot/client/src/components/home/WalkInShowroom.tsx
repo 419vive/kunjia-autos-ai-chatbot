@@ -25,6 +25,18 @@ function priceOf(car: FeaturedCar): string {
   return `${amount}`;
 }
 
+function formatMileage(raw?: string | number | null): string {
+  if (raw == null) return "未提供";
+  const str = String(raw).trim();
+  if (!str) return "未提供";
+  const cleaned = str.replace(/,/g, "");
+  const num = Number(cleaned);
+  if (Number.isFinite(num) && num >= 0) {
+    return `${num.toLocaleString()} 公里`;
+  }
+  return str;
+}
+
 const STEPS = [
   { id: "entrance", label: "店門口" },
   { id: "inside", label: "走進店內" },
@@ -133,7 +145,7 @@ export default function WalkInShowroom({ car, count, onSkipToInventory }: WalkIn
   const name = car ? `${car.brand} ${car.model}`.trim() : "";
   const year = car?.modelYear ? `${car.modelYear}年` : "";
   const price = car ? priceOf(car) : "";
-  const mileage = car?.mileage ? `${Number(car.mileage).toLocaleString()} 公里` : "未提供";
+  const mileage = formatMileage(car?.mileage);
   const displacement = car?.displacement || car?.engineDisplacement || "未提供";
   const color = car?.color || "未提供";
 
