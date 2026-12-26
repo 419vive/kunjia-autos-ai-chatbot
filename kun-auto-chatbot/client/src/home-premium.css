@@ -1171,11 +1171,19 @@ body:has(.home-stage) {
   transform: translateY(20px);
 }
 
-.walk[data-step="inside"] .car-main,
+/* Step 2: Car centered in showroom (establishing shot) */
+.walk[data-step="inside"] .car-main {
+  opacity: 1;
+  left: 50%;
+  transform: translateX(-50%) scale(0.88);
+  transition: opacity 500ms ease 200ms, transform 500ms ease 200ms, left 500ms ease 200ms;
+}
+
+/* Step 3: Car zoomed and shifted right (close-up beside specs card) */
 .walk[data-step="vehicle"] .car-main {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 500ms ease 200ms, transform 500ms ease 200ms;
+  transition: opacity 500ms ease 200ms, transform 500ms ease 200ms, left 500ms ease 200ms;
 }
 
 /* Storefront facade */
@@ -1345,11 +1353,18 @@ body:has(.home-stage) {
   background: repeating-linear-gradient(90deg, #31594a 0 4px, #193b30 4px 8px);
 }
 
-/* Fade facade on steps 2 & 3 */
-.walk[data-step="inside"] .facade,
+/* Step 2: Fade facade softly to frame entrance */
+.walk[data-step="inside"] .facade {
+  opacity: 0.25;
+  transform: scale(1.05);
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+
+/* Step 3: Facade completely gone */
 .walk[data-step="vehicle"] .facade {
-  opacity: 0.15;
+  opacity: 0;
   transform: scale(1.1);
+  pointer-events: none;
   transition: opacity 500ms ease, transform 500ms ease;
 }
 
@@ -1470,7 +1485,13 @@ body:has(.home-stage) {
   pointer-events: none;
 }
 
-.walk[data-step="inside"] .final,
+/* Step 2: Specs card still hidden */
+.walk[data-step="inside"] .final {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Step 3: Specs card appears */
 .walk[data-step="vehicle"] .final {
   opacity: 1;
   pointer-events: auto;
@@ -1888,6 +1909,18 @@ body:has(.home-stage) {
 
   .final .actions .btn .icon {
     display: none;
+  }
+
+  /* Mobile Step 2: Car centered in showroom, no specs card */
+  .walk[data-step="inside"] .car-main {
+    left: 50%;
+    transform: translateX(-50%) scale(0.9);
+  }
+
+  /* Mobile Step 3: Car shifts up slightly, specs card appears */
+  .walk[data-step="vehicle"] .car-main {
+    left: 12%;
+    transform: none;
   }
 }
 
