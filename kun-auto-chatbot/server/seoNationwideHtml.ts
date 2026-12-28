@@ -96,7 +96,7 @@ export function taxCalculatorNoscriptInner(): string {
         <p>依自用小客車官方排氣量級距，試算全年牌照稅、燃料費，以及過戶當月按剩餘天數分攤的買賣雙方稅金與監理規費。油電車比照汽油；純電動車牌照稅得免徵至 2030 年 12 月 31 日，燃料費目前免徵。</p>
         <h2>自用小客車排氣量稅金對照表</h2>
         ${taxTableHtml()}
-        <h2>常見排氣量 600–3600cc</h2>
+        <h2>常見排氣量 501–3600cc</h2>
         <ul>${common}</ul>
         <h2>中古車過戶規費</h2>
         <ul>
@@ -114,7 +114,7 @@ export function modelsHubNoscriptInner(): string {
             <li>
               <a href="/models/${escHtml(model.slug)}">${escHtml(model.displayTitle)}</a>
              　${escHtml(model.priceRangeNote)}
-             　每年稅金合計 ${formatTwd(modelAnnualTaxTotal(model))} 元
+             　代表排氣量 ${model.displacementCc} cc，每年稅金合計 ${formatTwd(modelAnnualTaxTotal(model))} 元
             </li>`).join("");
   return `
         <h1>台灣熱門中古車款選購指南</h1>
@@ -128,6 +128,7 @@ export function modelsHubNoscriptInner(): string {
 export function modelDetailNoscriptInner(
   slug: string,
   vehicles: Array<{ id: number; brand: string; model: string; modelYear?: string | null; priceDisplay?: string | null; price?: string | number | null; status?: string | null }>,
+  inventoryUnavailable = false,
 ): string | null {
   const model = getCarModelBySlug(slug);
   if (!model) return null;
@@ -136,16 +137,24 @@ export function modelDetailNoscriptInner(
   const inventory = matching.length > 0 ? matching : fallback;
   const strengths = model.strengths.map((item) => `<li>${escHtml(item)}</li>`).join("");
   const checks = model.commonIssuesAndCheckpoints.map((item) => `<li>${escHtml(item)}</li>`).join("");
+  const inventoryHeading = inventoryUnavailable
+    ? "在售清單暫時無法讀取"
+    : matching.length > 0
+      ? `崑家目前在售的 ${escHtml(model.brand)} ${escHtml(model.modelName)}`
+      : "目前沒有同款在售，先看其他第三方認證車";
+  const inventoryBody = inventoryUnavailable
+    ? "<p>目前無法確認在售車輛，請稍後再試，或來電 0936-812-818、LINE @825oftez 詢問。</p>"
+    : vehicleListHtml(inventory);
   return `
         <h1>${escHtml(model.brand)} ${escHtml(model.modelName)} 二手車／中古車行情與通病重點</h1>
         <p>${escHtml(model.displayTitle)}</p>
         <ul>
           <li>熱門年式：${escHtml(model.popularYears)}</li>
           <li>${escHtml(model.priceRangeNote)}</li>
-          <li>排氣量：${model.displacementCc} cc</li>
+          <li>代表排氣量：${model.displacementCc} cc</li>
           <li>每年牌照稅：${formatTwd(model.annualLicenseTax)} 元</li>
           <li>每年燃料費：${formatTwd(model.annualFuelFee)} 元</li>
-          <li>每年牌照＋燃料稅合計：${formatTwd(modelAnnualTaxTotal(model))} 元</li>
+          <li>每年牌照＋燃料稅合計：${formatTwd(modelAnnualTaxTotal(model))} 元（依代表排氣量）</li>
           <li>車身型式：${escHtml(model.bodyType)}</li>
           <li>適合對象：${escHtml(model.whoItFits)}</li>
         </ul>
@@ -153,7 +162,7 @@ export function modelDetailNoscriptInner(
         <ul>${strengths}</ul>
         <h2>常見通病與看車重點</h2>
         <ul>${checks}</ul>
-        <h2>${matching.length > 0 ? `崑家目前在售的 ${escHtml(model.brand)} ${escHtml(model.modelName)}` : "目前沒有同款在售，先看其他第三方認證車"}</h2>
-        ${vehicleListHtml(inventory)}
+        <h2>${inventoryHeading}</h2>
+        ${inventoryBody}
         ${faqHtml(model.faqs)}`;
 }

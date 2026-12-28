@@ -14,6 +14,14 @@
 
 ---
 
+## 2026-12-28 — Phase 1 review fixes for tax calculator and model guides
+
+**Context:** Review found the model-guide tax CTA opened the calculator at 1798cc gasoline, the 2027 calculator mixed in the current month/day, and crawler 404s for unknown model slugs still fetched inventory.
+
+**Decision:** Guide tax links now pass `cc` and `fuel`. The calculator defaults to 2027-01-01 when the current year is not 2027, clamps year and age, and includes the 501–600cc reference row. Model taxes are labeled as representative displacement. Unknown `/models/:slug` skips the inventory read. Pre-existing vehicle-cache invalidation, EV locality pickers, FAQ JSON-LD phone markup, and inner-page `py-10` spacing were left unchanged.
+
+---
+
 ## 2026-12-28 — Nationwide tax calculator and model guide hub
 
 **Context:** Organic traffic was concentrated on single-dealership pages. Phase 1 needed two high-utility engines that can rank beyond Kaohsiung: a 2027 tax/transfer calculator and a scalable used-car model guide hub.

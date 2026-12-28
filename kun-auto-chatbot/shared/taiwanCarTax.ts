@@ -37,9 +37,9 @@ export const DISPLACEMENT_BRACKETS: DisplacementBracket[] = [
   { id: "7801-up", label: "7801cc以上", minCc: 7801, maxCc: null, licenseTax: 151200, fuelGasoline: 15720, fuelDiesel: 9432 },
 ];
 
-/** Common used-car scan table: 600–3600cc as requested for the public reference. */
+/** Common used-car scan table: 501–3600cc so 600cc lookups are included. */
 export const COMMON_REFERENCE_BRACKETS = DISPLACEMENT_BRACKETS.filter(
-  (b) => b.minCc >= 601 && (b.maxCc ?? 99999) <= 3600,
+  (b) => b.minCc >= 501 && (b.maxCc ?? 99999) <= 3600,
 );
 
 export const TRANSFER_FEES = {
@@ -167,14 +167,26 @@ export interface TransferCostResult {
   buyerCashAtTransfer: number;
 }
 
+export function clampTaxYear(year: number): number {
+  if (!Number.isFinite(year)) return 2027;
+  return Math.min(2030, Math.max(2026, Math.round(year)));
+}
+
+export function clampVehicleAge(age: number): number {
+  if (!Number.isFinite(age)) return 0;
+  return Math.min(40, Math.max(0, Math.round(age)));
+}
+
 export function calculateTransferCost(input: TransferCostInput): TransferCostResult | null {
+  const year = clampTaxYear(input.year);
+  const vehicleAgeYears = clampVehicleAge(input.vehicleAgeYears);
   const taxes = annualTaxesFor(input.displacementCc, input.fuel);
   if (input.fuel !== "electric" && !taxes.bracket) return null;
-  const licenseProrate = prorateAnnual(taxes.licenseTax, input.year, input.month, input.day);
-  const fuelProrate = prorateAnnual(taxes.fuelFee, input.year, input.month, input.day);
+  const licenseProrate = prorateAnnual(taxes.licenseTax, year, input.month, input.day);
+  const fuelProrate = prorateAnnual(taxes.fuelFee, year, input.month, input.day);
   if (licenseProrate.remainingDays <= 0) return null;
 
-  const needsInspection = input.vehicleAgeYears >= 10;
+  const needsInspection = vehicleAgeYears >= 10;
   const plateFee = input.replacePlates ? TRANSFER_FEES.newPlates : 0;
   const inspectionFee = needsInspection && input.chargeInspectionFee ? TRANSFER_FEES.inspectionOver10Years : 0;
   const registrationCert = TRANSFER_FEES.registrationCert;

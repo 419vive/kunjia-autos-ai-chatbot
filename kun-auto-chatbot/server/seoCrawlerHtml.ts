@@ -4,6 +4,7 @@
  * without affecting React hydration (noscript is ignored when JS runs).
  */
 import * as db from "./db";
+import { logger } from "./logger";
 import { blogPosts } from "../client/src/data/blogPosts";
 import { getFaqPageItems } from "../shared/faqPageData";
 import { SERVICE_AREAS } from "../client/src/data/serviceAreas";
@@ -185,12 +186,17 @@ export function vehicleListHtml(vehicles: Array<{ id: number; brand: string; mod
   return `<ul>${items}</ul>`;
 }
 
-async function availableVehicles(): Promise<any[]> {
+async function availableVehicles(): Promise<any[] | null> {
   try {
     return await db.getAllVehicles();
-  } catch {
-    return [];
+  } catch (err) {
+    logger.error("SEO", "Failed to fetch vehicles for crawler HTML:", err);
+    return null;
   }
+}
+
+function vehiclesOrEmpty(vehicles: any[] | null): any[] {
+  return vehicles ?? [];
 }
 
 export async function generateCrawlerNoscript(path: string, notFound: boolean): Promise<string | null> {
@@ -297,8 +303,14 @@ export async function generateCrawlerNoscript(path: string, notFound: boolean): 
 
   if (path.startsWith("/models/")) {
     const slug = path.replace("/models/", "");
+    if (!isKnownModelPath(path)) {
+      return wrapNoscript(`
+        <h1>找不到這個頁面</h1>
+        <p>這個網址不存在，或車輛／文章已下架。歡迎回到首頁瀏覽崑家汽車目前在售的二手車。</p>
+        <p><a href="/">回到首頁看全部車款</a></p>`);
+    }
     const vehicles = await availableVehicles();
-    const inner = modelDetailNoscriptInner(slug, vehicles);
+    const inner = modelDetailNoscriptInner(slug, vehiclesOrEmpty(vehicles), vehicles == null);
     if (!inner) {
       return wrapNoscript(`
         <h1>找不到這個頁面</h1>
@@ -340,7 +352,7 @@ export async function generateCrawlerNoscript(path: string, notFound: boolean): 
         <p>這個網址不存在，或車輛／文章已下架。歡迎回到首頁瀏覽崑家汽車目前在售的二手車。</p>
         <p><a href="/">回到首頁看全部車款</a></p>`);
     }
-    const vehicles = (await availableVehicles()).filter((v: any) => String(v.brand).toLowerCase() === brand.toLowerCase());
+    const vehicles = vehiclesOrEmpty(await availableVehicles()).filter((v: any) => String(v.brand).toLowerCase() === brand.toLowerCase());
     return wrapNoscript(`
         <h1>${escHtml(brand)} 二手車推薦｜崑家汽車 高雄</h1>
         <p>崑家汽車提供精選${escHtml(brand)}二手車，每台車況透明、第三方認證。</p>
@@ -352,7 +364,7 @@ export async function generateCrawlerNoscript(path: string, notFound: boolean): 
     const rangeSlug = path.replace("/price/", "");
     const range = PRICE_RANGES[rangeSlug];
     if (!range) return null;
-    const vehicles = (await availableVehicles()).filter((v: any) => range.filter(Number(v.price) || 0));
+    const vehicles = vehiclesOrEmpty(await availableVehicles()).filter((v: any) => range.filter(Number(v.price) || 0));
     return wrapNoscript(`
         <h1>${escHtml(range.h1)}</h1>
         <p>${escHtml(range.description)}</p>
@@ -364,7 +376,7 @@ export async function generateCrawlerNoscript(path: string, notFound: boolean): 
     const slug = path.replace("/area/", "");
     const area = SERVICE_AREAS[slug];
     if (!area) return null;
-    const vehicles = await availableVehicles();
+    const vehicles = vehiclesOrEmpty(await availableVehicles());
     return wrapNoscript(`
         <h1>${escHtml(area.name)}二手車推薦｜崑家汽車 高雄</h1>
         <p>${escHtml(area.description)}</p>
