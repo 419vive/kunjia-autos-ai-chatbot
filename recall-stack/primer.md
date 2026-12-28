@@ -7,7 +7,7 @@
 - `/models` and 12 `/models/:slug` guides from `shared/carModelsData.ts`.
 - Server title/description/canonical, WebApplication + FAQPage + BreadcrumbList JSON-LD, crawler `<noscript>`, sitemap, inner-page footer links.
 - Unknown `/models/:slug` returns HTTP 404 + `noindex, follow`.
-- Homepage The Row layout, `/loan-calculator`, and `/blog/used-car-inspection-cost` were left unchanged.
+- Merged #132 so `/blog/used-car-inspection-cost` and `/loan-calculator` keep their 2027 ranking-attack titles, FAQs, and crawler HTML.
 
 **Next step:** Owner reviews the Phase 1 PR. Do not merge or deploy unless asked.
 
@@ -16,5 +16,6 @@
 **Key knowledge:**
 - Address 高雄市三民區大順二路269號. Hours 每日 09:30–20:00. Phone 0936-812-818. LINE https://page.line.me/825oftez.
 - Production URL stays `https://claude-code-remote-production.up.railway.app`. Do not add a custom domain.
-- Tax tables live in `shared/taiwanCarTax.ts`. Model guides live in `shared/carModelsData.ts`.
+- Tax tables live in `shared/taiwanCarTax.ts`. Model guides live in `shared/carModelsData.ts`. Ranking-attack copy lives in `shared/rankingAttackSeo.ts`.
 - Warm-paper tokens stay in `index.css`. LINE green is reserved for LINE CTAs.
+- Inspection-cost article still cites 監理所 ~200 元、第三方 1,500–3,000 元、巨鎧 1,800–2,800 元、SGS 2,500–3,500 元.

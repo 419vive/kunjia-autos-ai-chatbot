@@ -1,6 +1,12 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Phone } from "lucide-react";
 import PublicPageShell from "@/components/PublicPageShell";
+import {
+  LOAN_CALCULATOR_DESCRIPTION,
+  LOAN_CALCULATOR_FAQS,
+  LOAN_CALCULATOR_H1,
+  LOAN_CALCULATOR_TITLE,
+} from "../../../shared/rankingAttackSeo";
 
 const LINE_OA_URL = "https://page.line.me/825oftez";
 
@@ -14,6 +20,10 @@ export default function LoanCalculator() {
   const [principal, setPrincipal] = useState(500000);
   const [months, setMonths] = useState(60);
   const [rate, setRate] = useState(5.0);
+
+  useEffect(() => {
+    document.title = LOAN_CALCULATOR_TITLE;
+  }, []);
 
   const result = useMemo<LoanResult | null>(() => {
     if (principal <= 0 || months <= 0 || rate < 0) return null;
@@ -44,11 +54,18 @@ export default function LoanCalculator() {
   return (
     <PublicPageShell
       kicker="貸款試算"
-      title="二手車貸款試算"
-      description="輸入車價、期數和利率，立即計算每月還款金額。實際條件依個人信用與銀行審核為準。"
+      title={LOAN_CALCULATOR_H1}
+      description={LOAN_CALCULATOR_DESCRIPTION}
       crumbs={[{ label: "首頁", href: "/" }, { label: "貸款試算" }]}
     >
       <main className="container max-w-4xl py-10">
+        <section className="inner-card mb-8 p-6">
+          <h2 className="mb-3 text-2xl">二手車可以貸幾期？</h2>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            一般常見 12～60 期，視車齡、車價與個人信用條件而定。最高可貸期數、貸款成數與月付金額可先用下方試算，實際條件以銀行審核為準。崑家汽車提供高雄免費貸款評估。
+          </p>
+        </section>
+
         <div className="inner-card p-6 md:p-8">
           <h2 className="mb-6 text-2xl">貸款條件</h2>
           <div className="grid gap-6 md:grid-cols-3">
@@ -147,30 +164,12 @@ export default function LoanCalculator() {
         <section className="mt-12">
           <h2 className="mb-6 text-2xl">貸款常見問題</h2>
           <div className="space-y-6">
-            <div className="border-l-2 border-gold pl-4">
-              <h3 className="mb-2 text-base">二手車貸款成數是多少？</h3>
-              <p className="text-sm text-muted-foreground">
-                一般為車價的50%-80%，依車齡和信用評分而定。詳細方案請洽門市 0936-812-818 或 LINE 官方帳號。
-              </p>
-            </div>
-            <div className="border-l-2 border-gold pl-4">
-              <h3 className="mb-2 text-base">二手車貸款最快多久核准？</h3>
-              <p className="text-sm text-muted-foreground">
-                崑家汽車合作銀行最快一天核准，一般1-3個工作天。詳細資訊請洽門市 0936-812-818 或 LINE 官方帳號。
-              </p>
-            </div>
-            <div className="border-l-2 border-gold pl-4">
-              <h3 className="mb-2 text-base">二手車貸款需要什麼文件？</h3>
-              <p className="text-sm text-muted-foreground">
-                身分證影本、近3個月薪資轉帳存摺、在職證明即可。詳細資訊請洽門市 0936-812-818 或 LINE 官方帳號。
-              </p>
-            </div>
-            <div className="border-l-2 border-gold pl-4">
-              <h3 className="mb-2 text-base">還款方式有哪些？</h3>
-              <p className="text-sm text-muted-foreground">
-                主要為本息攤還（每月固定金額），部分方案可選本金攤還（前期高、後期低）。詳細資訊請洽門市 0936-812-818 或 LINE 官方帳號。
-              </p>
-            </div>
+            {LOAN_CALCULATOR_FAQS.map((item) => (
+              <div key={item.q} className="border-l-2 border-gold pl-4">
+                <h3 className="mb-2 text-base">{item.q}</h3>
+                <p className="text-sm text-muted-foreground">{item.a}</p>
+              </div>
+            ))}
           </div>
         </section>
       </main>

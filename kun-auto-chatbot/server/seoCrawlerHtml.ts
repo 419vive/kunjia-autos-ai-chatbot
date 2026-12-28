@@ -19,6 +19,13 @@ import {
   modelsHubNoscriptInner,
   taxCalculatorNoscriptInner,
 } from "./seoNationwideHtml";
+import {
+  INSPECTION_COST_FAQS,
+  INSPECTION_COST_H1,
+  INSPECTION_COST_SLUG,
+  LOAN_CALCULATOR_FAQS,
+  LOAN_CALCULATOR_H1,
+} from "../shared/rankingAttackSeo";
 
 const LINE_OA_URL = "https://page.line.me/825oftez";
 const SHOP_HOURS_PUBLIC = "每日 09:30–20:00";
@@ -231,11 +238,18 @@ export async function generateCrawlerNoscript(path: string, notFound: boolean): 
         <p><a href="/blog">回到購車攻略</a></p>`);
     }
     const body = stripHtml(post.content);
+    const inspectionFaq = slug === INSPECTION_COST_SLUG
+      ? `<h2>常見問題</h2>${INSPECTION_COST_FAQS.map((item) => `
+          <h3>${escHtml(item.q)}</h3>
+          <p>${escHtml(item.a)}</p>`).join("")}
+        <p><a href="/">看高雄在售認證車</a>　<a href="/line">LINE 免費問車</a></p>`
+      : "";
     return wrapNoscript(`
-        <h1>${escHtml(post.title)}</h1>
+        <h1>${escHtml(slug === INSPECTION_COST_SLUG ? INSPECTION_COST_H1 : post.title)}</h1>
         <p>發佈日期：${escHtml(post.publishedAt)}</p>
         <p>${escHtml(post.description)}</p>
-        <div>${escHtml(body)}</div>`);
+        <div>${escHtml(body)}</div>
+        ${inspectionFaq}`);
   }
 
   if (path === "/faq") {
@@ -359,10 +373,21 @@ export async function generateCrawlerNoscript(path: string, notFound: boolean): 
         ${vehicleListHtml(vehicles)}`);
   }
 
+  if (path === "/loan-calculator") {
+    const faqs = LOAN_CALCULATOR_FAQS.map((item) => `
+          <h2>${escHtml(item.q)}</h2>
+          <p>${escHtml(item.a)}</p>`).join("");
+    return wrapNoscript(`
+        <h1>${escHtml(LOAN_CALCULATOR_H1)}</h1>
+        <p>二手車可以貸幾期？一般常見 12～60 期，視車齡、車價與個人信用條件而定。最高可貸期數與貸款成數以銀行審核為準。</p>
+        <p>輸入車價、期數與利率，可立即試算月付金額。崑家汽車提供高雄免費貸款評估。</p>
+        ${faqs}`);
+  }
+
   const staticCopy: Record<string, { h1: string; body: string }> = {
     "/chat": { h1: "線上諮詢｜崑家汽車", body: "崑家汽車AI智慧客服，線上為你解答二手車相關問題。即時諮詢車況、價格、貸款方案。" },
     "/loan-inquiry": { h1: "二手車貸款諮詢｜崑家汽車", body: "崑家汽車提供專業二手車貸款服務，合作多家銀行、最快一天核准、貸款成數50%-80%。" },
-    "/loan-calculator": { h1: "二手車貸款試算｜崑家汽車", body: "線上試算二手車貸款月付金。崑家汽車合作多家銀行，貸款成數50%-80%，最快一天核准。" },
+    "/loan-calculator": { h1: LOAN_CALCULATOR_H1, body: "二手車可以貸幾期？一般常見 12～60 期，視車齡、車價與個人信用條件而定。本頁可立即試算貸款成數、利率與月付金額。崑家汽車提供高雄免費貸款評估。" },
     "/sell-car-kaohsiung": { h1: "高雄二手車收購｜崑家汽車", body: `想賣車？崑家汽車高雄在地${yearsInBusiness()}年，提供免費估價、高價收購服務。` },
     "/guarantee": { h1: "購車保障｜崑家汽車", body: "崑家汽車購車保障：全車第三方認證、實車實價、保證里程、1年保固。" },
     "/line": { h1: "LINE 聯絡崑家汽車", body: "加入 LINE 官方帳號 @825oftez 詢問車況與預約看車。" },

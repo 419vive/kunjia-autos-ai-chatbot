@@ -210,4 +210,28 @@ describe("injectSeoTags", () => {
     }
     expect(paths).toHaveLength(14);
   });
+
+  it("ranks /blog/used-car-inspection-cost with 2027 title and FAQPage schema", async () => {
+    const result = await injectSeoTags(BASE_HTML, "/blog/used-car-inspection-cost");
+    expect(result.statusCode).toBe(200);
+    expect(result.html).toContain("<title>2027 中古車第三方認證與鑑定費用表｜Goo、SAVE、SGS 價格一次看｜崑家汽車</title>");
+    expect(result.html).toContain('"@type":"FAQPage"');
+    expect(result.html).toContain("中古車第三方認證或鑑定費用大概多少？誰出錢？");
+    expect(result.html).toContain("Goo 認證、SAVE、YES、SGS（巨鎧）差別在哪？");
+    expect(result.html).toContain("崑家汽車的在售車有附第三方認證嗎？");
+    expect(result.html).toContain("看高雄在售認證車");
+    expect(result.html).toContain("每日 09:30–20:00");
+    expect(result.html).toContain("@825oftez");
+  });
+
+  it("ranks /loan-calculator with 2027 loan-term title and FAQ", async () => {
+    const result = await injectSeoTags(BASE_HTML, "/loan-calculator");
+    expect(result.statusCode).toBe(200);
+    expect(result.html).toContain("<title>2027 二手車貸款試算｜中古車可以貸幾期、利率與月付試算｜崑家汽車</title>");
+    expect(result.html).toContain('"@type":"FAQPage"');
+    expect(result.html).toContain("二手車最多可以貸幾期？");
+    expect(result.html).toContain("12～60 期");
+    expect(result.html).toContain("可貸期數");
+    expect(result.html).toContain("2019 年");
+  });
 });
