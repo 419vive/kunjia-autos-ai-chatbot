@@ -7,6 +7,8 @@ import {
   TAX_CALCULATOR_FAQS,
   TRANSFER_FEES,
   calculateTransferCost,
+  clampTaxYear,
+  clampVehicleAge,
   formatTwd,
   type FuelKind,
 } from "@shared/taiwanCarTax";
@@ -20,13 +22,37 @@ const FUEL_OPTIONS: Array<{ id: FuelKind; label: string }> = [
   { id: "electric", label: "純電動" },
 ];
 
-export default function TaxTransferCalculator() {
+function isFuelKind(value: string | null): value is FuelKind {
+  return value === "gasoline" || value === "hybrid" || value === "diesel" || value === "electric";
+}
+
+function readCalculatorQuery(): { cc: number; fuel: FuelKind } {
+  if (typeof window === "undefined") return { cc: 1798, fuel: "gasoline" };
+  const params = new URLSearchParams(window.location.search);
+  const parsedCc = parseInt(params.get("cc") || "", 10);
+  const fuelParam = params.get("fuel");
+  return {
+    cc: Number.isFinite(parsedCc) && parsedCc > 0 && parsedCc <= 9000 ? parsedCc : 1798,
+    fuel: isFuelKind(fuelParam) ? fuelParam : "gasoline",
+  };
+}
+
+function initialTransferDate(): { year: number; month: number; day: number } {
   const today = new Date();
-  const [fuel, setFuel] = useState<FuelKind>("gasoline");
-  const [cc, setCc] = useState(1798);
-  const [year, setYear] = useState(2027);
-  const [month, setMonth] = useState(today.getMonth() + 1);
-  const [day, setDay] = useState(today.getDate());
+  if (today.getFullYear() === 2027) {
+    return { year: 2027, month: today.getMonth() + 1, day: today.getDate() };
+  }
+  return { year: 2027, month: 1, day: 1 };
+}
+
+export default function TaxTransferCalculator() {
+  const query = readCalculatorQuery();
+  const initialDate = initialTransferDate();
+  const [fuel, setFuel] = useState<FuelKind>(query.fuel);
+  const [cc, setCc] = useState(query.cc);
+  const [year, setYear] = useState(initialDate.year);
+  const [month, setMonth] = useState(initialDate.month);
+  const [day, setDay] = useState(initialDate.day);
   const [age, setAge] = useState(6);
   const [replacePlates, setReplacePlates] = useState(false);
   const [chargeInspection, setChargeInspection] = useState(false);
@@ -96,7 +122,7 @@ export default function TaxTransferCalculator() {
                 min={2026}
                 max={2030}
                 value={year}
-                onChange={(e) => setYear(parseInt(e.target.value, 10) || 2027)}
+                onChange={(e) => setYear(clampTaxYear(parseInt(e.target.value, 10)))}
                 className="inner-field tabular-nums"
               />
             </div>
@@ -135,7 +161,7 @@ export default function TaxTransferCalculator() {
                 min={0}
                 max={40}
                 value={age}
-                onChange={(e) => setAge(parseInt(e.target.value, 10) || 0)}
+                onChange={(e) => setAge(clampVehicleAge(parseInt(e.target.value, 10)))}
                 className="inner-field tabular-nums"
               />
               <p className="mt-1 text-xs text-muted-foreground">出廠滿 10 年過戶前須臨時檢驗合格。</p>
@@ -222,7 +248,7 @@ export default function TaxTransferCalculator() {
         )}
 
         <section className="mt-12">
-          <h2 className="mb-4 text-2xl">常見排氣量對照表（600–3600cc）</h2>
+          <h2 className="mb-4 text-2xl">常見排氣量對照表（501–3600cc）</h2>
           <p className="mb-4 text-sm text-muted-foreground">自用小客車全年金額，單位新台幣元。油電比照汽油。</p>
           <div className="space-y-3 md:hidden">
             {COMMON_REFERENCE_BRACKETS.map((row) => (
@@ -281,7 +307,7 @@ export default function TaxTransferCalculator() {
         <div className="inner-card mt-8 p-6 text-center">
           <h3 className="mb-2 text-xl">需要協助過戶或看車？</h3>
           <p className="mb-6 text-sm text-muted-foreground">
-            崑家汽車可協助代辦過戶。電話 0936-812-818，LINE @825oftez，每日 09:30–20:00。
+            崑家汽車可協助代辦過戶。電話 <a href="tel:0936812818" className="tabular-nums text-foreground underline-offset-2 hover:underline">0936-812-818</a>，LINE @825oftez，每日 09:30–20:00。
           </p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
             <a href="tel:0936812818" className="btn-detail min-h-12 px-5 tabular-nums">

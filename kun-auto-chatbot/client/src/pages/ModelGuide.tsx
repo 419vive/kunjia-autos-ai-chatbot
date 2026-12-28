@@ -66,7 +66,7 @@ export default function ModelGuide() {
             <p className="text-sm text-muted-foreground">每年牌照＋燃料稅合計</p>
             <p className="mt-2 text-2xl font-semibold tabular-nums">{formatTwd(modelAnnualTaxTotal(model))} 元</p>
             <p className="text-xs text-muted-foreground">
-              牌照稅 {formatTwd(model.annualLicenseTax)}＋燃料費 {formatTwd(model.annualFuelFee)}
+              依代表排氣量 {formatTwd(model.displacementCc)} cc：牌照稅 {formatTwd(model.annualLicenseTax)}＋燃料費 {formatTwd(model.annualFuelFee)}。其他動力請用試算頁核對。
             </p>
           </div>
         </div>
@@ -136,14 +136,14 @@ export default function ModelGuide() {
         </section>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href="/tax-transfer-calculator" className="btn-detail min-h-12 px-5">試算這款車的稅金</a>
+          <a href={`/tax-transfer-calculator?cc=${model.displacementCc}&fuel=${model.fuel}`} className="btn-detail min-h-12 px-5">試算這款車的稅金</a>
           <a href="/loan-calculator" className="btn-ghost min-h-12 px-5">貸款試算</a>
         </div>
 
         <div className="inner-card mt-8 p-6 text-center">
           <h3 className="mb-2 text-xl">想看實車或確認車況？</h3>
           <p className="mb-6 text-sm text-muted-foreground">
-            電話 0936-812-818，LINE @825oftez，每日 09:30–20:00。高雄市三民區大順二路269號。
+            電話 <a href="tel:0936812818" className="tabular-nums text-foreground underline-offset-2 hover:underline">0936-812-818</a>，LINE @825oftez，每日 09:30–20:00。高雄市三民區大順二路269號。
           </p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
             <a href="tel:0936812818" className="btn-detail min-h-12 px-5 tabular-nums">
