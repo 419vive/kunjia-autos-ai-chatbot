@@ -1,14 +1,26 @@
+import { useEffect } from "react";
 import { useRoute } from "wouter";
 import { getBlogPost, getRelatedPosts } from "@/data/blogPosts";
 import { Calendar, User } from "lucide-react";
 import PublicPageShell from "@/components/PublicPageShell";
 import { yearsInBusiness } from "../../../shared/shopConfig";
+import {
+  INSPECTION_COST_SLUG,
+  INSPECTION_COST_TITLE,
+} from "../../../shared/rankingAttackSeo";
 
 export default function BlogPost() {
   const [, params] = useRoute("/blog/:slug");
   const slug = params?.slug ?? "";
   const post = getBlogPost(slug);
   const related = getRelatedPosts(slug, 3);
+
+  useEffect(() => {
+    if (!post) return;
+    document.title = slug === INSPECTION_COST_SLUG
+      ? INSPECTION_COST_TITLE
+      : `${post.title}｜崑家汽車`;
+  }, [post, slug]);
 
   if (!post) {
     return (
@@ -66,6 +78,20 @@ export default function BlogPost() {
                 prose-table:w-full prose-td:p-2 prose-th:p-2"
               dangerouslySetInnerHTML={{ __html: post.content }}
             />
+
+            {slug === INSPECTION_COST_SLUG && (
+              <div className="inner-card mt-8 p-6">
+                <p className="text-xs tracking-[0.18em] text-gold">高雄認證車</p>
+                <h2 className="mt-2 text-2xl">看過費用表，直接核對實車報告</h2>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  崑家汽車在售車附第三方認證，採實車實價。門市位於高雄市三民區大順二路269號，每日 09:30–20:00，電話 0936-812-818。
+                </p>
+                <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+                  <a href="/" className="btn-primary min-h-12 px-5">看高雄在售認證車</a>
+                  <a href="/line" className="btn-line min-h-12 px-5">LINE 免費問車</a>
+                </div>
+              </div>
+            )}
 
             <div className="mt-8 border-t border-border pt-6">
               <div className="inner-card flex items-start gap-4 p-4">

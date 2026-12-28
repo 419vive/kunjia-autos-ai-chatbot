@@ -13,6 +13,15 @@ import { logger } from "./logger";
 // into the esbuild server build.
 import { blogPosts, type BlogPost } from "../client/src/data/blogPosts";
 import {
+  INSPECTION_COST_DESCRIPTION,
+  INSPECTION_COST_FAQS,
+  INSPECTION_COST_SLUG,
+  INSPECTION_COST_TITLE,
+  LOAN_CALCULATOR_DESCRIPTION,
+  LOAN_CALCULATOR_FAQS,
+  LOAN_CALCULATOR_TITLE,
+} from "../shared/rankingAttackSeo";
+import {
   AREA_SLUGS,
   generateCrawlerNoscript,
   normalizeSeoPath,
@@ -953,8 +962,12 @@ export async function injectSeoTags(html: string, url: string): Promise<SeoInjec
     // every post is covered automatically — no per-slug hardcoded map to maintain.
     const post = blogPosts.find(p => p.slug === slug);
     if (post) {
-      title = `${post.title}｜${SITE_NAME}`;
-      description = post.description;
+      title = post.slug === INSPECTION_COST_SLUG
+        ? INSPECTION_COST_TITLE
+        : `${post.title}｜${SITE_NAME}`;
+      description = post.slug === INSPECTION_COST_SLUG
+        ? INSPECTION_COST_DESCRIPTION
+        : post.description;
       ogType = "article";
       modifiedTime = blogDateIso(post.updatedAt);
       jsonLdBlocks.push(breadcrumb([
@@ -1034,7 +1047,9 @@ export async function injectSeoTags(html: string, url: string): Promise<SeoInjec
 
       // FAQPage schema — extracted from the article's own Q&A blocks for rich
       // results / AEO. Emitted only when the post actually has a FAQ section.
-      const blogFaqs = extractBlogFaqs(post.content);
+      const blogFaqs = post.slug === INSPECTION_COST_SLUG
+        ? INSPECTION_COST_FAQS
+        : extractBlogFaqs(post.content);
       if (blogFaqs.length > 0) jsonLdBlocks.push(faqSchema(blogFaqs));
 
       // HowTo schema removed — Google deprecated HowTo rich results in Sep 2023
@@ -1285,8 +1300,8 @@ export async function injectSeoTags(html: string, url: string): Promise<SeoInjec
 
   // ---------- Loan calculator page (/loan-calculator) ----------
   else if (path === "/loan-calculator") {
-    title = `二手車貸款試算｜${SITE_NAME}｜高雄中古車貸款`;
-    description = `線上試算二手車貸款月付金。崑家汽車合作多家銀行，貸款成數50%-80%，最快一天核准。輸入車價、期數、利率，立即計算每月還款金額。`;
+    title = LOAN_CALCULATOR_TITLE;
+    description = LOAN_CALCULATOR_DESCRIPTION;
     jsonLdBlocks.push(breadcrumb([
       { name: "首頁", url: baseUrl },
       { name: "貸款試算", url: canonicalUrl },
@@ -1299,11 +1314,7 @@ export async function injectSeoTags(html: string, url: string): Promise<SeoInjec
       "url": canonicalUrl,
       "isPartOf": { "@type": "WebSite", "@id": `${baseUrl}/#website` },
     });
-    jsonLdBlocks.push(faqSchema([
-      { q: "二手車貸款成數是多少？", a: "一般為車價的50%-80%，依車齡和信用評分而定。詳細方案請洽門市 0936-812-818 或 LINE 官方帳號。" },
-      { q: "二手車貸款最快多久核准？", a: "崑家汽車合作銀行最快一天核准。詳細資訊請洽門市 0936-812-818 或 LINE 官方帳號。" },
-      { q: "二手車貸款需要什麼文件？", a: "身分證影本、近3個月薪資轉帳存摺、在職證明即可。詳細資訊請洽門市 0936-812-818 或 LINE 官方帳號。" },
-    ]));
+    jsonLdBlocks.push(faqSchema(LOAN_CALCULATOR_FAQS));
   }
 
   if (notFound) {
