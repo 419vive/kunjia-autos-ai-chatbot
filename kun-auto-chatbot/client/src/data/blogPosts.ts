@@ -1,3 +1,10 @@
+import {
+  INSPECTION_COST_DESCRIPTION,
+  INSPECTION_COST_FAQS,
+  INSPECTION_COST_H1,
+  faqHtml,
+} from "../../../shared/rankingAttackSeo";
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -2925,14 +2932,14 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "used-car-inspection-cost",
-    title: "中古車第三方認證費用多少？驗車 200～3,000 元一表看懂（2026）",
-    description: "第三方驗車費用 1,500-3,000 元，監理所定檢約 200 元，原廠認證 5,000 元起。一張表比較巨鎧、SGS、SUM 認證價格，看懂誰該付費、報告怎麼讀。",
+    title: INSPECTION_COST_H1,
+    description: INSPECTION_COST_DESCRIPTION,
     publishedAt: "2026-04-21",
-    updatedAt: "2026-04-21",
+    updatedAt: "2026-12-28",
     author: "崑家汽車",
     category: "購車指南",
-    keywords: ["二手車驗車費用", "中古車驗車", "二手車第三方認證費用", "車輛檢驗費", "中古車檢測"],
-    content: `<p class="answer-summary" data-speakable><strong>二手車驗車有 3 種：監理所定檢約 200 元（基本安全檢測）、第三方認證 1,500-3,000 元（200+ 項深度檢測）、原廠認證 5,000+ 元（限該品牌中古車）。買家想自保至少做第三方認證，正規車行如崑家汽車會主動提供認證報告，這項費用通常不另外收。</strong></p><h2>3 種驗車比一比</h2><table style="width:100%;border-collapse:collapse;margin:1rem 0;"><thead><tr style="background:#f3f4f6;"><th style="padding:8px;border:1px solid #e5e7eb;">類型</th><th style="padding:8px;border:1px solid #e5e7eb;">費用</th><th style="padding:8px;border:1px solid #e5e7eb;">檢測項目數</th><th style="padding:8px;border:1px solid #e5e7eb;">適合誰</th></tr></thead><tbody><tr><td style="padding:8px;border:1px solid #e5e7eb;">監理所定檢</td><td style="padding:8px;border:1px solid #e5e7eb;">約 200 元</td><td style="padding:8px;border:1px solid #e5e7eb;">基本（廢氣、煞車、燈光）</td><td style="padding:8px;border:1px solid #e5e7eb;">每年強制，不算「品質檢測」</td></tr><tr><td style="padding:8px;border:1px solid #e5e7eb;">第三方認證</td><td style="padding:8px;border:1px solid #e5e7eb;">1,500-3,000 元</td><td style="padding:8px;border:1px solid #e5e7eb;">200+ 項（事故、泡水、引擎）</td><td style="padding:8px;border:1px solid #e5e7eb;">買中古車前必做</td></tr><tr><td style="padding:8px;border:1px solid #e5e7eb;">原廠認證中古車</td><td style="padding:8px;border:1px solid #e5e7eb;">5,000-15,000 元</td><td style="padding:8px;border:1px solid #e5e7eb;">原廠標準 100+ 項</td><td style="padding:8px;border:1px solid #e5e7eb;">買原廠認證車（Toyota CPO、BMW 認證等）</td></tr></tbody></table><h2>常見的第三方認證機構</h2><ul><li><strong>SuperCAR / 巨鎧</strong>：全台最大第三方認證，1,800-2,800 元</li><li><strong>SGS</strong>：國際認證機構，2,500-3,500 元</li><li><strong>Carbike</strong>：行情查詢平台附帶認證</li><li><strong>SUM 聯盟認證</strong>：聯盟內部標準，加盟店配合</li></ul><h2>誰付認證費？買家還是賣家？</h2><p><strong>正規車行做法</strong>：費用由賣家吸收，認證報告隨車贈送（如崑家汽車）</p><p><strong>個人交易</strong>：通常買賣雙方各付一半，或由想要認證的那方全付</p><p><strong>網路平台</strong>：依平台規則，有些平台強制認證、費用列入車價</p><h2>怎麼讀認證報告？4 個重點</h2><ol><li><strong>事故紀錄</strong>：A 級（無事故）/ B 級（小修）/ C 級（重大事故，建議避開）</li><li><strong>里程驗證</strong>：對照保養紀錄是否合理</li><li><strong>引擎評分</strong>：壓縮、漏油、震動等</li><li><strong>泡水檢測</strong>：地毯下、線路束、引擎室角落</li></ol><h2>崑家汽車的做法</h2><p>所有崑家汽車的車輛都已經第三方認證，認證報告隨車提供，<strong>這筆費用不另外收</strong>。看車時可直接索取報告檢視。地址：高雄市三民區大順二路269號，電話 0936-812-818 賴先生</p>`
+    keywords: ["中古車認證費用", "第三方認證費用", "中古車第三方鑑定費用", "第三方認證", "第三方驗車", "汽車第三方認證", "Goo鑑定", "SAVE認證", "SGS認證", "二手車驗車費用"],
+    content: `<p class="answer-summary" data-speakable><strong>二手車驗車有 3 種：監理所定檢約 200 元（基本安全檢測）、第三方認證 1,500-3,000 元（200+ 項深度檢測）、原廠認證 5,000+ 元（限該品牌中古車）。買家想自保至少做第三方認證。正規車行如崑家汽車會主動提供認證報告，這項費用通常不另外收。</strong></p><h2>3 種驗車比一比</h2><table style="width:100%;border-collapse:collapse;margin:1rem 0;"><thead><tr style="background:#f3f4f6;"><th style="padding:8px;border:1px solid #e5e7eb;">類型</th><th style="padding:8px;border:1px solid #e5e7eb;">費用</th><th style="padding:8px;border:1px solid #e5e7eb;">檢測項目數</th><th style="padding:8px;border:1px solid #e5e7eb;">適合誰</th></tr></thead><tbody><tr><td style="padding:8px;border:1px solid #e5e7eb;">監理所定檢</td><td style="padding:8px;border:1px solid #e5e7eb;">約 200 元</td><td style="padding:8px;border:1px solid #e5e7eb;">基本（廢氣、煞車、燈光）</td><td style="padding:8px;border:1px solid #e5e7eb;">每年強制，不算「品質檢測」</td></tr><tr><td style="padding:8px;border:1px solid #e5e7eb;">第三方認證</td><td style="padding:8px;border:1px solid #e5e7eb;">1,500-3,000 元</td><td style="padding:8px;border:1px solid #e5e7eb;">200+ 項（事故、泡水、引擎）</td><td style="padding:8px;border:1px solid #e5e7eb;">買中古車前必做</td></tr><tr><td style="padding:8px;border:1px solid #e5e7eb;">原廠認證中古車</td><td style="padding:8px;border:1px solid #e5e7eb;">5,000-15,000 元</td><td style="padding:8px;border:1px solid #e5e7eb;">原廠標準 100+ 項</td><td style="padding:8px;border:1px solid #e5e7eb;">買原廠認證車（Toyota CPO、BMW 認證等）</td></tr></tbody></table><h2>常見的第三方認證與鑑定機構</h2><ul><li><strong>SuperCAR / 巨鎧</strong>：全台常見第三方認證，本文既有整理約 1,800-2,800 元</li><li><strong>SGS</strong>：國際認證機構，本文既有整理約 2,500-3,500 元</li><li><strong>Goo 鑑定</strong>：源自日本的鑑定體系，報告常以外觀與內裝評分呈現車況；費用依機構與車款而異，以當次報價為準</li><li><strong>SAVE 認證</strong>：聯盟認證標章，重點在非泡水、非重大事故、非變造等門檻；費用多由配合車行處理，以該聯盟與車行說明為準</li><li><strong>YES 認證</strong>：常見於部分聯盟車源的認證機制，同樣聚焦非泡水、非重大事故、非變造；實際項目與費用以認證單位公告為準</li><li><strong>Carbike</strong>：行情查詢平台附帶認證</li><li><strong>SUM 聯盟認證</strong>：聯盟內部標準，加盟店配合</li></ul><h2>誰付認證費？買家還是賣家？</h2><p><strong>正規車行做法</strong>：費用由賣家吸收，認證報告隨車贈送（如崑家汽車）</p><p><strong>個人交易</strong>：通常買賣雙方各付一半，或由想要認證的那方全付</p><p><strong>網路平台</strong>：依平台規則，有些平台強制認證、費用列入車價</p><h2>怎麼讀認證報告？4 個重點</h2><ol><li><strong>事故紀錄</strong>：A 級（無事故）/ B 級（小修）/ C 級（重大事故，建議避開）</li><li><strong>里程驗證</strong>：對照保養紀錄是否合理</li><li><strong>引擎評分</strong>：壓縮、漏油、震動等</li><li><strong>泡水檢測</strong>：地毯下、線路束、引擎室角落</li></ol><h2>崑家汽車的做法</h2><p>所有崑家汽車的車輛都已經第三方認證，認證報告隨車提供，<strong>這筆費用不另外收</strong>。看車時可直接索取報告檢視。實車實價。地址：高雄市三民區大順二路269號，電話 0936-812-818，每日 09:30–20:00，LINE @825oftez。可先<a href="/">看高雄在售認證車</a>，或<a href="/line">LINE 免費問車</a>。</p><h2>常見問題</h2>${faqHtml(INSPECTION_COST_FAQS)}`
   },
   {
     slug: "used-car-contract-guide",
