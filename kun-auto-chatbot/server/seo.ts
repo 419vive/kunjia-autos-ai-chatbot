@@ -27,6 +27,9 @@ import {
   normalizeSeoPath,
   resolveSeoHttpStatus,
 } from "./seoCrawlerHtml";
+import { CAR_MODELS, MODELS_HUB_FAQS, getCarModelBySlug, modelAnnualTaxTotal } from "../shared/carModelsData";
+import { TAX_CALCULATOR_FAQS } from "../shared/taiwanCarTax";
+import { nationwideSitemapPaths } from "./seoNationwideHtml";
 
 // ============ IndexNow: Instant URL notification to Bing/Yandex ============
 
@@ -1298,6 +1301,72 @@ export async function injectSeoTags(html: string, url: string): Promise<SeoInjec
     ]));
   }
 
+  // ---------- Tax & transfer calculator (/tax-transfer-calculator) ----------
+  else if (path === "/tax-transfer-calculator") {
+    title = "2027 汽車牌照稅、燃料稅與中古車過戶費用計算機｜排氣量對照表｜崑家汽車";
+    description = "依台灣自用小客車官方排氣量級距，試算 2027 年牌照稅、燃料費，以及中古車過戶按剩餘天數分攤的稅金、行照規費與檢驗提醒。附 600–3600cc 對照表。";
+    jsonLdBlocks.push(breadcrumb([
+      { name: "首頁", url: baseUrl },
+      { name: "稅費與過戶試算", url: canonicalUrl },
+    ]));
+    jsonLdBlocks.push({
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": title,
+      "description": description,
+      "url": canonicalUrl,
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "zh-TW",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+      "provider": { "@type": "AutoDealer", "@id": `${baseUrl}/#organization` },
+    });
+    jsonLdBlocks.push(faqSchema(TAX_CALCULATOR_FAQS));
+  }
+
+  // ---------- Model hub (/models) ----------
+  else if (path === "/models") {
+    title = "台灣熱門中古車款選購指南｜行情區間與一年稅金｜崑家汽車";
+    description = "Toyota Altis、RAV4、Corolla Cross、Honda CR-V、Fit、Mazda CX-5 等 12 款台灣熱門中古車攻略。列出市場參考行情區間、一年牌照稅與燃料費、看車重點。";
+    jsonLdBlocks.push(breadcrumb([
+      { name: "首頁", url: baseUrl },
+      { name: "熱門車款", url: canonicalUrl },
+    ]));
+    jsonLdBlocks.push({
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": title,
+      "description": description,
+      "url": canonicalUrl,
+      "isPartOf": { "@type": "WebSite", "@id": `${baseUrl}/#website` },
+    });
+    jsonLdBlocks.push(faqSchema(MODELS_HUB_FAQS));
+  }
+
+  // ---------- Model detail (/models/:slug) ----------
+  else if (path.startsWith("/models/") && !notFound) {
+    const slug = path.replace("/models/", "");
+    const model = getCarModelBySlug(slug);
+    if (model) {
+      title = `${model.brand} ${model.modelName} 二手車／中古車行情與通病重點｜崑家汽車`;
+      description = `${model.displayTitle}。${model.priceRangeNote}。排氣量 ${model.displacementCc}cc，每年牌照稅加燃料費合計 ${modelAnnualTaxTotal(model).toLocaleString("zh-TW")} 元。含看車重點與常見問題。`;
+      jsonLdBlocks.push(breadcrumb([
+        { name: "首頁", url: baseUrl },
+        { name: "熱門車款", url: `${baseUrl}/models` },
+        { name: `${model.brand} ${model.modelName}`, url: canonicalUrl },
+      ]));
+      jsonLdBlocks.push(faqSchema(model.faqs));
+      jsonLdBlocks.push({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": title,
+        "description": description,
+        "url": canonicalUrl,
+        "isPartOf": { "@type": "WebSite", "@id": `${baseUrl}/#website` },
+      });
+    }
+  }
+
   // ---------- Loan calculator page (/loan-calculator) ----------
   else if (path === "/loan-calculator") {
     title = LOAN_CALCULATOR_TITLE;
@@ -2012,6 +2081,12 @@ Toyota、Honda、BMW、Benz、Mazda、Nissan、Ford、Volkswagen、Mitsubishi、
         { loc: "/sell-car-kaohsiung", changefreq: "monthly", priority: "0.7", lastmod: STATIC_FALLBACK_DATE },
         { loc: "/guarantee",          changefreq: "monthly", priority: "0.7", lastmod: STATIC_FALLBACK_DATE },
         { loc: "/loan-calculator",    changefreq: "monthly", priority: "0.7", lastmod: STATIC_FALLBACK_DATE },
+        ...nationwideSitemapPaths().map((loc) => ({
+          loc,
+          changefreq: "monthly",
+          priority: loc === "/models" || loc === "/tax-transfer-calculator" ? "0.8" : "0.7",
+          lastmod: STATIC_FALLBACK_DATE,
+        })),
       ];
 
       // Blog post pages — each post's own updatedAt as lastmod

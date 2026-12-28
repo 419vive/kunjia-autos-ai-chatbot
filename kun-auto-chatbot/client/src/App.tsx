@@ -35,6 +35,9 @@ const CarValuation = lazy(() => import("./pages/CarValuation"));
 const AboutUs = lazy(() => import("./pages/AboutUs"));
 const MediaKit = lazy(() => import("./pages/MediaKit"));
 const LoanCalculator = lazy(() => import("./pages/LoanCalculator"));
+const TaxTransferCalculator = lazy(() => import("./pages/TaxTransferCalculator"));
+const ModelsHub = lazy(() => import("./pages/ModelsHub"));
+const ModelGuide = lazy(() => import("./pages/ModelGuide"));
 const SellCarKaohsiung = lazy(() => import("./pages/SellCarKaohsiung"));
 const Guarantee = lazy(() => import("./pages/Guarantee"));
 const DashboardLayout = lazy(() => import("./components/DashboardLayout"));
@@ -62,6 +65,9 @@ function Router() {
       <Route path="/about" component={AboutUs} />
       <Route path="/media" component={MediaKit} />
       <Route path="/loan-calculator" component={LoanCalculator} />
+      <Route path="/tax-transfer-calculator" component={TaxTransferCalculator} />
+      <Route path="/models/:slug" component={ModelGuide} />
+      <Route path="/models" component={ModelsHub} />
       <Route path="/sell-car-kaohsiung" component={SellCarKaohsiung} />
       <Route path="/guarantee" component={Guarantee} />
       <Route path="/line" component={SmartRedirect} />

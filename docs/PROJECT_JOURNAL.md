@@ -14,6 +14,14 @@
 
 ---
 
+## 2026-12-28 — Nationwide tax calculator and model guide hub
+
+**Context:** Organic traffic was concentrated on single-dealership pages. Phase 1 needed two high-utility engines that can rank beyond Kaohsiung: a 2027 tax/transfer calculator and a scalable used-car model guide hub.
+
+**Decision:** Added `/tax-transfer-calculator` with official 自用小客車 displacement brackets, gasoline/hybrid vs diesel vs EV handling, pro-rata buyer/seller tax split, and transfer fees. Added data-driven `/models` and `/models/:slug` for 12 flagship Taiwan models from `shared/carModelsData.ts`. Server SEO, FAQ/Breadcrumb JSON-LD, crawler `<noscript>`, sitemap, and inner-page footer links are included. Unknown model slugs return HTTP 404 + `noindex, follow`. Homepage The Row layout stays unchanged. After #132 landed, this branch kept that PR's `/loan-calculator` and `/blog/used-car-inspection-cost` ranking work. Railway URL, phone `0936-812-818`, hours `每日 09:30–20:00`, and LINE `@825oftez` stay. Not merged.
+
+---
+
 ## 2026-12-28 — Week 1 SEO + AEO ranking attack
 
 **Context:** Search Console showed `/blog/used-car-inspection-cost` as the top organic page, with high-intent queries stuck around positions 3.6–13 and low CTR. The article title still said 2026, omitted 鑑定 / Goo / SAVE, and had no FAQPage schema. `/loan-calculator` earned impressions for `2019年二手車 27萬 可以貸幾期` at position 9.2 with 0 clicks because the title and copy did not foreground 可貸期數.
