@@ -14,6 +14,14 @@
 
 ---
 
+## 2026-12-28 — Nationwide tax calculator and model guide hub
+
+**Context:** Organic traffic was concentrated on single-dealership pages. Phase 1 needed two high-utility engines that can rank beyond Kaohsiung: a 2027 tax/transfer calculator and a scalable used-car model guide hub.
+
+**Decision:** Added `/tax-transfer-calculator` with official 自用小客車 displacement brackets, gasoline/hybrid vs diesel vs EV handling, pro-rata buyer/seller tax split, and transfer fees. Added data-driven `/models` and `/models/:slug` for 12 flagship Taiwan models from `shared/carModelsData.ts`. Server SEO, FAQ/Breadcrumb JSON-LD, crawler `<noscript>`, sitemap, and inner-page footer links are included. Unknown model slugs return HTTP 404 + `noindex, follow`. Homepage The Row layout, `/loan-calculator`, and `/blog/used-car-inspection-cost` stay unchanged. Railway URL, phone `0936-812-818`, hours `每日 09:30–20:00`, and LINE `@825oftez` stay. Not merged.
+
+---
+
 ## 2026-12-25 — SEO, AEO, and GEO crawler fixes
 
 **Context:** Inner pages served almost no readable HTML to non-JS crawlers, missing routes returned HTTP 200, `/og-default.jpg` fell through to HTML, JSON-LD still listed a dead SUM URL, and the sitemap omitted several public pages.

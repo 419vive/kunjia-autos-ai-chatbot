@@ -149,6 +149,16 @@ export default function SeoFooter() {
                 </a>
               </li>
               <li>
+                <a href="/tax-transfer-calculator" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+                  牌照稅與過戶試算
+                </a>
+              </li>
+              <li>
+                <a href="/models" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+                  熱門車款攻略
+                </a>
+              </li>
+              <li>
                 <a href="/sell-car-kaohsiung" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
                   舊車收購
                 </a>

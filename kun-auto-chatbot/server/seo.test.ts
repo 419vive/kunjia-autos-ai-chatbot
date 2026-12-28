@@ -10,6 +10,8 @@ vi.mock("./db", () => ({
 
 import { injectSeoTags } from "./seo";
 import { resolveSeoHttpStatus, vehicleCrawlerTitle, vehiclePriceText } from "./seoCrawlerHtml";
+import { nationwideSitemapPaths } from "./seoNationwideHtml";
+import { CAR_MODELS } from "../shared/carModelsData";
 
 const BASE_HTML = `<!doctype html>
 <html>
@@ -154,5 +156,58 @@ describe("injectSeoTags", () => {
     expect(result.html).not.toContain("sum.com.tw/storeinfo-71008.php");
     expect(result.html).toContain("https://claude-code-remote-production.up.railway.app");
     expect(result.html).toContain("0936-812-818");
+  });
+
+  it("serves the tax calculator with WebApplication, FAQPage, and noscript tax table", async () => {
+    const result = await injectSeoTags(BASE_HTML, "/tax-transfer-calculator");
+    expect(result.statusCode).toBe(200);
+    expect(result.html).toContain("2027 汽車牌照稅、燃料稅與中古車過戶費用計算機｜排氣量對照表｜崑家汽車");
+    expect(result.html).toContain('"@type":"WebApplication"');
+    expect(result.html).toContain('"@type":"FAQPage"');
+    expect(result.html).toContain("過戶要帶什麼");
+    expect(result.html).toContain("<h1>2027 汽車牌照稅、燃料稅與中古車過戶費用計算機</h1>");
+    expect(result.html).toContain("1201–1800cc");
+    expect(result.html).toContain("7,120");
+    expect(result.html).toContain("行照規費");
+  });
+
+  it("lists all 12 model guides on /models", async () => {
+    const result = await injectSeoTags(BASE_HTML, "/models");
+    expect(result.statusCode).toBe(200);
+    expect(result.html).toContain("<h1>台灣熱門中古車款選購指南</h1>");
+    for (const model of CAR_MODELS) {
+      expect(result.html).toContain(`/models/${model.slug}`);
+      expect(result.html).toContain(model.displayTitle);
+    }
+    expect(CAR_MODELS).toHaveLength(12);
+  });
+
+  it("serves toyota-altis with FAQPage JSON-LD and inspection checkpoints", async () => {
+    const result = await injectSeoTags(BASE_HTML, "/models/toyota-altis");
+    expect(result.statusCode).toBe(200);
+    expect(result.html).toContain("Toyota Corolla Altis 二手車／中古車行情與通病重點");
+    expect(result.html).toContain('"@type":"FAQPage"');
+    expect(result.html).toContain('"@type":"BreadcrumbList"');
+    expect(result.html).toContain("常見通病與看車重點");
+    expect(result.html).toContain("檢查引擎腳與變速箱是否有頓挫、異音，尤其高里程 CVT。");
+  });
+
+  it("returns 404 and noindex for unknown model slugs", async () => {
+    expect(await resolveSeoHttpStatus("/models/nonexistent-car")).toBe(404);
+    const result = await injectSeoTags(BASE_HTML, "/models/nonexistent-car");
+    expect(result.statusCode).toBe(404);
+    expect(result.html).toContain('content="noindex, follow"');
+    expect(result.html).toContain("找不到這個頁面");
+  });
+
+  it("includes the calculator, models hub, and all 12 model URLs in the sitemap path list", () => {
+    const paths = nationwideSitemapPaths();
+    expect(paths).toContain("/tax-transfer-calculator");
+    expect(paths).toContain("/models");
+    expect(paths).toContain("/models/toyota-altis");
+    for (const model of CAR_MODELS) {
+      expect(paths).toContain(`/models/${model.slug}`);
+    }
+    expect(paths).toHaveLength(14);
   });
 });

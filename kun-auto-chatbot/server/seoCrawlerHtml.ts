@@ -13,6 +13,12 @@ import {
   SHOP_PHONE,
   yearsInBusiness,
 } from "../shared/shopConfig";
+import {
+  isKnownModelPath,
+  modelDetailNoscriptInner,
+  modelsHubNoscriptInner,
+  taxCalculatorNoscriptInner,
+} from "./seoNationwideHtml";
 
 const LINE_OA_URL = "https://page.line.me/825oftez";
 const SHOP_HOURS_PUBLIC = "每日 09:30–20:00";
@@ -80,6 +86,8 @@ export const STATIC_PUBLIC_PATHS = new Set([
   "/faq",
   "/blog",
   "/loan-calculator",
+  "/tax-transfer-calculator",
+  "/models",
   "/sell-car-kaohsiung",
   "/guarantee",
   "/line",
@@ -151,7 +159,7 @@ function contactBlock(): string {
         <p>地址：${escHtml(SHOP_ADDRESS_PLAIN)}</p>`;
 }
 
-function wrapNoscript(inner: string): string {
+export function wrapNoscript(inner: string): string {
   return `    <noscript>
       <div style="max-width:800px;margin:2rem auto;padding:1rem;font-family:system-ui,sans-serif;color:#1A1917;background:#F8F6F1;">
         ${inner}
@@ -161,7 +169,7 @@ function wrapNoscript(inner: string): string {
     </noscript>`;
 }
 
-function vehicleListHtml(vehicles: Array<{ id: number; brand: string; model: string; modelYear?: string | null; priceDisplay?: string | null; price?: string | number | null }>): string {
+export function vehicleListHtml(vehicles: Array<{ id: number; brand: string; model: string; modelYear?: string | null; priceDisplay?: string | null; price?: string | number | null }>): string {
   if (vehicles.length === 0) return "<p>目前沒有符合條件的在售車輛。</p>";
   const items = vehicles.map((v) => {
     const year = v.modelYear ? `${v.modelYear}年 ` : "";
@@ -263,6 +271,27 @@ export async function generateCrawlerNoscript(path: string, notFound: boolean): 
         <h1>預約看車</h1>
         <p>預約到店看車，核實車輛在店。每日 09:30–20:00。</p>
         <p>線上預約到崑家汽車看車，外縣市免費接駁、台中以南皆可到府接送。看車完全免費無壓力。</p>`);
+  }
+
+  if (path === "/tax-transfer-calculator") {
+    return wrapNoscript(taxCalculatorNoscriptInner());
+  }
+
+  if (path === "/models") {
+    return wrapNoscript(modelsHubNoscriptInner());
+  }
+
+  if (path.startsWith("/models/")) {
+    const slug = path.replace("/models/", "");
+    const vehicles = await availableVehicles();
+    const inner = modelDetailNoscriptInner(slug, vehicles);
+    if (!inner) {
+      return wrapNoscript(`
+        <h1>找不到這個頁面</h1>
+        <p>這個網址不存在，或車輛／文章已下架。歡迎回到首頁瀏覽崑家汽車目前在售的二手車。</p>
+        <p><a href="/">回到首頁看全部車款</a></p>`);
+    }
+    return wrapNoscript(inner);
   }
 
   if (path === "/car-valuation") {
@@ -388,6 +417,10 @@ export async function resolveSeoHttpStatus(path: string): Promise<number> {
 
   if (path.startsWith("/area/")) {
     return SERVICE_AREAS[path.replace("/area/", "")] ? 200 : 404;
+  }
+
+  if (path === "/models" || path.startsWith("/models/")) {
+    return isKnownModelPath(path) ? 200 : 404;
   }
 
   return 404;
