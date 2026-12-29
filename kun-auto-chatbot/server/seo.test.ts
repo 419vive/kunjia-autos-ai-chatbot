@@ -171,7 +171,7 @@ describe("injectSeoTags", () => {
     expect(result.html).toContain("行照規費");
   });
 
-  it("lists all 12 model guides on /models", async () => {
+  it("lists all 14 model guides on /models", async () => {
     const result = await injectSeoTags(BASE_HTML, "/models");
     expect(result.statusCode).toBe(200);
     expect(result.html).toContain("<h1>台灣熱門中古車款選購指南</h1>");
@@ -179,7 +179,7 @@ describe("injectSeoTags", () => {
       expect(result.html).toContain(`/models/${model.slug}`);
       expect(result.html).toContain(model.displayTitle);
     }
-    expect(CAR_MODELS).toHaveLength(12);
+    expect(CAR_MODELS).toHaveLength(14);
   });
 
   it("serves toyota-altis with FAQPage JSON-LD and inspection checkpoints", async () => {
@@ -200,7 +200,7 @@ describe("injectSeoTags", () => {
     expect(result.html).toContain("找不到這個頁面");
   });
 
-  it("includes the calculator, models hub, and all 12 model URLs in the sitemap path list", () => {
+  it("includes the calculator, models hub, and all 14 model URLs in the sitemap path list", () => {
     const paths = nationwideSitemapPaths();
     expect(paths).toContain("/tax-transfer-calculator");
     expect(paths).toContain("/models");
@@ -208,7 +208,7 @@ describe("injectSeoTags", () => {
     for (const model of CAR_MODELS) {
       expect(paths).toContain(`/models/${model.slug}`);
     }
-    expect(paths).toHaveLength(14);
+    expect(paths).toHaveLength(16);
   });
 
   it("ranks /blog/used-car-inspection-cost with 2027 title and FAQPage schema", async () => {
