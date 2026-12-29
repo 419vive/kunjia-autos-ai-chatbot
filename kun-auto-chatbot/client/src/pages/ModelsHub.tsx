@@ -51,7 +51,7 @@ export default function ModelsHub() {
                 </div>
                 <div className="flex justify-between gap-4 border-b border-border py-2">
                   <dt className="text-muted-foreground">每年牌照＋燃料稅</dt>
-                  <dd className="tabular-nums">{formatTwd(modelAnnualTaxTotal(model))} 元</dd>
+                  <dd className="text-right tabular-nums">{formatTwd(modelAnnualTaxTotal(model))} 元<br /><span className="text-xs text-muted-foreground">代表 {formatTwd(model.displacementCc)} cc</span></dd>
                 </div>
                 <div className="flex justify-between gap-4 py-2">
                   <dt className="text-muted-foreground">熱門年式</dt>

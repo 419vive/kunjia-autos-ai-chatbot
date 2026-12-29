@@ -8,6 +8,7 @@
 - Server title/description/canonical, WebApplication + FAQPage + BreadcrumbList JSON-LD, crawler `<noscript>`, sitemap, inner-page footer links.
 - Unknown `/models/:slug` returns HTTP 404 + `noindex, follow`.
 - Merged #132 so `/blog/used-car-inspection-cost` and `/loan-calculator` keep their 2027 ranking-attack titles, FAQs, and crawler HTML.
+- Review fixes: model tax CTA passes cc/fuel, calculator defaults to 2027-01-01, taxes labeled by representative displacement, unknown model slugs skip inventory reads.
 
 **Next step:** Owner reviews the Phase 1 PR. Do not merge or deploy unless asked.
 

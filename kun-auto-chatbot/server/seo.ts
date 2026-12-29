@@ -1304,7 +1304,7 @@ export async function injectSeoTags(html: string, url: string): Promise<SeoInjec
   // ---------- Tax & transfer calculator (/tax-transfer-calculator) ----------
   else if (path === "/tax-transfer-calculator") {
     title = "2027 汽車牌照稅、燃料稅與中古車過戶費用計算機｜排氣量對照表｜崑家汽車";
-    description = "依台灣自用小客車官方排氣量級距，試算 2027 年牌照稅、燃料費，以及中古車過戶按剩餘天數分攤的稅金、行照規費與檢驗提醒。附 600–3600cc 對照表。";
+    description = "依台灣自用小客車官方排氣量級距，試算 2027 年牌照稅、燃料費，以及中古車過戶按剩餘天數分攤的稅金、行照規費與檢驗提醒。附 501–3600cc 對照表。";
     jsonLdBlocks.push(breadcrumb([
       { name: "首頁", url: baseUrl },
       { name: "稅費與過戶試算", url: canonicalUrl },

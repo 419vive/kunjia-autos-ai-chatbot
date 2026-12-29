@@ -167,6 +167,7 @@ describe("injectSeoTags", () => {
     expect(result.html).toContain("過戶要帶什麼");
     expect(result.html).toContain("<h1>2027 汽車牌照稅、燃料稅與中古車過戶費用計算機</h1>");
     expect(result.html).toContain("1201–1800cc");
+    expect(result.html).toContain("501–600cc");
     expect(result.html).toContain("7,120");
     expect(result.html).toContain("行照規費");
   });
