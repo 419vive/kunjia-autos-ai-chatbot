@@ -20,7 +20,7 @@ export default function ModelsHub() {
     <PublicPageShell
       kicker="車款攻略"
       title="台灣熱門中古車款選購指南"
-      description="整理 12 款台灣常見二手車的市場參考行情區間、一年牌照稅與燃料費、適合對象與看車重點。行情僅供參考，不是成交保證。"
+      description="整理 14 款台灣常見二手車的市場參考行情區間、一年牌照稅與燃料費、適合對象與看車重點。行情僅供參考，不是成交保證。"
       crumbs={[{ label: "首頁", href: "/" }, { label: "熱門車款" }]}
     >
       <main className="container py-10">

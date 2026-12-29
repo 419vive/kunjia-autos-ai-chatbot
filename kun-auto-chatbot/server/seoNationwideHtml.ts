@@ -118,7 +118,7 @@ export function modelsHubNoscriptInner(): string {
             </li>`).join("");
   return `
         <h1>台灣熱門中古車款選購指南</h1>
-        <p>整理 12 款台灣常見二手車的市場參考行情區間、一年牌照稅與燃料費、適合對象與看車重點。行情僅供參考，不是成交保證。</p>
+        <p>整理 14 款台灣常見二手車的市場參考行情區間、一年牌照稅與燃料費、適合對象與看車重點。行情僅供參考，不是成交保證。</p>
         <ul>${items}
         </ul>
         <p><a href="/tax-transfer-calculator">牌照稅與過戶試算</a>　<a href="/loan-calculator">貸款試算</a></p>

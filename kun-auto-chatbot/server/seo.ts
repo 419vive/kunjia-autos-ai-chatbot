@@ -1327,7 +1327,7 @@ export async function injectSeoTags(html: string, url: string): Promise<SeoInjec
   // ---------- Model hub (/models) ----------
   else if (path === "/models") {
     title = "台灣熱門中古車款選購指南｜行情區間與一年稅金｜崑家汽車";
-    description = "Toyota Altis、RAV4、Corolla Cross、Honda CR-V、Fit、Mazda CX-5 等 12 款台灣熱門中古車攻略。列出市場參考行情區間、一年牌照稅與燃料費、看車重點。";
+    description = "Toyota Altis、RAV4、Honda CR-V、Mazda CX-5、Suzuki Jimny、Hyundai Santa Fe 等 14 款台灣熱門中古車攻略。列出市場參考行情區間、一年牌照稅與燃料費、看車重點。";
     jsonLdBlocks.push(breadcrumb([
       { name: "首頁", url: baseUrl },
       { name: "熱門車款", url: canonicalUrl },

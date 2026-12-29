@@ -63,6 +63,7 @@ export const AREA_SLUGS = Object.keys(SERVICE_AREAS);
 export const KNOWN_BRANDS = [
   "Toyota", "Honda", "BMW", "Benz", "Mazda", "Nissan",
   "Ford", "Volkswagen", "Mitsubishi", "Lexus", "Hyundai", "Kia",
+  "Suzuki",
 ];
 
 export function isKnownBrandName(brand: string): boolean {
