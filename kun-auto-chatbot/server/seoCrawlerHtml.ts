@@ -20,7 +20,6 @@ import {
   taxCalculatorNoscriptInner,
 } from "./seoNationwideHtml";
 import {
-  INSPECTION_COST_FAQS,
   INSPECTION_COST_H1,
   INSPECTION_COST_SLUG,
   LOAN_CALCULATOR_FAQS,
@@ -238,19 +237,22 @@ export async function generateCrawlerNoscript(path: string, notFound: boolean): 
         <p>文章可能已移除或連結有誤。</p>
         <p><a href="/blog">回到購車攻略</a></p>`);
     }
-    const body = stripHtml(post.content);
-    const inspectionFaq = slug === INSPECTION_COST_SLUG
-      ? `<h2>常見問題</h2>${INSPECTION_COST_FAQS.map((item) => `
-          <h3>${escHtml(item.q)}</h3>
-          <p>${escHtml(item.a)}</p>`).join("")}
-        <p><a href="/">看高雄在售認證車</a>　<a href="/line">LINE 免費問車</a></p>`
-      : "";
-    return wrapNoscript(`
-        <h1>${escHtml(slug === INSPECTION_COST_SLUG ? INSPECTION_COST_H1 : post.title)}</h1>
+    // Inspection-cost article keeps real <a href> tags so crawlers see the
+    // in-article links. Other posts still emit stripped text. FAQ lives in
+    // post.content only — do not append INSPECTION_COST_FAQS again.
+    if (slug === INSPECTION_COST_SLUG) {
+      return wrapNoscript(`
+        <h1>${escHtml(INSPECTION_COST_H1)}</h1>
         <p>發佈日期：${escHtml(post.publishedAt)}</p>
         <p>${escHtml(post.description)}</p>
-        <div>${escHtml(body)}</div>
-        ${inspectionFaq}`);
+        <div>${post.content}</div>`);
+    }
+    const body = stripHtml(post.content);
+    return wrapNoscript(`
+        <h1>${escHtml(post.title)}</h1>
+        <p>發佈日期：${escHtml(post.publishedAt)}</p>
+        <p>${escHtml(post.description)}</p>
+        <div>${escHtml(body)}</div>`);
   }
 
   if (path === "/faq") {

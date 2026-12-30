@@ -3,7 +3,28 @@
  * Server meta, JSON-LD, crawler HTML, and client titles/FAQ all read from here.
  */
 
+import { SHOP_LINE_ID } from "./shopConfig";
+
 export const INSPECTION_COST_SLUG = "used-car-inspection-cost";
+
+/** Prefill text for the inspection-cost article LINE CTA. */
+export const INSPECTION_REPORT_LINE_TEXT = "我想看這台的認證報告";
+
+/**
+ * LINE prefill URL using the site's existing pattern:
+ * `https://page.line.me/<id>?openQrCodeReader=false&msg=<urlencoded>`.
+ * The codebase does not use `https://line.me/R/oaMessage/...`.
+ */
+export function inspectionReportLineUrl(): string {
+  const linePage = `https://page.line.me/${SHOP_LINE_ID.replace(/^@/, "")}`;
+  return `${linePage}?openQrCodeReader=false&msg=${encodeURIComponent(INSPECTION_REPORT_LINE_TEXT)}`;
+}
+
+/** Next-step block placed immediately before the inspection-cost FAQ. */
+export function inspectionCostNextStepHtml(): string {
+  const lineUrl = inspectionReportLineUrl();
+  return `<section class="inspection-next-step inner-card" aria-labelledby="inspection-next-step-title"><h2 id="inspection-next-step-title">看完費用，下一步</h2><p>費用看完後，可以先確認這台車有沒有報告，再決定要不要估價或試算貸款。</p><ul class="inspection-next-step-list"><li><a class="btn-line inspection-next-step-link" href="${lineUrl}" target="_blank" rel="noopener noreferrer">這台有認證報告嗎？</a><span>用 LINE 傳「我想看這台的認證報告」，我們幫你看報告。</span></li><li><a class="btn-detail inspection-next-step-link" href="/car-valuation">免費估車</a><span>想賣車或換車，可以先估價。</span></li><li><a class="btn-detail inspection-next-step-link" href="/loan-calculator">貸款試算</a><span>例如「2019 年的車 27 萬可以貸幾期？」可以先在這裡試算。實際條件以銀行審核為準。</span></li></ul><h3>延伸閱讀</h3><ul class="inspection-next-step-read"><li><a href="/blog/accident-car-check-guide">事故車辨別方法｜如何看出車子有沒有撞過</a></li><li><a href="/blog/third-party-inspection-guide">二手車第三方認證是什麼？買中古車一定要看的完整指南</a></li></ul></section>`;
+}
 
 export const INSPECTION_COST_TITLE =
   "2027 中古車第三方認證與鑑定費用表｜Goo、SAVE、SGS 價格一次看｜崑家汽車";
@@ -34,6 +55,10 @@ export const INSPECTION_COST_FAQS: Array<{ q: string; a: string }> = [
   {
     q: "崑家汽車的在售車有附第三方認證嗎？",
     a: "有。崑家汽車在售車皆附第三方認證報告，採實車實價，認證費用不另外收取。門市地址：高雄市三民區大順二路269號。電話 0936-812-818。營業時間每日 09:30–20:00。LINE @825oftez。歡迎先看高雄在售認證車，或用 LINE 免費問車。",
+  },
+  {
+    q: "認證報告上的事故等級 A/B/C 怎麼看？要不要買？",
+    a: "各家報告的寫法不完全一樣，請以該份報告上的說明為準。本文整理的常見讀法是：A 級多指沒有事故、B 級多指小修、C 級多指重大事故，建議避開。SAVE、YES 這類標章重點多在非泡水、非重大事故、非變造，不一定寫 A/B/C。Goo 鑑定則常以外觀與內裝評分呈現車況。小修能不能買，要看修的是外觀還是車體結構。看不懂可以 LINE 問我們。",
   },
 ];
 
