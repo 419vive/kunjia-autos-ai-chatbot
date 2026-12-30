@@ -309,6 +309,59 @@
   color: inherit;
 }
 
+.public-stage .inspection-next-step {
+  margin: 2rem 0;
+  padding: 1.25rem;
+}
+
+.public-stage .inspection-next-step h2 {
+  margin-top: 0;
+}
+
+.public-stage .inspection-next-step-list,
+.public-stage .inspection-next-step-read {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.public-stage .inspection-next-step-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin: 0 0 1rem;
+}
+
+.public-stage .inspection-next-step-list span {
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.public-stage .inspection-next-step-link {
+  min-height: 2.75rem;
+  white-space: normal;
+  text-align: left;
+}
+
+.public-stage .inspection-next-step-read li {
+  margin: 0;
+}
+
+.public-stage .inspection-next-step-read a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.public-stage .inspection-next-step-read a:hover {
+  color: var(--gold);
+}
+
 @media (max-width: 899px) {
   .public-stage {
     padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));

@@ -219,9 +219,28 @@ describe("injectSeoTags", () => {
     expect(result.html).toContain("中古車第三方認證或鑑定費用大概多少？誰出錢？");
     expect(result.html).toContain("Goo 認證、SAVE、YES、SGS（巨鎧）差別在哪？");
     expect(result.html).toContain("崑家汽車的在售車有附第三方認證嗎？");
+    expect(result.html).toContain("認證報告上的事故等級 A/B/C 怎麼看？要不要買？");
     expect(result.html).toContain("看高雄在售認證車");
     expect(result.html).toContain("每日 09:30–20:00");
     expect(result.html).toContain("@825oftez");
+    expect(result.html).toContain("看完費用，下一步");
+    expect(result.html).toContain('href="/car-valuation"');
+    expect(result.html).toContain('href="/loan-calculator"');
+    expect(result.html).toContain('href="/blog/accident-car-check-guide"');
+    expect(result.html).toContain('href="/blog/third-party-inspection-guide"');
+    expect(result.html).toContain("我想看這台的認證報告");
+    expect(result.html).toContain("page.line.me/825oftez");
+    expect(result.html).toContain("msg=");
+
+    const noscript = result.html.match(/<noscript>[\s\S]*?<\/noscript>/)?.[0] ?? "";
+    expect(noscript).toContain('href="/car-valuation"');
+    expect(noscript).toContain('href="/loan-calculator"');
+    expect(noscript).toContain('href="/blog/accident-car-check-guide"');
+    expect(noscript).toContain('href="/blog/third-party-inspection-guide"');
+    expect(noscript.match(/常見問題/g)?.length ?? 0).toBe(1);
+    expect(noscript.match(/中古車第三方認證或鑑定費用大概多少？誰出錢？/g)?.length ?? 0).toBe(1);
+    expect(result.html.match(/"@type":"FAQPage"/g)?.length ?? 0).toBe(1);
+    expect(result.html).toContain('"@type":"Question","name":"認證報告上的事故等級 A/B/C 怎麼看？要不要買？"');
   });
 
   it("ranks /loan-calculator with 2027 loan-term title and FAQ", async () => {

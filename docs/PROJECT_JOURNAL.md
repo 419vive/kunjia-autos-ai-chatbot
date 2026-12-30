@@ -14,6 +14,14 @@
 
 ---
 
+## 2026-12-30 — Inspection-cost article next-step links
+
+**Context:** `/blog/used-car-inspection-cost` is the top organic page, but the server-rendered article body only exposed two internal links. Crawler `<noscript>` also printed the FAQ twice: once inside stripped article text, then again as a separate FAQ block.
+
+**Decision:** Added a 「看完費用，下一步」 section before the FAQ, with real `<a href>` links to LINE (existing `page.line.me/825oftez?msg=` prefill 「我想看這台的認證報告」), `/car-valuation`, `/loan-calculator`, `/blog/accident-car-check-guide`, and `/blog/third-party-inspection-guide`. Added one FAQ on A/B/C accident grades, grounded in this article and SAVE/YES/Goo wording already on the site. Crawler HTML for this article now emits the article HTML once, so FAQ appears once and FAQPage JSON-LD stays single. Not merged.
+
+---
+
 ## 2026-12-28 — Nationwide tax calculator and model guide hub
 
 **Context:** Organic traffic was concentrated on single-dealership pages. Phase 1 needed two high-utility engines that can rank beyond Kaohsiung: a 2027 tax/transfer calculator and a scalable used-car model guide hub.
