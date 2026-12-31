@@ -112,3 +112,9 @@ temp/
 # Manus platform artifacts (removed)
 .manus/
 .manus-logs/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/

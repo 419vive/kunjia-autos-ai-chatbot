@@ -1,0 +1,32 @@
+name: Post-deploy check
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Every 6 hours
+    - cron: "0 */6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  url-checks:
+    name: Live URL checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: kun-auto-chatbot
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check live site URLs
+        env:
+          SITE_URL: https://claude-code-remote-production.up.railway.app
+        run: node tests/smoke/urlChecks.mjs "$SITE_URL"
