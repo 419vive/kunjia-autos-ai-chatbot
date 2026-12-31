@@ -189,6 +189,7 @@ export default function LoanInquiry() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (phase === "sent" || mutation.isPending) return;
     if (!form.customerName || !form.phone) return;
     if (!isPhoneValid(form.phone)) {
       setPhoneError("請輸入正確的手機號碼（09開頭10碼）或 LINE ID");

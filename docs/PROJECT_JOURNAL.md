@@ -14,6 +14,16 @@
 
 ---
 
+## 2026-12-31 — Lock booking and loan forms after a successful submit
+
+**Context:** Codex review on PR #140 noted that a successful booking or loan submit left the form mounted for 320ms while the success check played. The button was enabled again during that gap, so a second click could insert another record.
+
+**Decision:** Submit buttons stay disabled after `sent`, and both submit handlers ignore another submit while the request is pending or already sent. Valuation stays clickable because it is a local calculation.
+
+**Outcome:** Forms stay locked until the confirmation view replaces them.
+
+---
+
 ## 2026-12-31 — Approved UI motion for favorites and forms
 
 **Context:** Owner approved four UI animations. Motion guide: 150–300ms, ease-out, one decorative animation per page, off under `prefers-reduced-motion` and on low-end devices (`hardwareConcurrency <= 4` or `saveData`). Do not animate price or mileage. Walk-in layout files were left alone so this stays independent of the photo-clearance change now on main.

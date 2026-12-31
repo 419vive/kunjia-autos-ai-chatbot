@@ -28,7 +28,7 @@ export default function SubmitStatusButton({
     <button
       type={type}
       onClick={onClick}
-      disabled={disabled || phase === "sending"}
+      disabled={disabled || phase === "sending" || (phase === "sent" && type === "submit")}
       className={`btn-primary submit-status-btn min-h-12 w-full disabled:cursor-not-allowed disabled:opacity-50 ${className ?? ""}`}
       data-submit-phase={phase}
       aria-label={label}

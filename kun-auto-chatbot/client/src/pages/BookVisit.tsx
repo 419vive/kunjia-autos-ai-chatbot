@@ -82,6 +82,7 @@ export default function BookVisit() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (phase === "sent" || mutation.isPending) return;
     if (!customerName || !phone) return;
 
     const preferredTime = timeMode === "specific"

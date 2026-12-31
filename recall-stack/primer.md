@@ -5,7 +5,7 @@
 **Done this session:**
 - Favorite tap flies a photo copy into the floating heart, then pulses once. Vehicle pages mount the existing wishlist drawer so the fly-in has a target.
 - Skipped the spinning stamp: car cards and the car page have no 第三方認證 / 認證 / 新到車 badge.
-- Valuation, booking, and loan submit labels morph, then show a closing ring and check. Form fields keep the focus ring and draw a gold underline.
+- Valuation, booking, and loan submit labels morph, then show a closing ring and check. Booking and loan forms stay locked after success. Form fields keep the focus ring and draw a gold underline.
 - Motion stops for `prefers-reduced-motion`, `hardwareConcurrency <= 4`, and `saveData`. Walk-in layout files were not edited. Main now includes the walk-in photo clearance from PR #139.
 
 **Next step:** Owner reviews the motion PR. Do not merge or deploy unless asked.
