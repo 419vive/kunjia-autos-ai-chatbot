@@ -45,6 +45,21 @@ const STEPS = [
 
 type Step = (typeof STEPS)[number]["id"];
 
+function getScrollRoot(from: HTMLElement): Window | HTMLElement {
+  let node: HTMLElement | null = from.parentElement;
+  while (node) {
+    const overflowY = window.getComputedStyle(node).overflowY;
+    if (
+      (overflowY === "auto" || overflowY === "scroll" || overflowY === "overlay") &&
+      node.scrollHeight > node.clientHeight + 1
+    ) {
+      return node;
+    }
+    node = node.parentElement;
+  }
+  return window;
+}
+
 interface WalkInShowroomProps {
   car?: FeaturedCar | null;
   count: number;
@@ -83,12 +98,16 @@ export default function WalkInShowroom({ car, count, onSkipToInventory }: WalkIn
     const container = containerRef.current;
     if (!container) return;
 
+    const scrollRoot = getScrollRoot(container);
+
     const onScroll = () => {
       if (programmaticScrollRef.current) return;
 
       const rect = container.getBoundingClientRect();
-      const viewportHeight = window.innerHeight;
-      const scrolled = -rect.top;
+      const viewportHeight = scrollRoot instanceof HTMLElement ? scrollRoot.clientHeight : window.innerHeight;
+      const scrolled = scrollRoot instanceof HTMLElement
+        ? scrollRoot.getBoundingClientRect().top - rect.top
+        : -rect.top;
       const totalScroll = container.offsetHeight - viewportHeight;
 
       if (totalScroll <= 0) {
@@ -107,9 +126,9 @@ export default function WalkInShowroom({ car, count, onSkipToInventory }: WalkIn
       }
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
+    scrollRoot.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => scrollRoot.removeEventListener("scroll", onScroll);
   }, [reduceMotion]);
 
   const goToStep = useCallback((step: Step, stepIndex: number) => {
@@ -118,16 +137,27 @@ export default function WalkInShowroom({ car, count, onSkipToInventory }: WalkIn
     const container = containerRef.current;
     if (!container || reduceMotion) return;
 
-    const viewportHeight = window.innerHeight;
-    const totalScroll = container.offsetHeight - viewportHeight;
-    const containerTop = container.getBoundingClientRect().top + window.scrollY;
-
     const progressMap = [0, 0.5, 0.95];
     const targetProgress = progressMap[stepIndex] ?? 0;
-    const targetY = containerTop + totalScroll * targetProgress;
+    const scrollRoot = getScrollRoot(container);
+    const behavior: ScrollBehavior = reduceMotion ? "auto" : "smooth";
 
     programmaticScrollRef.current = true;
-    window.scrollTo({ top: targetY, behavior: "smooth" });
+
+    if (scrollRoot instanceof HTMLElement) {
+      const viewportHeight = scrollRoot.clientHeight;
+      const totalScroll = container.offsetHeight - viewportHeight;
+      const containerTop =
+        container.getBoundingClientRect().top - scrollRoot.getBoundingClientRect().top + scrollRoot.scrollTop;
+      const targetY = containerTop + totalScroll * targetProgress;
+      scrollRoot.scrollTo({ top: Math.max(0, targetY), behavior });
+    } else {
+      const viewportHeight = window.innerHeight;
+      const totalScroll = container.offsetHeight - viewportHeight;
+      const containerTop = container.getBoundingClientRect().top + window.scrollY;
+      const targetY = containerTop + totalScroll * targetProgress;
+      window.scrollTo({ top: targetY, behavior });
+    }
 
     setTimeout(() => {
       programmaticScrollRef.current = false;

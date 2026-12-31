@@ -14,6 +14,14 @@
 
 ---
 
+## 2026-12-31 — Homepage cleanup and mobile walk-in tab scroll
+
+**Context:** Jerry approved the homepage unslop mockup in `/cursor/stores/bot/kunjia-unslop-mockup/` against main `448f29c`. Mobile walk-in tabs switched step without scrolling because `WalkInShowroom` listened only to window scroll while phones scroll `.home-stage`.
+
+**Decision:** Applied the change-list: removed FEATURED / STOCK LIST kickers and section rules; mobile CSS in `@media (max-width: 767px)` before reduced-motion; desktop only the desktop section. Tab taps now scroll the inner stage on mobile and keep `window.scrollTo` on desktop. `prefers-reduced-motion` still skips programmatic scroll. After the mobile scroll fix, sticky `.stage` uses `top: var(--nav-h)` so the vehicle card stays below the header. LINE hrefs, copy, vehicle data, colors, and fonts stay as specified. Not merged or deployed.
+
+---
+
 ## 2026-12-30 — Inspection-cost article next-step links
 
 **Context:** `/blog/used-car-inspection-cost` is the top organic page, but the server-rendered article body only exposed two internal links. Crawler `<noscript>` also printed the FAQ twice: once inside stripped article text, then again as a separate FAQ block.
