@@ -2,13 +2,15 @@ import { allowUiMotion } from "@/lib/motionPolicy";
 
 const FLY_MS = 280;
 const PULSE_MS = 280;
+let pulseTimer = 0;
 
 function pulseWishlistFloat(target: HTMLElement) {
+  window.clearTimeout(pulseTimer);
   target.classList.remove("wishlist-float-pulse");
   // Force a restart if the user favorites twice quickly.
   void target.offsetWidth;
   target.classList.add("wishlist-float-pulse");
-  window.setTimeout(() => target.classList.remove("wishlist-float-pulse"), PULSE_MS);
+  pulseTimer = window.setTimeout(() => target.classList.remove("wishlist-float-pulse"), PULSE_MS);
 }
 
 function findSourcePhoto(from: HTMLElement): HTMLImageElement | null {

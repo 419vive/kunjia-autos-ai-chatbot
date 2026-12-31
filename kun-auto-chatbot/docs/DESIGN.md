@@ -150,6 +150,8 @@ Rules:
 - Labels: `text-sm font-medium`
 - Inputs: `h-11` minimum, `rounded-[var(--radius)]`, `border-border`
 - Phone input accepts `09xxxxxxxx` and `09xx-xxx-xxx`
+- Submit feedback uses `SubmitStatusButton`: the label morphs through the sending and sent text, and a ring closes into a check on success. Booking and loan submits stay disabled after success. Reduced motion and low-end devices skip the morph and show the finished label immediately.
+- Focused `.inner-field` controls keep the existing focus ring and draw a gold underline.
 
 ### Navigation / Header
 

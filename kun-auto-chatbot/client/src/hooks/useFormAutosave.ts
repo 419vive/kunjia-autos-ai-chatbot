@@ -23,6 +23,7 @@ export function useFormAutosave<T extends Record<string, unknown>>(
   const [hasDraft, setHasDraft] = useState(false);
   const initialLoadDone = useRef(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const saveGeneration = useRef(0);
 
   // On mount: check for saved draft and restore it
   useEffect(() => {
@@ -57,7 +58,9 @@ export function useFormAutosave<T extends Record<string, unknown>>(
     }
 
     if (timerRef.current) clearTimeout(timerRef.current);
+    const generation = saveGeneration.current;
     timerRef.current = setTimeout(() => {
+      if (generation !== saveGeneration.current) return;
       try {
         sessionStorage.setItem(key, JSON.stringify(formData));
       } catch {
@@ -71,6 +74,11 @@ export function useFormAutosave<T extends Record<string, unknown>>(
   }, [key, formData, debounceMs]);
 
   const clearDraft = useCallback(() => {
+    saveGeneration.current += 1;
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
     sessionStorage.removeItem(key);
     setHasDraft(false);
     setRestoredData(null);

@@ -123,7 +123,7 @@
 .public-stage .home-wishlist-float {
   left: auto;
   right: 1rem;
-  bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+  bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
 }
 
 html[data-motion="off"] .favorite-flyer,

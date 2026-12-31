@@ -7,7 +7,6 @@ import {
   onWishlistChange,
 } from "@/lib/wishlist";
 import { flyFavoritePhoto } from "@/lib/favoriteFly";
-import { allowUiMotion } from "@/lib/motionPolicy";
 
 interface WishlistButtonProps {
   vehicle: {
@@ -23,7 +22,6 @@ interface WishlistButtonProps {
 
 export default function WishlistButton({ vehicle, size = "sm", className = "" }: WishlistButtonProps) {
   const [saved, setSaved] = useState(() => isInWishlist(vehicle.id));
-  const [animating, setAnimating] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -49,11 +47,6 @@ export default function WishlistButton({ vehicle, size = "sm", className = "" }:
         });
         if (buttonRef.current) flyFavoritePhoto(buttonRef.current, vehicle.photo);
       }
-
-      if (allowUiMotion()) {
-        setAnimating(true);
-        setTimeout(() => setAnimating(false), 300);
-      }
     },
     [saved, vehicle],
   );
@@ -65,9 +58,7 @@ export default function WishlistButton({ vehicle, size = "sm", className = "" }:
     <button
       ref={buttonRef}
       onClick={toggle}
-      className={`flex items-center justify-center rounded-full bg-black/40 backdrop-blur transition-transform ${btnSize} ${
-        animating ? "scale-125" : "scale-100"
-      } ${className}`}
+      className={`flex items-center justify-center rounded-full bg-black/40 backdrop-blur ${btnSize} ${className}`}
       aria-label={saved ? "取消收藏" : "加入收藏"}
       title={saved ? "取消收藏" : "加入收藏"}
     >

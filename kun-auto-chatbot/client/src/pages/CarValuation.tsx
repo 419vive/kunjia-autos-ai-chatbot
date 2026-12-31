@@ -49,6 +49,8 @@ export default function CarValuation() {
   const calculateValuation = () => {
     if (!model.trim()) {
       setFormError("請輸入車型");
+      setPhase("idle");
+      setResult(null);
       return;
     }
     setFormError("");
@@ -84,7 +86,7 @@ export default function CarValuation() {
     });
 
     if (!allowUiMotion()) {
-      setPhase("idle");
+      setPhase("sent");
       return;
     }
     setPhase("sending");

@@ -14,6 +14,14 @@
 
 ---
 
+## 2026-12-31 — Motion review fixes
+
+**Context:** Review on PR #140 found a few gaps after the approved motion landed: valuation stayed on 立即估價 when motion was off, a failed re-estimate kept 已完成 beside the old price, a cleared draft could be written back by the autosave timer, a second favorite pulse could be cut short, and the closed wishlist drawer stayed in the tab order.
+
+**Decision:** Reduced-motion valuation now ends on 已完成 with a static check. A missing model resets the button and clears the old result. `clearDraft` cancels the pending autosave. Pulse cleanup keeps only the latest timer. The closed drawer is `inert`. The card heart no longer scales on top of the photo flight. Public-page heart offset uses `6rem`.
+
+---
+
 ## 2026-12-31 — Lock booking and loan forms after a successful submit
 
 **Context:** Codex review on PR #140 noted that a successful booking or loan submit left the form mounted for 320ms while the success check played. The button was enabled again during that gap, so a second click could insert another record.
