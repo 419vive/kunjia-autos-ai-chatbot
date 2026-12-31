@@ -14,6 +14,36 @@
 
 ---
 
+## 2026-12-31 — Motion review fixes
+
+**Context:** Review on PR #140 found a few gaps after the approved motion landed: valuation stayed on 立即估價 when motion was off, a failed re-estimate kept 已完成 beside the old price, a cleared draft could be written back by the autosave timer, a second favorite pulse could be cut short, and the closed wishlist drawer stayed in the tab order.
+
+**Decision:** Reduced-motion valuation now ends on 已完成 with a static check. A missing model resets the button and clears the old result. `clearDraft` cancels the pending autosave. Pulse cleanup keeps only the latest timer. The closed drawer is `inert`. The card heart no longer scales on top of the photo flight. Public-page heart offset uses `6rem`.
+
+---
+
+## 2026-12-31 — Lock booking and loan forms after a successful submit
+
+**Context:** Codex review on PR #140 noted that a successful booking or loan submit left the form mounted for 320ms while the success check played. The button was enabled again during that gap, so a second click could insert another record.
+
+**Decision:** Submit buttons stay disabled after `sent`, and both submit handlers ignore another submit while the request is pending or already sent. Valuation stays clickable because it is a local calculation.
+
+**Outcome:** Forms stay locked until the confirmation view replaces them.
+
+---
+
+## 2026-12-31 — Approved UI motion for favorites and forms
+
+**Context:** Owner approved four UI animations. Motion guide: 150–300ms, ease-out, one decorative animation per page, off under `prefers-reduced-motion` and on low-end devices (`hardwareConcurrency <= 4` or `saveData`). Do not animate price or mileage. Walk-in layout files were left alone so this stays independent of the photo-clearance change now on main.
+
+**Decision:** Favorite hearts fly a photo copy into the floating wishlist button, then pulse once. Vehicle pages now mount the existing `WishlistDrawer` so that fly-in has a target. Car cards and the car page have no 第三方認證 / 認證 / 新到車 stamp, so the spinning stamp was skipped. Valuation, booking, and loan submit labels morph, then show a closing ring and check. Form fields keep the gold focus ring and draw a gold underline. Valuation is local, so its labels are 立即估價 → 計算中… → 已完成, and the price appears immediately.
+
+**Why:** Only animate controls that already exist. CSS and the Web Animations API, no new dependency.
+
+**Outcome:** Typecheck, build, and smoke passed locally. Not merged or deployed.
+
+---
+
 ## 2026-12-31 — Keep the walk-in vehicle photo fully visible on phones
 
 **Context:** On the homepage 「近看車輛」 step, the sticky `.walkbar` sat over the bottom of the car photo. On short phones the info card and booking bar also covered the photo. The owner asked that the car picture not be blocked.
