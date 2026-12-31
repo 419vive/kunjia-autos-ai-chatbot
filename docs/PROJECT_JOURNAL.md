@@ -14,6 +14,14 @@
 
 ---
 
+## 2026-12-31 — Keep the walk-in vehicle photo fully visible on phones
+
+**Context:** On the homepage 「近看車輛」 step, the sticky `.walkbar` sat over the bottom of the car photo. On short phones the info card and booking bar also covered the photo. The owner asked that the car picture not be blocked.
+
+**Decision:** On phones, the walk-in stage now fills the space between the header and the booking bar. The walkbar sits in that reserved bottom strip instead of overlaying the photo. The vehicle photo is sized with `svh` and `object-fit: contain`, placed below the measured info card and above the walkbar, and kept out of the floating heart/chat rail. Desktop layout is unchanged. Tab switching and mobile `.home-stage` scrolling stay as in PR #138. Not merged or deployed.
+
+---
+
 ## 2026-12-31 — Homepage cleanup and mobile walk-in tab scroll
 
 **Context:** Jerry approved the homepage unslop mockup in `/cursor/stores/bot/kunjia-unslop-mockup/` against main `448f29c`. Mobile walk-in tabs switched step without scrolling because `WalkInShowroom` listened only to window scroll while phones scroll `.home-stage`.
