@@ -16,13 +16,21 @@
 
 ## 2026-12-31 — Approved UI motion for favorites and forms
 
-**Context:** Owner approved four UI animations. Motion guide: 150–300ms, ease-out, one decorative animation per page, off under `prefers-reduced-motion` and on low-end devices (`hardwareConcurrency <= 4` or `saveData`). Do not animate price or mileage. PR #139 may be open in parallel, so walk-in layout files were left alone.
+**Context:** Owner approved four UI animations. Motion guide: 150–300ms, ease-out, one decorative animation per page, off under `prefers-reduced-motion` and on low-end devices (`hardwareConcurrency <= 4` or `saveData`). Do not animate price or mileage. Walk-in layout files were left alone so this stays independent of the photo-clearance change now on main.
 
 **Decision:** Favorite hearts fly a photo copy into the floating wishlist button, then pulse once. Vehicle pages now mount the existing `WishlistDrawer` so that fly-in has a target. Car cards and the car page have no 第三方認證 / 認證 / 新到車 stamp, so the spinning stamp was skipped. Valuation, booking, and loan submit labels morph, then show a closing ring and check. Form fields keep the gold focus ring and draw a gold underline. Valuation is local, so its labels are 立即估價 → 計算中… → 已完成, and the price appears immediately.
 
 **Why:** Only animate controls that already exist. CSS and the Web Animations API, no new dependency.
 
 **Outcome:** Typecheck, build, and smoke passed locally. Not merged or deployed.
+
+---
+
+## 2026-12-31 — Keep the walk-in vehicle photo fully visible on phones
+
+**Context:** On the homepage 「近看車輛」 step, the sticky `.walkbar` sat over the bottom of the car photo. On short phones the info card and booking bar also covered the photo. The owner asked that the car picture not be blocked.
+
+**Decision:** On phones, the walk-in stage now fills the space between the header and the booking bar. The walkbar sits in that reserved bottom strip instead of overlaying the photo. The vehicle photo is sized with `svh` and `object-fit: contain`, placed below the measured info card and above the walkbar, and kept out of the floating heart/chat rail. Desktop layout is unchanged. Tab switching and mobile `.home-stage` scrolling stay as in PR #138. Not merged or deployed.
 
 ---
 

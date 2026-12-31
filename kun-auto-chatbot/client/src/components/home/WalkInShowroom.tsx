@@ -90,6 +90,21 @@ export default function WalkInShowroom({ car, count, onSkipToInventory }: WalkIn
   }, []);
 
   useEffect(() => {
+    const stage = containerRef.current?.querySelector<HTMLElement>(".stage");
+    const card = containerRef.current?.querySelector<HTMLElement>(".final");
+    if (!stage || !card) return;
+
+    const applyCardHeight = () => {
+      stage.style.setProperty("--final-h", `${Math.ceil(card.getBoundingClientRect().height)}px`);
+    };
+
+    applyCardHeight();
+    const observer = new ResizeObserver(applyCardHeight);
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, [car]);
+
+  useEffect(() => {
     if (reduceMotion) {
       setCurrentStep("vehicle");
       return;
