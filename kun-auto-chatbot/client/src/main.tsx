@@ -8,6 +8,8 @@ import App from "./App";
 import { getLoginUrl } from "./const";
 import "./index.css";
 import "./inner-pages.css";
+import "./motion.css";
+import { applyMotionDataset } from "./lib/motionPolicy";
 
 const queryClient = new QueryClient();
 
@@ -52,6 +54,11 @@ const trpcClient = trpc.createClient({
     }),
   ],
 });
+
+applyMotionDataset();
+if (typeof window !== "undefined") {
+  window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => applyMotionDataset());
+}
 
 createRoot(document.getElementById("root")!).render(
   <trpc.Provider client={trpcClient} queryClient={queryClient}>

@@ -1,19 +1,20 @@
 # Primer
 
-**Active project:** 崑家汽車 homepage cleanup on `cursor/homepage-unslop-cleanup-0c01`. Do not merge or deploy until the owner asks.
+**Active project:** Approved UI motion on `cursor/approved-ui-motion-85ab`. Do not merge or deploy until the owner asks.
 
 **Done this session:**
-- Applied the approved homepage cleanup from the unslop change-list: removed FEATURED / STOCK LIST kickers and decorative rules; mobile and desktop CSS follow `after.css`.
-- Fixed mobile walk-in tab taps so they scroll `.home-stage`. Desktop still uses window scroll. Reduced motion still skips programmatic scroll.
-- Mobile sticky walk-in stage sits below the 56px header after that scroll, so the 近看車輛 card stays readable.
+- Favorite tap flies a photo copy into the floating heart, then pulses once. Vehicle pages mount the existing wishlist drawer so the fly-in has a target.
+- Skipped the spinning stamp: car cards and the car page have no 第三方認證 / 認證 / 新到車 badge.
+- Valuation, booking, and loan submit labels morph, then show a closing ring and check. Form fields keep the focus ring and draw a gold underline.
+- Motion stops for `prefers-reduced-motion`, `hardwareConcurrency <= 4`, and `saveData`. Walk-in layout files were not edited.
 
-**Next step:** Owner reviews the homepage cleanup PR. Do not merge or deploy unless asked.
+**Next step:** Owner reviews the motion PR. Do not merge or deploy unless asked.
 
-**Blockers:** Full `npm test` still has pre-existing failures (LINE secrets, some DB/intent tests) unrelated to the homepage. Local preview used a seeded MariaDB.
+**Blockers:** Full `npm test` still has pre-existing failures (LINE secrets, some DB/intent tests). Local preview uses seeded MariaDB.
 
 **Key knowledge:**
 - Address 高雄市三民區大順二路269號. Hours 每日 09:30–20:00. Phone 0936-812-818. LINE https://page.line.me/825oftez.
 - Production URL stays `https://claude-code-remote-production.up.railway.app`. Do not add a custom domain.
-- Homepage client code is `kun-auto-chatbot/client/src/`. Walk-in tabs live in `components/home/WalkInShowroom.tsx`.
+- Motion helpers: `client/src/lib/motionPolicy.ts`, `client/src/lib/favoriteFly.ts`, `client/src/motion.css`.
 - LINE card/walk hrefs stay `https://page.line.me/825oftez?openQrCodeReader=false&msg=` plus `我想了解這台 {brand} {model} {year}年款 {price}`.
-- Warm-paper tokens stay in `index.css`. LINE green is reserved for LINE CTAs; the approved cleanup uses `#06C755` with dark `#1A1917` text on those LINE buttons.
+- Warm-paper tokens stay in `index.css`. LINE green is reserved for LINE CTAs.

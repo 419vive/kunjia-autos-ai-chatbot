@@ -1,9 +1,11 @@
 import { useState, useMemo, useEffect } from "react";
 import { trpc } from "@/lib/trpc";
-import { Car, Phone, CheckCircle2, Loader2, X } from "lucide-react";
+import { Car, Phone, CheckCircle2, X } from "lucide-react";
 import { useFormAutosave } from "@/hooks/useFormAutosave";
 import { trackLoanSubmit } from "@/lib/pixels";
 import PublicPageShell from "@/components/PublicPageShell";
+import SubmitStatusButton, { type SubmitPhase } from "@/components/SubmitStatusButton";
+import { allowUiMotion } from "@/lib/motionPolicy";
 
 type FormData = {
   customerName: string;
@@ -122,6 +124,7 @@ export default function LoanInquiry() {
 
   const [form, setForm] = useState<FormData>(initialForm);
   const [submitted, setSubmitted] = useState(false);
+  const [phase, setPhase] = useState<SubmitPhase>("idle");
   const [showRestoreBanner, setShowRestoreBanner] = useState(false);
 
   // Auto-save form data to sessionStorage
@@ -163,7 +166,11 @@ export default function LoanInquiry() {
     onSuccess: () => {
       clearDraft();
       trackLoanSubmit(vehicleName || undefined);
-      setSubmitted(true);
+      setPhase("sent");
+      window.setTimeout(() => setSubmitted(true), allowUiMotion() ? 320 : 0);
+    },
+    onError: () => {
+      setPhase("idle");
     },
   });
 
@@ -188,6 +195,7 @@ export default function LoanInquiry() {
       return;
     }
     setPhoneError("");
+    setPhase("sending");
     mutation.mutate({
       vehicleId: vehicleId ? Number(vehicleId) : undefined,
       vehicleName: vehicleName || undefined,
@@ -385,23 +393,14 @@ export default function LoanInquiry() {
           </div>
 
           {/* Submit */}
-          <button
-            type="submit"
-            disabled={mutation.isPending || !form.customerName || !form.phone}
-            className="btn-primary min-h-12 w-full disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {mutation.isPending ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" />
-                提交中...
-              </>
-            ) : (
-              "送出貸款評估申請"
-            )}
-          </button>
+          <SubmitStatusButton
+            idleLabel="送出貸款評估申請"
+            phase={mutation.isPending ? "sending" : phase}
+            disabled={!form.customerName || !form.phone}
+          />
 
           {mutation.isError && (
-            <p className="text-center text-sm text-red-500">
+            <p className="text-center text-sm text-red-500" role="alert">
               提交失敗，請稍後再試或直接撥打 0936-812-818
             </p>
           )}

@@ -14,6 +14,18 @@
 
 ---
 
+## 2026-12-31 — Approved UI motion for favorites and forms
+
+**Context:** Owner approved four UI animations. Motion guide: 150–300ms, ease-out, one decorative animation per page, off under `prefers-reduced-motion` and on low-end devices (`hardwareConcurrency <= 4` or `saveData`). Do not animate price or mileage. PR #139 may be open in parallel, so walk-in layout files were left alone.
+
+**Decision:** Favorite hearts fly a photo copy into the floating wishlist button, then pulse once. Vehicle pages now mount the existing `WishlistDrawer` so that fly-in has a target. Car cards and the car page have no 第三方認證 / 認證 / 新到車 stamp, so the spinning stamp was skipped. Valuation, booking, and loan submit labels morph, then show a closing ring and check. Form fields keep the gold focus ring and draw a gold underline. Valuation is local, so its labels are 立即估價 → 計算中… → 已完成, and the price appears immediately.
+
+**Why:** Only animate controls that already exist. CSS and the Web Animations API, no new dependency.
+
+**Outcome:** Typecheck, build, and smoke passed locally. Not merged or deployed.
+
+---
+
 ## 2026-12-31 — Homepage cleanup and mobile walk-in tab scroll
 
 **Context:** Jerry approved the homepage unslop mockup in `/cursor/stores/bot/kunjia-unslop-mockup/` against main `448f29c`. Mobile walk-in tabs switched step without scrolling because `WalkInShowroom` listened only to window scroll while phones scroll `.home-stage`.

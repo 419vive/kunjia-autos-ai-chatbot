@@ -17,6 +17,7 @@ import PublicPageShell, { PublicMasthead } from "@/components/PublicPageShell";
 import StickyBookingBar from "@/components/StickyBookingBar";
 import ProactiveChatTrigger from "@/components/ProactiveChatTrigger";
 import WishlistButton from "@/components/WishlistButton";
+import WishlistDrawer from "@/components/WishlistDrawer";
 import SeoFooter from "@/components/SeoFooter";
 
 const FullscreenGallery = lazy(() => import("@/components/FullscreenGallery"));
@@ -422,6 +423,7 @@ export default function VehicleLanding() {
         )}
       </div>
 
+      <WishlistDrawer />
       {!isSold && <StickyBookingBar vehicleId={vehicleId ?? undefined} vehicleName={name} />}
       <ProactiveChatTrigger vehicleName={name} delay={15000} />
       {photos.length >= 1 && (

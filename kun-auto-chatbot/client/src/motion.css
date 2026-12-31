@@ -1,0 +1,165 @@
+/* Approved UI motion. Keep durations inside 150–300ms and ease-out. */
+
+.favorite-flyer {
+  position: fixed;
+  z-index: 80;
+  object-fit: cover;
+  pointer-events: none;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.wishlist-float-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  pointer-events: none;
+  animation: wishlist-ring-pulse 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes wishlist-ring-pulse {
+  from {
+    transform: scale(0.86);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.morph-label {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.morph-label span {
+  display: inline-block;
+}
+
+.morph-in {
+  animation: morph-fade-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes morph-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.submit-status-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.success-check {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+}
+
+.success-check-ring,
+.success-check-mark {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: square;
+}
+
+.success-check.is-spinning .success-check-ring {
+  stroke-dasharray: 42 18;
+  transform-origin: 12px 12px;
+  animation: success-ring-spin 280ms linear infinite;
+}
+
+.success-check.is-done .success-check-ring {
+  stroke-dasharray: 57;
+  stroke-dashoffset: 57;
+  animation: success-ring-close 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.success-check.is-done .success-check-mark {
+  stroke-dasharray: 18;
+  stroke-dashoffset: 18;
+  animation: success-check-draw 180ms cubic-bezier(0.22, 1, 0.36, 1) 160ms forwards;
+}
+
+.success-check.is-static .success-check-ring,
+.success-check.is-static .success-check-mark {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+
+@keyframes success-ring-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes success-ring-close {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes success-check-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.public-stage .inner-field {
+  background-image: linear-gradient(var(--gold), var(--gold));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 2px;
+  transition: background-size 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.public-stage .inner-field:focus {
+  background-size: 100% 2px;
+}
+
+.public-stage .home-wishlist-float {
+  left: auto;
+  right: 1rem;
+  bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+html[data-motion="off"] .favorite-flyer,
+html[data-motion="off"] .wishlist-float-pulse::after {
+  display: none;
+}
+
+html[data-motion="off"] .morph-in,
+html[data-motion="off"] .success-check.is-spinning .success-check-ring,
+html[data-motion="off"] .success-check.is-done .success-check-ring,
+html[data-motion="off"] .success-check.is-done .success-check-mark,
+html[data-motion="off"] .public-stage .inner-field {
+  animation: none;
+  transition: none;
+}
+
+html[data-motion="off"] .public-stage .inner-field:focus {
+  background-size: 100% 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .favorite-flyer,
+  .wishlist-float-pulse::after {
+    display: none;
+  }
+
+  .morph-in,
+  .success-check.is-spinning .success-check-ring,
+  .success-check.is-done .success-check-ring,
+  .success-check.is-done .success-check-mark,
+  .public-stage .inner-field {
+    animation: none;
+    transition: none;
+  }
+
+  .public-stage .inner-field:focus {
+    background-size: 100% 2px;
+  }
+}

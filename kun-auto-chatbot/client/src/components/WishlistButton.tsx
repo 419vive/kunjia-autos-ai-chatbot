@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { Heart } from "lucide-react";
 import {
   isInWishlist,
@@ -6,6 +6,8 @@ import {
   removeFromWishlist,
   onWishlistChange,
 } from "@/lib/wishlist";
+import { flyFavoritePhoto } from "@/lib/favoriteFly";
+import { allowUiMotion } from "@/lib/motionPolicy";
 
 interface WishlistButtonProps {
   vehicle: {
@@ -22,6 +24,7 @@ interface WishlistButtonProps {
 export default function WishlistButton({ vehicle, size = "sm", className = "" }: WishlistButtonProps) {
   const [saved, setSaved] = useState(() => isInWishlist(vehicle.id));
   const [animating, setAnimating] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setSaved(isInWishlist(vehicle.id));
@@ -44,10 +47,13 @@ export default function WishlistButton({ vehicle, size = "sm", className = "" }:
           photo: vehicle.photo,
           addedAt: Date.now(),
         });
+        if (buttonRef.current) flyFavoritePhoto(buttonRef.current, vehicle.photo);
       }
 
-      setAnimating(true);
-      setTimeout(() => setAnimating(false), 300);
+      if (allowUiMotion()) {
+        setAnimating(true);
+        setTimeout(() => setAnimating(false), 300);
+      }
     },
     [saved, vehicle],
   );
@@ -57,6 +63,7 @@ export default function WishlistButton({ vehicle, size = "sm", className = "" }:
 
   return (
     <button
+      ref={buttonRef}
       onClick={toggle}
       className={`flex items-center justify-center rounded-full bg-black/40 backdrop-blur transition-transform ${btnSize} ${
         animating ? "scale-125" : "scale-100"

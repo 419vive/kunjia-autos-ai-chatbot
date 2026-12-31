@@ -1,9 +1,11 @@
 import { useState, useMemo, useCallback, useEffect } from "react";
 import { trpc } from "@/lib/trpc";
-import { Car, Phone, MapPin, Clock, CheckCircle2, Loader2, Check, AlertCircle, X } from "lucide-react";
+import { Car, Phone, MapPin, Clock, CheckCircle2, Check, AlertCircle, X } from "lucide-react";
 import { useFormAutosave } from "@/hooks/useFormAutosave";
 import { trackAppointmentSubmit } from "@/lib/pixels";
 import PublicPageShell from "@/components/PublicPageShell";
+import SubmitStatusButton, { type SubmitPhase } from "@/components/SubmitStatusButton";
+import { allowUiMotion } from "@/lib/motionPolicy";
 
 type TimeMode = "flexible" | "specific";
 
@@ -26,6 +28,7 @@ export default function BookVisit() {
   const [interestedVehicle, setInterestedVehicle] = useState(vehicleName || "");
   const [notes, setNotes] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [phase, setPhase] = useState<SubmitPhase>("idle");
   const [showRestoreBanner, setShowRestoreBanner] = useState(false);
 
   // Auto-save form data to sessionStorage
@@ -63,7 +66,11 @@ export default function BookVisit() {
     onSuccess: () => {
       clearDraft();
       trackAppointmentSubmit(vehicleName || interestedVehicle || undefined);
-      setSubmitted(true);
+      setPhase("sent");
+      window.setTimeout(() => setSubmitted(true), allowUiMotion() ? 320 : 0);
+    },
+    onError: () => {
+      setPhase("idle");
     },
   });
 
@@ -81,6 +88,7 @@ export default function BookVisit() {
       ? [amPm, specificTime].filter(Boolean).join(" ")
       : "";
 
+    setPhase("sending");
     mutation.mutate({
       vehicleId: vehicleId ? Number(vehicleId) : undefined,
       vehicleName: interestedVehicle || vehicleName || undefined,
@@ -367,23 +375,14 @@ export default function BookVisit() {
           </div>
 
           {/* Submit */}
-          <button
-            type="submit"
-            disabled={mutation.isPending || !nameValid || !phoneValid}
-            className="btn-primary min-h-12 w-full disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {mutation.isPending ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" />
-                提交中...
-              </>
-            ) : (
-              "確認預約，等待回電"
-            )}
-          </button>
+          <SubmitStatusButton
+            idleLabel="確認預約，等待回電"
+            phase={mutation.isPending ? "sending" : phase}
+            disabled={!nameValid || !phoneValid}
+          />
 
           {mutation.isError && (
-            <p className="text-center text-sm text-red-500">
+            <p className="text-center text-sm text-red-500" role="alert">
               提交失敗，請稍後再試或直接撥打 0936-812-818
             </p>
           )}

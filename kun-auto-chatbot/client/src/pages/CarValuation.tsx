@@ -1,5 +1,7 @@
 import { useState } from "react";
 import PublicPageShell from "@/components/PublicPageShell";
+import SubmitStatusButton, { type SubmitPhase } from "@/components/SubmitStatusButton";
+import { allowUiMotion } from "@/lib/motionPolicy";
 
 const BRANDS = [
   "Toyota", "Honda", "BMW", "Benz", "Mazda", "Nissan",
@@ -41,12 +43,15 @@ export default function CarValuation() {
   const [model, setModel] = useState("");
   const [mileage, setMileage] = useState(50000);
   const [result, setResult] = useState<ValuationResult | null>(null);
+  const [phase, setPhase] = useState<SubmitPhase>("idle");
+  const [formError, setFormError] = useState("");
 
   const calculateValuation = () => {
     if (!model.trim()) {
-      alert("請輸入車型");
+      setFormError("請輸入車型");
       return;
     }
+    setFormError("");
 
     const basePrice = BASE_PRICES[brand] || 800000;
     const age = new Date().getFullYear() - year;
@@ -77,6 +82,13 @@ export default function CarValuation() {
       maxPrice,
       depreciation: depreciationRate
     });
+
+    if (!allowUiMotion()) {
+      setPhase("idle");
+      return;
+    }
+    setPhase("sending");
+    window.setTimeout(() => setPhase("sent"), 180);
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
@@ -141,9 +153,18 @@ export default function CarValuation() {
               />
             </div>
           </div>
-          <button type="button" onClick={calculateValuation} className="btn-primary mt-8 min-h-12 w-full">
-            立即估價
-          </button>
+          <SubmitStatusButton
+            type="button"
+            idleLabel="立即估價"
+            sendingLabel="計算中…"
+            sentLabel="已完成"
+            phase={phase}
+            onClick={calculateValuation}
+            className="mt-8"
+          />
+          {formError && (
+            <p className="mt-3 text-sm text-destructive" role="alert">{formError}</p>
+          )}
         </div>
 
         {result && (
