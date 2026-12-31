@@ -365,7 +365,6 @@ export default function Home() {
       {/* Vehicle Grid */}
       <main id="stock" className="container py-16 md:py-24">
         <div className="mb-8">
-          <p className="section-kicker">STOCK LIST</p>
           <h2 ref={stockTitleRef} className="mask-heading font-display text-4xl sm:text-5xl">
             <span>
               在售車輛
@@ -376,7 +375,6 @@ export default function Home() {
               )}
             </span>
           </h2>
-          <hr className="section-rule" />
         </div>
 
         {isLoading ? (

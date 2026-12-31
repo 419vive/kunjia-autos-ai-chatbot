@@ -66,12 +66,10 @@ export default function FeaturedAccordion({ cars }: { cars: FeaturedCar[] }) {
   return (
     <section id="featured" className="featured" aria-labelledby="featured-title">
       <div className="container">
-        <p className="section-kicker">FEATURED</p>
         <h2 ref={titleRef} id="featured-title" className="mask-heading font-display text-4xl sm:text-5xl">
           <span>先看這幾台</span>
         </h2>
         <p className="mt-3 text-muted-foreground">8891 實拍，庫存裡最新的 {cars.length} 台</p>
-        <hr className="section-rule" />
         <div className="accordion">
           {cars.map((car) => (
             <Panel
