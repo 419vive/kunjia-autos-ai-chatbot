@@ -20,6 +20,9 @@ import {
   LOAN_CALCULATOR_DESCRIPTION,
   LOAN_CALCULATOR_FAQS,
   LOAN_CALCULATOR_TITLE,
+  SOUTHERN_DEALER_QUESTION,
+  southernDealerAnswer,
+  southernDealerFaq,
 } from "../shared/rankingAttackSeo";
 import {
   AREA_SLUGS,
@@ -553,6 +556,7 @@ const BLOG_HOWTO: Record<string, Parameters<typeof howToSchema>[0]> = {
 function getHomepageFaqs(): Array<{ q: string; a: string }> {
   const years = yearsInBusiness();
   return [
+    southernDealerFaq(),
     { q: "崑家汽車在哪裡？", a: `高雄市三民區大順二路269號，在地經營超過${years}年。` },
     { q: "崑家汽車的二手車有認證嗎？", a: "全車第三方認證，車況透明、品質可靠，認證報告可現場索取。" },
     { q: "二手車可以貸款嗎？", a: "可以，合作多家銀行，提供多種貸款方案，最快一天核准。" },
@@ -1571,7 +1575,7 @@ async function generateAeoContent(): Promise<string> {
 
   // FAQ section for AEO
   const homepageFaqs = getHomepageFaqs();
-  const faqItems = homepageFaqs.slice(0, 6).map((f: { q: string; a: string }) => `
+  const faqItems = homepageFaqs.map((f: { q: string; a: string }) => `
     <div style="margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid #E4DFD6;">
       <dt style="color:#1A1917;font-weight:600;margin-bottom:0.5rem;">Q：${f.q}</dt>
       <dd style="color:#5A564F;margin:0;line-height:1.6;">A：${f.a}</dd>
@@ -1601,6 +1605,10 @@ async function generateAeoContent(): Promise<string> {
         <h2 style="font-size:1.5rem;font-weight:700;color:#1A1917;margin-bottom:2rem;text-align:center;">
           崑家汽車｜高雄在地40年二手車行
         </h2>
+        <div style="margin-bottom:2rem;">
+          <h3 style="font-size:1.125rem;font-weight:700;color:#1A1917;margin-bottom:0.75rem;">${SOUTHERN_DEALER_QUESTION}</h3>
+          <p style="color:#5A564F;margin:0;line-height:1.7;">${southernDealerAnswer()}</p>
+        </div>
         <div style="display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
           ${businessHtml}
           ${vehicleListHtml}

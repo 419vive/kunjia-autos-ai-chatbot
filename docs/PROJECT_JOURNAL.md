@@ -14,6 +14,14 @@
 
 ---
 
+## 2026-12-31 — GSC long-question answers on ranking pages
+
+**Context:** Search Console (Sep–Dec 2026) showed high-impression, near-zero-click queries: `2019年二手車 27萬 可以貸幾期` on `/loan-calculator`; `汽車鑑定費用`, `第三方鑑定費用`, and `goo認證費用` on `/blog/used-car-inspection-cost`; `南部二手車行推薦` on `/`.
+
+**Decision:** Each ranking page now has a short Traditional Chinese answer near the top, the same question in the existing FAQ, and FAQPage JSON-LD. Loan copy uses only calculator/loan-page terms (12～60 期, 車齡/車價/信用, 銀行審核). Inspection copy uses only prices already in that article; Goo has no fixed price in the repo, so the answer says so. Homepage copy states who 崑家 is, address, hours, LINE, and what buyers can check, without claiming to be the best. Not merged or deployed.
+
+---
+
 ## 2026-12-31 — Motion review fixes
 
 **Context:** Review on PR #140 found a few gaps after the approved motion landed: valuation stayed on 立即估價 when motion was off, a failed re-estimate kept 已完成 beside the old price, a cleared draft could be written back by the autosave timer, a second favorite pulse could be cut short, and the closed wishlist drawer stayed in the tab order.

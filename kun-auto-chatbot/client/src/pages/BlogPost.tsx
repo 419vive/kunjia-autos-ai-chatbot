@@ -63,9 +63,11 @@ export default function BlogPost() {
 
         <div className="md:grid md:grid-cols-[1fr_260px] md:gap-6 lg:grid-cols-[1fr_300px] lg:gap-10">
           <article>
-            <p className="answer-summary mb-6 border-l-2 border-gold bg-card p-4 text-sm leading-relaxed text-muted-foreground" data-speakable>
-              {post.description}
-            </p>
+            {slug !== INSPECTION_COST_SLUG && (
+              <p className="answer-summary mb-6 border-l-2 border-gold bg-card p-4 text-sm leading-relaxed text-muted-foreground" data-speakable>
+                {post.description}
+              </p>
+            )}
 
             <div
               className="prose prose-sm sm:prose max-w-none
