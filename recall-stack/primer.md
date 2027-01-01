@@ -8,6 +8,7 @@
 - Published NAP lives in `SHOP_NAP`. Site still uses 0936-812-818 and 每日 09:30–20:00 pending owner confirmation.
 - `sameAs` keeps LINE and Google Maps. 8891, carbesold, and Facebook stay TODO comments.
 - Rewrote `llms.txt` and `llms-full.txt` around the landing page and current NAP. Sitemap includes the new path. AI crawlers remain allowed.
+- Merged latest `main`, including desktop assembly autoplay.
 
 **Next step:** Owner reviews the draft PR and confirms NAP. Do not merge or deploy unless asked. Do not merge PRs #115 or #120.
 
@@ -17,4 +18,6 @@
 - Canonical NAP: `kun-auto-chatbot/shared/shopConfig.ts` `SHOP_NAP`.
 - Landing copy: `kun-auto-chatbot/shared/kaohsiungUsedCars.ts`.
 - Production URL stays `https://claude-code-remote-production.up.railway.app`. Do not add a custom domain.
+- Assembly autoplay gate: desktop pointer, width >= 1024, `html[data-motion=on]`, pin visibility >= 0.6, first visit.
+- Landing offset clears the sticky masthead and the sticky filter bar.
 - LINE green is reserved for LINE CTAs. Warm-paper tokens stay in `index.css`.

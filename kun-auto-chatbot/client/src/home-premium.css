@@ -2500,6 +2500,19 @@ html[data-motion="off"] .home-stage .car-assembly-pin {
   color: var(--foreground);
 }
 
+.home-stage .car-assembly-skip {
+  justify-self: start;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
 .home-stage .car-assembly-actions {
   display: flex;
   flex-wrap: wrap;
@@ -2517,7 +2530,7 @@ html[data-motion="off"] .home-stage .car-assembly-pin {
     height: calc(100svh - var(--nav-h));
     overflow: hidden;
     grid-template-columns: minmax(16rem, 22rem) 1fr;
-    grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-template-rows: minmax(0, 1fr) auto auto auto;
     align-items: center;
     padding: 2rem 2.5rem 1.5rem;
   }
@@ -2533,6 +2546,10 @@ html[data-motion="off"] .home-stage .car-assembly-pin {
     min-height: 0;
     height: min(62vh, 36rem);
     max-height: 100%;
+  }
+
+  html[data-motion="on"] .home-stage .car-assembly.is-interactive .car-assembly-skip {
+    grid-column: 2;
   }
 
   html[data-motion="on"] .home-stage .car-assembly.is-interactive .car-assembly-progress {
