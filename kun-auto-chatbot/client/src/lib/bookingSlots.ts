@@ -1,11 +1,20 @@
 /** Taipei booking days and 30-minute slots for the LINE visit picker. */
 
+import { SHOP_NAP } from "@shared/shopConfig";
+
 export const SHOP_TIME_ZONE = "Asia/Taipei";
 export const BOOKING_DAY_COUNT = 7;
-export const SLOT_START_MINUTES = 9 * 60 + 30;
-export const SLOT_END_MINUTES = 19 * 60 + 30;
 export const SLOT_STEP_MINUTES = 30;
 export const SLOT_LEAD_MINUTES = 60;
+
+function clockMinutes(value: string): number {
+  const [hour, minute] = value.split(":").map(Number);
+  return hour * 60 + minute;
+}
+
+export const SLOT_START_MINUTES = clockMinutes(SHOP_NAP.opens);
+/** Last bookable start is 30 minutes before closing. */
+export const SLOT_END_MINUTES = clockMinutes(SHOP_NAP.closes) - SLOT_STEP_MINUTES;
 
 const WEEKDAY_ZH = ["日", "一", "二", "三", "四", "五", "六"] as const;
 const WEEKDAY_INDEX: Record<string, number> = {

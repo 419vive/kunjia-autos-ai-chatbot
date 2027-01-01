@@ -10,9 +10,19 @@ import { SERVICE_AREAS } from "../client/src/data/serviceAreas";
 import {
   SHOP_ADDRESS_PLAIN,
   SHOP_LINE_ID,
+  SHOP_NAP,
   SHOP_PHONE,
   yearsInBusiness,
 } from "../shared/shopConfig";
+import {
+  KAOHSIUNG_USED_CARS_DIRECT_ANSWER,
+  KAOHSIUNG_USED_CARS_FAQS,
+  KAOHSIUNG_USED_CARS_H1,
+  KAOHSIUNG_USED_CARS_PATH,
+  formatInventorySummary,
+  isListedVehicle,
+  summarizeInventory,
+} from "../shared/kaohsiungUsedCars";
 import {
   isKnownModelPath,
   modelDetailNoscriptInner,
@@ -26,8 +36,8 @@ import {
   LOAN_CALCULATOR_H1,
 } from "../shared/rankingAttackSeo";
 
-const LINE_OA_URL = "https://page.line.me/825oftez";
-const SHOP_HOURS_PUBLIC = "每日 09:30–20:00";
+const LINE_OA_URL = SHOP_NAP.lineUrl;
+const SHOP_HOURS_PUBLIC = SHOP_NAP.hoursPublic;
 
 export const PRICE_RANGES: Record<string, { label: string; h1: string; description: string; filter: (price: number) => boolean }> = {
   "under-30": {
@@ -96,6 +106,7 @@ export const STATIC_PUBLIC_PATHS = new Set([
   "/tax-transfer-calculator",
   "/models",
   "/sell-car-kaohsiung",
+  KAOHSIUNG_USED_CARS_PATH,
   "/guarantee",
   "/line",
   "/contact",
@@ -160,7 +171,7 @@ function specLine(label: string, value: string | number | null | undefined): str
 function contactBlock(): string {
   return `
         <h2>聯絡崑家汽車</h2>
-        <p>電話：<a href="tel:+886936812818">${SHOP_PHONE}</a></p>
+        <p>電話：<a href="tel:+886${SHOP_NAP.phoneDigits.slice(1)}">${SHOP_PHONE}</a></p>
         <p>營業時間：${SHOP_HOURS_PUBLIC}</p>
         <p>LINE：<a href="${LINE_OA_URL}">${SHOP_LINE_ID}</a></p>
         <p>地址：${escHtml(SHOP_ADDRESS_PLAIN)}</p>`;
@@ -191,6 +202,32 @@ async function availableVehicles(): Promise<any[]> {
   } catch {
     return [];
   }
+}
+
+export async function generateKaohsiungUsedCarsHtml(): Promise<string> {
+  const vehicles = (await availableVehicles()).filter(isListedVehicle);
+  const summary = summarizeInventory(vehicles);
+  const inventoryItems = vehicles.map((vehicle) => {
+    const year = vehicle.modelYear ? `${vehicle.modelYear}年 ` : "";
+    return `<li><a href="/vehicle/${vehicle.id}">${escHtml(`${year}${vehicle.brand} ${vehicle.model}`)}</a>　${escHtml(vehiclePriceText(vehicle))}</li>`;
+  }).join("");
+  const faqItems = KAOHSIUNG_USED_CARS_FAQS.map((item) => `
+          <h2>${escHtml(item.q)}</h2>
+          <p>${escHtml(item.a)}</p>`).join("");
+  return `
+        <h1>${escHtml(KAOHSIUNG_USED_CARS_H1)}</h1>
+        <p>${escHtml(KAOHSIUNG_USED_CARS_DIRECT_ANSWER)}</p>
+        <h2>門市資訊</h2>
+        <p>地址：${escHtml(SHOP_ADDRESS_PLAIN)}</p>
+        <p>營業時間：${SHOP_HOURS_PUBLIC}</p>
+        <p>電話：<a href="tel:+886${SHOP_NAP.phoneDigits.slice(1)}">${SHOP_PHONE}</a></p>
+        <p>LINE：<a href="${LINE_OA_URL}">${SHOP_LINE_ID}</a></p>
+        <h2>目前在售車輛</h2>
+        <p>${escHtml(formatInventorySummary(summary))}</p>
+        ${vehicles.length > 0 ? `<ul>${inventoryItems}</ul>` : ""}
+        <h2>常見問題</h2>
+        ${faqItems}
+        <p><a href="/">回首頁看全部在售車</a>　<a href="/book-visit">預約看車</a></p>`;
 }
 
 export async function generateCrawlerNoscript(path: string, notFound: boolean): Promise<string | null> {
@@ -253,6 +290,10 @@ export async function generateCrawlerNoscript(path: string, notFound: boolean): 
         <p>發佈日期：${escHtml(post.publishedAt)}</p>
         <p>${escHtml(post.description)}</p>
         <div>${escHtml(body)}</div>`);
+  }
+
+  if (path === KAOHSIUNG_USED_CARS_PATH) {
+    return wrapNoscript(await generateKaohsiungUsedCarsHtml());
   }
 
   if (path === "/faq") {

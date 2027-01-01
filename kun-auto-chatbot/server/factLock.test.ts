@@ -24,6 +24,12 @@ import {
   SHOP_ADDRESS_PLAIN,
   SHOP_CITY,
   SHOP_DISTRICT,
+  SHOP_HOURS,
+  SHOP_HOURS_SCHEMA,
+  SHOP_LINE_ID,
+  SHOP_MAP_URL,
+  SHOP_NAME,
+  SHOP_NAP,
   SHOP_PHONE,
   FORBIDDEN_LOCATIONS,
   FORBIDDEN_DEALERSHIP_TERMS,
@@ -61,6 +67,19 @@ describe("shopConfig — single source of truth", () => {
   it("SHOP_PHONE is a valid Taiwan mobile number format", () => {
     // 09XX-XXX-XXX with hyphens is our storage format.
     expect(SHOP_PHONE).toMatch(/^09\d{2}-\d{3}-\d{3}$/);
+  });
+
+  it("keeps published NAP aliases aligned with SHOP_NAP", () => {
+    expect(SHOP_NAME).toBe(SHOP_NAP.name);
+    expect(SHOP_ADDRESS_PLAIN).toBe(SHOP_NAP.addressPlain);
+    expect(SHOP_ADDRESS).toBe(SHOP_NAP.address);
+    expect(SHOP_PHONE).toBe(SHOP_NAP.phone);
+    expect(SHOP_HOURS).toBe(SHOP_NAP.hours);
+    expect(SHOP_HOURS_SCHEMA).toBe(SHOP_NAP.hoursSchema);
+    expect(SHOP_LINE_ID).toBe(SHOP_NAP.lineId);
+    expect(SHOP_MAP_URL).toBe(SHOP_NAP.mapUrl);
+    expect(SHOP_NAP.phone).toBe("0936-812-818");
+    expect(SHOP_NAP.hoursPublic).toBe("每日 09:30–20:00");
   });
 
   it("FORBIDDEN_LOCATIONS must include 台北 and 內湖 (real-incident trigger)", () => {

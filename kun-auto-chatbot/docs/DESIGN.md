@@ -159,6 +159,7 @@ Rules:
 - 「選日期」 tiles and 「選時間」 pills, 48px taps, square 3px radius, charcoal selected state.
 - Primary action 「用 LINE 送出預約」 uses LINE green. It stays disabled until a day and a time are chosen.
 - Optional fields: 「想看哪台車（可不填）」 on the homepage, 「怎麼稱呼您」, 「電話（可不填）」.
+- Hours and the phone link read `SHOP_NAP` (`hoursPublic`, `phone`, `phoneDigits`).
 
 ### Navigation / Header
 

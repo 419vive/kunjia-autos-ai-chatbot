@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
-import { SHOP_PHONE } from "@shared/shopConfig";
+import { SHOP_NAP } from "@shared/shopConfig";
 import {
   bookingDateKey,
   buildBookingDays,
@@ -142,7 +142,7 @@ export default function BookingPicker({ vehicleLine, listingUrl, allowCarField =
   return (
     <section className="booking-picker" aria-labelledby={titleId}>
       <h2 id={titleId} className="booking-picker-title font-display">預約看車</h2>
-      <p className="booking-picker-lead">選日期和時間，再用 LINE 傳給老闆。每日 09:30–20:00。</p>
+      <p className="booking-picker-lead">選日期和時間，再用 LINE 傳給老闆。{SHOP_NAP.hoursPublic}。</p>
 
       <div className="booking-picker-block">
         <p id={dayLabelId} className="booking-picker-label">選日期</p>
@@ -281,8 +281,8 @@ export default function BookingPicker({ vehicleLine, listingUrl, allowCarField =
         </button>
       )}
 
-      <a className="booking-phone-link tabular-nums" href={`tel:${SHOP_PHONE.replace(/-/g, "")}`}>
-        或直接打電話 {SHOP_PHONE}
+      <a className="booking-phone-link tabular-nums" href={`tel:${SHOP_NAP.phoneDigits}`}>
+        或直接打電話 {SHOP_NAP.phone}
       </a>
       <a className="booking-phone-link" href={LINE_OA_FALLBACK_URL} target="_blank" rel="noopener noreferrer">
         打不開預約訊息時，改開 LINE 聊天

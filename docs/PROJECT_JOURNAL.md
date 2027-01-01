@@ -18,11 +18,119 @@
 
 **Context:** The shop asked for a 「預約看車」 picker on each unsold car page and on the homepage between the stock list and the contact block. There is no booking backend. The visitor picks a Taipei day and 30-minute slot, then opens LINE @825oftez with a prefilled message.
 
-**Decision:** Days and slots are computed with `Intl.DateTimeFormat` in `Asia/Taipei`. Today hides slots earlier than now + 1 hour, including leftover seconds; if none remain, today is disabled with 「今天已滿，選明天」. The selected day is stored as a Taipei calendar date so a page left open past midnight keeps the same date. The LINE URL uses the official oaMessage form `https://line.me/R/oaMessage/%40825oftez/?{urlencoded message}`. A `?text=` query is wrong: LINE treats that as the draft text `text=...`. Fallback chat URL is `https://line.me/R/ti/p/%40825oftez`. The picker JS and CSS load only when the reserved block enters the viewport. GA4 `booking_line_click` fires when `window.gtag` exists. Store NAP is unchanged.
+**Decision:** Days and slots are computed with `Intl.DateTimeFormat` in `Asia/Taipei`. Today hides slots earlier than now + 1 hour, including leftover seconds; if none remain, today is disabled with 「今天已滿，選明天」. The selected day is stored as a Taipei calendar date so a page left open past midnight keeps the same date. The LINE URL uses the official oaMessage form `https://line.me/R/oaMessage/%40825oftez/?{urlencoded message}`. A `?text=` query is wrong: LINE treats that as the draft text `text=...`. Fallback chat URL is `https://line.me/R/ti/p/%40825oftez`. The picker JS and CSS load only when the reserved block enters the viewport. GA4 `booking_line_click` fires when `window.gtag` exists. Picker hours, phone, and LINE id read `SHOP_NAP`.
 
 **Why:** Older phone visitors need large day tiles and time buttons, and the owner confirms the time in LINE. Instant confirmation is not promised.
 
-**Outcome:** Rebased onto main at PR #147. Main entry JS is +749 B gzip versus that main. Lighthouse mobile medians stayed inside the budget. Not merged or deployed.
+**Outcome:** Merged latest main at `6bace69`, including PRs #147–#155. Picker hours and phone now read `SHOP_NAP`. Main entry JS is +765 B gzip versus that main. Typecheck, build, and smoke passed. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Kaohsiung used-car citation page
+
+**Context:** AI assistants answering 高雄二手車行 / 高雄二手車 / 高雄中古車 were not citing 崑家汽車. The live homepage title and H1 did not state those queries plainly, and there was no dedicated quotable landing page.
+
+**Decision:** Add `/kaohsiung-used-cars` with a factual direct answer, live inventory summary, FAQ, FAQPage JSON-LD, and server-rendered HTML. Point homepage title, meta, and H1 at the same queries. Put published NAP in `SHOP_NAP`. Keep 0936-812-818 and 09:30–20:00 until the owner confirms NAP. Leave 8891, carbesold, and Facebook `sameAs` URLs as TODO comments.
+
+**Why:** Models need one stable page they can quote, with NAP in one constant because other platforms currently list different phones and hours.
+
+**Outcome:** Local smoke, SEO tests, and typecheck pass. Draft PR only. Not merged.
+
+---
+
+## 2027-01-01 — Assembly autoplay review fixes
+
+**Context:** Review on PR #152 found blocked `sessionStorage` could throw before the guard, a hidden tab could resume into the stock scroll, and a late listing layout could leave the heading short of the sticky bars.
+
+**Decision:** Resolve session storage inside the guard. Cancel autoplay and the stock scroll when the document hides. Recalculate the landing target on each scroll frame. The skip button uses the 48px homepage action height.
+
+**Why:** Autoplay must keep the skip control working, must not move the page when the visitor returns to the tab, and must land on the heading after the list layout settles.
+
+**Outcome:** Storage tests cover the throwing getter and the default session path. A cancel keeps the finished assembly until the next scroll, so a hidden tab does not snap the car back to the chassis. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Desktop assembly autoplay
+
+**Context:** After the scroll-scrub assembly shipped, the owner worried visitors would not know to scroll through the pinned section.
+
+**Decision:** On the first desktop visit, when the pinned assembly is at least 60% visible, play the four stages over 4.5s and then scroll to the in-stock heading in 800ms. Wheel, touch, key, pointer, or a divergent scroll cancels the auto-scroll. A 「看實車 ↓」 button does the same scroll. The autoplay module loads only on the desktop motion path. If the visitor is already at the stock list before the section expands, keep that place and skip autoplay.
+
+**Why:** The assembly should introduce the cars without trapping scroll or changing the phone and reduced-motion picture.
+
+**Outcome:** Helper tests cover the timeline, start gate, landing offset, and session flag. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Stock phone review fixes
+
+**Context:** Review on PR #150 found the overlay height omitted the 8px caption gap, listing updates in place did not repaint the phone, and the placement test used a narrower box than the runtime overlay.
+
+**Decision:** Placement uses the rendered 188×336 overlay. The stock observer also watches `data-stock-status`, LINE `href`, and text changes. The placement test uses a desktop row and the runtime box. The LINE bubble stays LINE green, as specified. A failed decorative chunk still leaves the card buttons in place.
+
+**Why:** The phone must not cover the inquiry buttons, and a sold or repriced card must not keep a stale inquiry.
+
+**Outcome:** Helper tests cover the runtime box. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Hide the stock phone when its car is offscreen
+
+**Context:** Review on PR #150 noted that scroll progress was mapped across the whole grid onto only the in-stock cards. After a car scrolled away, placement clamped the phone into the viewport, so a clickable inquiry could float over a different listing.
+
+**Decision:** Choose the stop from each in-stock card's own position under the focus line. Hide the phone when that card is offscreen, when the focus line is over a sold gap, or when the phone no longer overlaps the active card.
+
+**Why:** The phone must stay tied to the car the visitor can see.
+
+**Outcome:** Helper tests cover the offscreen and sold-gap cases. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Desktop stock phone LINE glide
+
+**Context:** Owner shared a scroll reel of a phone moving over a card grid, with the phone screen showing the card underneath. The homepage in-stock list needed that idea without a photoreal hand, fake chat, or extra mobile cost.
+
+**Decision:** On `(pointer: fine) and (min-width: 1024px)`, and only when motion is on, a CSS phone outline glides over `#stock` as the visitor scrolls. It holds on one in-stock card, then travels to the next. The screen shows the exact homepage 「LINE 詢問這台」 prefill from `homeLineInquiry`. Caption: 「按一下，就用 LINE 問這台」. Clicking the phone opens that card's LINE URL. Sold/reserved cards are skipped. Placement avoids the price, the photo key area, and the LINE/detail buttons. The phone is `tabindex=-1` so keyboard order stays on the card buttons. The chunk loads by dynamic import. Phones, touch, reduced motion, and `data-motion=off` render nothing extra.
+
+**Why:** Older desktop visitors can see the real LINE question before they tap, while phones keep the existing cards and LCP path.
+
+**Outcome:** Main entry gzip +223 B versus this machine's main build. Phone chunk ~2.3 KB gzip, desktop only. Five-run mobile Lighthouse medians stayed inside the budget. Unit tests for the new helpers, typecheck, build, and smoke passed. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Cancel assembly mounts that lose the canvas
+
+**Context:** Sourcery noted that a cancelled assembly mount could finish loading, build a renderer on the shared canvas, and then dispose that context after a newer mount had started.
+
+**Decision:** Load the GLB and HDRI before creating the renderer. Abort a cancelled mount before it touches the canvas. Queue mounts so a later interactive pass waits until the previous mount has released the canvas.
+
+**Why:** Desktop capability can flip while the lazy scene is still loading. A stale dispose on the shared canvas left the assembly blank.
+
+**Outcome:** Cancelled loads no longer construct a scene. A stalled same-origin HDRI still leaves the static fallback on screen. Old tabs that request the removed demo model also fall back to that picture. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Assembly ground shadow without ghost reflection
+
+**Context:** Review of PR #148 found the ground reflection under the car rendered as a pale wireframe of interior edges. That read as broken, not as a reflection.
+
+**Decision:** Remove the inverted mirror clone and keep only the soft contact shadow on the cream canvas. Re-render the mobile fallback from the fixed 100% frame. Confirm the assembled roof sits fully inside the canvas.
+
+**Why:** A faint inverted clone leaked chassis, glass, and cabin edges. A contact shadow grounds the car without those lines.
+
+**Outcome:** Desktop 0/50/100, mobile fallback, and the assembly GIF show a solid car over a soft shadow. Fallback WebP is 7,600 bytes and AVIF is 6,946 bytes. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Realistic car-assembly model and lighting
+
+**Context:** After PR #147 landed on main, the owner said the homepage assembly car looked fake. The brief asked for a higher-fidelity unbranded CC0 sedan, physical paint and glass, studio HDRI reflections, and the same four assembly stages.
+
+**Decision:** Replace `demo-sedan.glb` with tevy Family Sedan LOD0 (`family-sedan.glb`, CC0) and light it with Poly Haven Studio Small 01 1k (CC0). Keep Meshopt compression. Paint is deep green-black `#2c463c` with clearcoat. Glass uses transmission. Tyres, alloy rims, brake discs, chrome, and dark leather are separate physical materials. The renderer stays transparent over the cream paper canvas, with a soft contact shadow and a faint body reflection. CSP allows `wasm-unsafe-eval` for the Meshopt decoder and `blob:` connects for embedded GLB textures. Headlines, the note line, buttons, and Scrolltide beats stay unchanged.
+
+**Why:** The previous white mesh read as plastic. A named-part sedan can still split into 底盤 / 輪圈 / 車室 / 車身, and the GLB plus HDRI stay under 3 MB. Desktop-only lazy loading keeps the mobile homepage off the 3D path.
+
+**Outcome:** Assembly unit tests, `npm run check`, production build, and smoke passed. Main entry gzip grew by 769 bytes versus main. Five-run mobile Lighthouse medians stayed inside the budget. Not merged or deployed.
 
 ---
 

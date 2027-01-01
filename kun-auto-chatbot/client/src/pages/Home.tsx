@@ -246,6 +246,30 @@ export default function Home() {
     return () => observer.disconnect();
   }, [selectedBrand, brands]);
 
+  useEffect(() => {
+    const desktop = window.matchMedia("(pointer: fine) and (min-width: 1024px)");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let stop = false;
+    let dispose: (() => void) | undefined;
+    const boot = () => {
+      if (dispose || !desktop.matches || reduce.matches || document.documentElement.dataset.motion === "off") return;
+      void import("@/phoneGlide")
+        .then((mod) => {
+          if (!stop && !dispose) dispose = mod.mountPhoneGlide();
+        })
+        .catch(() => {});
+    };
+    boot();
+    desktop.addEventListener("change", boot);
+    reduce.addEventListener("change", boot);
+    return () => {
+      stop = true;
+      desktop.removeEventListener("change", boot);
+      reduce.removeEventListener("change", boot);
+      dispose?.();
+    };
+  }, []);
+
   return (
     <div ref={stageRef} className="home-stage home-stage-showroom min-h-0 lg:min-h-screen">
       <ScrollProgress />
@@ -486,6 +510,7 @@ export default function Home() {
             <a href="tel:0936812818" className="tabular-nums underline">0936-812-818</a>
             <a href="https://page.line.me/825oftez" target="_blank" rel="noopener noreferrer" className="underline">LINE @825oftez</a>
             <a href="https://maps.google.com/?q=高雄市三民區大順二路269號" target="_blank" rel="noopener noreferrer" className="underline">Google 地圖</a>
+            <a href="/kaohsiung-used-cars" className="underline">高雄二手車／中古車</a>
           </div>
         </div>
       </section>

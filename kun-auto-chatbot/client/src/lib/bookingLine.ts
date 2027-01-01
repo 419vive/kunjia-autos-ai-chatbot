@@ -16,9 +16,9 @@
  *   https://line.me/R/ti/p/%40825oftez
  */
 
-import { SHOP_LINE_ID } from "@shared/shopConfig";
+import { SHOP_NAP } from "@shared/shopConfig";
 
-export const LINE_OA_ID_ENCODED = encodeURIComponent(SHOP_LINE_ID);
+export const LINE_OA_ID_ENCODED = encodeURIComponent(SHOP_NAP.lineId);
 export const LINE_OA_MESSAGE_BASE = `https://line.me/R/oaMessage/${LINE_OA_ID_ENCODED}/`;
 export const LINE_OA_FALLBACK_URL = `https://line.me/R/ti/p/${LINE_OA_ID_ENCODED}`;
 

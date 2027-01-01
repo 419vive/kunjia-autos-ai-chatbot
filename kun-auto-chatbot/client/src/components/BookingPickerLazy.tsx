@@ -1,9 +1,9 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
-import { SHOP_LINE_ID, SHOP_PHONE } from "@shared/shopConfig";
+import { SHOP_NAP } from "@shared/shopConfig";
 import type { BookingPickerProps } from "./BookingPicker";
 
 const BookingPicker = lazy(() => import("./BookingPicker"));
-const LINE_CHAT_URL = `https://line.me/R/ti/p/${encodeURIComponent(SHOP_LINE_ID)}`;
+const LINE_CHAT_URL = `https://line.me/R/ti/p/${encodeURIComponent(SHOP_NAP.lineId)}`;
 
 class BookingPickerBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -19,10 +19,10 @@ class BookingPickerBoundary extends Component<{ children: ReactNode }, { failed:
         <h2 id="booking-picker-fallback-title" className="font-display" style={{ margin: 0, fontSize: "1.75rem" }}>預約看車</h2>
         <p style={{ margin: "0.5rem 0 0", lineHeight: 1.6 }}>預約選單暫時打不開。請直接用 LINE 或打電話，老闆會回覆確認時間。</p>
         <a href={LINE_CHAT_URL} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", minHeight: 48, marginTop: "1rem" }}>
-          打開 LINE {SHOP_LINE_ID}
+          打開 LINE {SHOP_NAP.lineId}
         </a>
-        <a className="tabular-nums" href={`tel:${SHOP_PHONE.replace(/-/g, "")}`} style={{ display: "inline-flex", alignItems: "center", minHeight: 48, marginTop: "0.5rem" }}>
-          或直接打電話 {SHOP_PHONE}
+        <a className="tabular-nums" href={`tel:${SHOP_NAP.phoneDigits}`} style={{ display: "inline-flex", alignItems: "center", minHeight: 48, marginTop: "0.5rem" }}>
+          或直接打電話 {SHOP_NAP.phone}
         </a>
       </section>
     );
