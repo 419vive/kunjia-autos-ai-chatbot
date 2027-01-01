@@ -290,10 +290,43 @@ function applyParts(parts: Part[], progress: number) {
   }
 }
 
+function abortError(): DOMException {
+  return new DOMException("Assembly mount cancelled", "AbortError");
+}
+
+function disposeObject(root: Object3D) {
+  root.traverse((node) => {
+    const mesh = node as Mesh;
+    if (!mesh.isMesh) return;
+    mesh.geometry?.dispose();
+    const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    for (const material of materials) material?.dispose();
+  });
+}
+
 export async function mountCarAssembly(
   canvas: HTMLCanvasElement,
   host: HTMLElement,
+  signal?: AbortSignal,
 ): Promise<AssemblyHandle> {
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  let gltf;
+  let hdr;
+  try {
+    [gltf, hdr] = await Promise.all([
+      loader.loadAsync(MODEL_URL),
+      new HDRLoader().loadAsync(HDR_URL),
+    ]);
+  } catch (error) {
+    throw error;
+  }
+
+  if (signal?.aborted) {
+    hdr.dispose();
+    disposeObject(gltf.scene);
+    throw abortError();
+  }
+
   const renderer = new WebGLRenderer({
     canvas,
     antialias: true,
@@ -319,7 +352,6 @@ export async function mountCarAssembly(
   fill.position.set(-3.6, 2.4, 4.8);
   scene.add(hemi, key, fill);
 
-  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const pmrem = new PMREMGenerator(renderer);
 
   const shadow = new Mesh(
@@ -333,31 +365,16 @@ export async function mountCarAssembly(
   scene.add(shadow);
 
   let env: ReturnType<PMREMGenerator["fromEquirectangular"]>["texture"] | null = null;
+  let gpuDisposed = false;
 
   const disposeGpu = () => {
+    if (gpuDisposed) return;
+    gpuDisposed = true;
     env?.dispose();
     pmrem.dispose();
     renderer.dispose();
-    scene.traverse((node) => {
-      const mesh = node as Mesh;
-      if (!mesh.isMesh) return;
-      mesh.geometry?.dispose();
-      const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-      for (const material of materials) material?.dispose();
-    });
+    disposeObject(scene);
   };
-
-  let gltf;
-  let hdr;
-  try {
-    [gltf, hdr] = await Promise.all([
-      loader.loadAsync(MODEL_URL),
-      new HDRLoader().loadAsync(HDR_URL),
-    ]);
-  } catch (error) {
-    disposeGpu();
-    throw error;
-  }
 
   let parts: Part[];
   try {
@@ -382,6 +399,11 @@ export async function mountCarAssembly(
   } catch (error) {
     disposeGpu();
     throw error;
+  }
+
+  if (signal?.aborted) {
+    disposeGpu();
+    throw abortError();
   }
 
   let progress = 0;

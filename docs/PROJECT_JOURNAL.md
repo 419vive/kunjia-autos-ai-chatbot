@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Cancel assembly mounts that lose the canvas
+
+**Context:** Sourcery noted that a cancelled assembly mount could finish loading, build a renderer on the shared canvas, and then dispose that context after a newer mount had started.
+
+**Decision:** Load the GLB and HDRI before creating the renderer. Abort a cancelled mount before it touches the canvas. Queue mounts so a later interactive pass waits until the previous mount has released the canvas.
+
+**Why:** Desktop capability can flip while the lazy scene is still loading. A stale dispose on the shared canvas left the assembly blank.
+
+**Outcome:** Cancelled loads no longer construct a scene. A stalled same-origin HDRI still leaves the static fallback on screen. Old tabs that request the removed demo model also fall back to that picture. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Assembly ground shadow without ghost reflection
 
 **Context:** Review of PR #148 found the ground reflection under the car rendered as a pale wireframe of interior edges. That read as broken, not as a reflection.

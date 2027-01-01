@@ -8,6 +8,7 @@
 - Transparent renderer over `#F8F6F1`, ACES tone mapping, sRGB, soft contact shadow.
 - Removed the inverted mirror reflection after review: it drew a pale wireframe under the car.
 - Re-rendered mobile/reduced-motion fallback WebP/AVIF from the fixed 100% frame.
+- Cancelled assembly mounts abort before creating a renderer, and later mounts wait for the previous canvas owner to finish.
 - Kept headlines, 「展示動畫，實際車輛請看下方庫存」, buttons, and Scrolltide beats unchanged.
 - CSP: `wasm-unsafe-eval` for Meshopt, `blob:` for embedded GLB textures.
 
