@@ -39,6 +39,7 @@ const TaxTransferCalculator = lazy(() => import("./pages/TaxTransferCalculator")
 const ModelsHub = lazy(() => import("./pages/ModelsHub"));
 const ModelGuide = lazy(() => import("./pages/ModelGuide"));
 const SellCarKaohsiung = lazy(() => import("./pages/SellCarKaohsiung"));
+const KaohsiungUsedCars = lazy(() => import("./pages/KaohsiungUsedCars"));
 const Guarantee = lazy(() => import("./pages/Guarantee"));
 const DashboardLayout = lazy(() => import("./components/DashboardLayout"));
 
@@ -69,6 +70,7 @@ function Router() {
       <Route path="/models/:slug" component={ModelGuide} />
       <Route path="/models" component={ModelsHub} />
       <Route path="/sell-car-kaohsiung" component={SellCarKaohsiung} />
+      <Route path="/kaohsiung-used-cars" component={KaohsiungUsedCars} />
       <Route path="/guarantee" component={Guarantee} />
       <Route path="/line" component={SmartRedirect} />
       <Route path="/contact" component={SmartRedirect} />

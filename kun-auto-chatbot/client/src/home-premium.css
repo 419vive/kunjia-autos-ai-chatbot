@@ -1965,7 +1965,7 @@ body:has(.home-stage) {
   }
 
   .intro h1 br {
-    display: none;
+    display: inline;
   }
 
   .intro .lead {
