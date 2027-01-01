@@ -39,21 +39,26 @@ type SessionStore = {
   setItem: (key: string, value: string) => void;
 };
 
-export function hasPlayedAssemblyAutoplay(
-  storage: SessionStore | null = typeof sessionStorage === "undefined" ? null : sessionStorage,
-): boolean {
+function sessionStore(storage?: SessionStore | null): SessionStore | null {
+  if (storage !== undefined) return storage;
   try {
-    return storage?.getItem(ASSEMBLY_AUTOPLAY_KEY) === "1";
+    return typeof sessionStorage === "undefined" ? null : sessionStorage;
+  } catch {
+    return null;
+  }
+}
+
+export function hasPlayedAssemblyAutoplay(storage?: SessionStore | null): boolean {
+  try {
+    return sessionStore(storage)?.getItem(ASSEMBLY_AUTOPLAY_KEY) === "1";
   } catch {
     return false;
   }
 }
 
-export function markAssemblyAutoplayPlayed(
-  storage: SessionStore | null = typeof sessionStorage === "undefined" ? null : sessionStorage,
-): void {
+export function markAssemblyAutoplayPlayed(storage?: SessionStore | null): void {
   try {
-    storage?.setItem(ASSEMBLY_AUTOPLAY_KEY, "1");
+    sessionStore(storage)?.setItem(ASSEMBLY_AUTOPLAY_KEY, "1");
   } catch {
     /* Private mode can block sessionStorage; autoplay still runs once in memory. */
   }
@@ -132,15 +137,15 @@ export function bindAssemblyAutoplay(options: {
   const startStockScroll = () => {
     stopAutoScroll();
     const from = scrollTopOf(scroller);
-    const to = landingY();
     const started = performance.now();
     autoScrollActive = true;
     expectedScroll = from;
     syncDriving();
     const tick = (now: number) => {
       if (!autoScrollActive || disposed) return;
+      const target = landingY();
       const t = Math.min(1, (now - started) / ASSEMBLY_SCROLL_MS);
-      const y = from + (to - from) * easeOutCubic(t);
+      const y = from + (target - from) * easeOutCubic(t);
       expectedScroll = y;
       if (scroller === window) window.scrollTo(0, y);
       else (scroller as HTMLElement).scrollTop = y;
@@ -207,10 +212,15 @@ export function bindAssemblyAutoplay(options: {
     if (autoplayActive || autoScrollActive) cancelAuto();
   };
 
+  const onVisibility = () => {
+    if (document.hidden && (autoplayActive || autoScrollActive)) cancelAuto();
+  };
+
   window.addEventListener("wheel", onUserIntent, { passive: true });
   window.addEventListener("touchstart", onUserIntent, { passive: true });
   window.addEventListener("keydown", onUserIntent);
   window.addEventListener("pointerdown", onUserIntent);
+  document.addEventListener("visibilitychange", onVisibility);
 
   return {
     noteReady: () => {
@@ -237,6 +247,7 @@ export function bindAssemblyAutoplay(options: {
       window.removeEventListener("touchstart", onUserIntent);
       window.removeEventListener("keydown", onUserIntent);
       window.removeEventListener("pointerdown", onUserIntent);
+      document.removeEventListener("visibilitychange", onVisibility);
       setDriving(false);
     },
   };
