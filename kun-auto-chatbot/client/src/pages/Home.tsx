@@ -21,6 +21,7 @@ import HomeVehicleCard from "@/components/home/HomeVehicleCard";
 import ScrollProgress from "@/components/home/ScrollProgress";
 import { useHomeReveal } from "@/components/home/useHomeReveal";
 import WalkInShowroom from "@/components/home/WalkInShowroom";
+import { useFlipGrid } from "@/hooks/useFlipGrid";
 import "../home-premium.css";
 
 const FullscreenGallery = lazy(() => import("@/components/FullscreenGallery"));
@@ -213,6 +214,8 @@ export default function Home() {
   const brandRowRef = useRef<HTMLDivElement>(null);
   const [pill, setPill] = useState({ x: 0, w: 0 });
   const stockTitleRef = useHomeReveal<HTMLHeadingElement>();
+  const stockOrderKey = sortedVehicles.map((vehicle) => vehicle.id).join(",");
+  const { rootRef: stockGridRef, captureFlip } = useFlipGrid(stockOrderKey);
 
   useLayoutEffect(() => {
     const node = stageRef.current;
@@ -258,14 +261,14 @@ export default function Home() {
         <div className="container py-4">
           <div ref={brandRowRef} className="brand-row mb-3" role="group" aria-label="品牌">
             <span className="brand-pill" style={{ width: pill.w, transform: `translate3d(${pill.x}px,0,0)` }} aria-hidden="true" />
-            <button type="button" className="brand-chip" aria-pressed={selectedBrand === "all"} onClick={() => setSelectedBrand("all")}>全部</button>
+            <button type="button" className="brand-chip" aria-pressed={selectedBrand === "all"} onClick={() => { captureFlip(); setSelectedBrand("all"); }}>全部</button>
             {brands?.map((brand) => (
               <button
                 key={brand}
                 type="button"
                 className="brand-chip"
                 aria-pressed={selectedBrand === brand}
-                onClick={() => setSelectedBrand(brand)}
+                onClick={() => { captureFlip(); setSelectedBrand(brand); }}
               >
                 {brand}
               </button>
@@ -277,11 +280,11 @@ export default function Home() {
               <Input
                 placeholder="搜尋車款、品牌、配備..."
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => { captureFlip(); setSearchQuery(e.target.value); }}
                 className="h-12 pl-9 text-base"
               />
             </div>
-            <Select value={priceRange} onValueChange={setPriceRange}>
+            <Select value={priceRange} onValueChange={(value) => { captureFlip(); setPriceRange(value); }}>
               <SelectTrigger className="h-12 w-[8.5rem] text-base sm:w-[9.5rem]">
                 <SelectValue placeholder="價格" />
               </SelectTrigger>
@@ -293,7 +296,7 @@ export default function Home() {
                 <SelectItem value="over80">80萬以上</SelectItem>
               </SelectContent>
             </Select>
-            <Select value={sortBy} onValueChange={(v) => setSortBy(v as typeof sortBy)}>
+            <Select value={sortBy} onValueChange={(v) => { captureFlip(); setSortBy(v as typeof sortBy); }}>
               <SelectTrigger className="h-12 w-[8.5rem] text-base sm:w-[9.5rem]">
                 <SelectValue placeholder="排序" />
               </SelectTrigger>
@@ -401,6 +404,7 @@ export default function Home() {
             <Button
               variant="secondary"
               onClick={() => {
+                captureFlip();
                 setSearchQuery("");
                 setSelectedBrand("all");
                 setPriceRange("all");
@@ -454,7 +458,7 @@ export default function Home() {
             </Button>
           </div>
         ) : (
-          <div className="stock-grid" key={`${selectedBrand}-${priceRange}-${sortBy}-${searchQuery}`}>
+          <div ref={stockGridRef} className="stock-grid">
             {sortedVehicles.map((v, index) => (
               <HomeVehicleCard key={v.id} vehicle={v} index={index} isComparing={compare.has(v.id)} onToggleCompare={() => compare.toggle(v.id)} onOpenGallery={openGallery} />
             ))}
@@ -475,7 +479,7 @@ export default function Home() {
         </div>
       </section>
 
-      <SeoFooter />
+      <SeoFooter reveal={false} />
 
       {/* Floating Chat Popup */}
       {chatOpen && (

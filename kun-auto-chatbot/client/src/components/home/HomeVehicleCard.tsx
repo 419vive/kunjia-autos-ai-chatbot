@@ -94,7 +94,7 @@ export default function HomeVehicleCard({
   );
 
   return (
-    <Card ref={revealRef} className="stock-card group overflow-hidden py-0 gap-0" style={{ ["--i" as string]: index }}>
+    <Card ref={revealRef} data-flip-id={String(vehicle.id)} data-hover-photo={photos[currentPhoto] || photos[0] || ""} className="stock-card group overflow-hidden py-0 gap-0" style={{ ["--i" as string]: index }}>
       <div className="card-lift">
         <div
           className="photo-frame relative aspect-[4/3] overflow-hidden bg-muted"
