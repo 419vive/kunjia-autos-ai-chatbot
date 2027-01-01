@@ -14,6 +14,16 @@
 
 ---
 
+## 2027-01-01 — Homepage paper texture on storefront wall and featured divider
+
+**Context:** Jerry asked the aesthetics pass to choose among the homepage background drafts. The approved mockup is option 1 紙紋 in `/cursor/stores/bot/kunjia-bg-mockup/`. Texture stays off car cards, photos, prices, mileage, and LINE/phone buttons. The 近看車輛 step stays unchanged.
+
+**Decision:** Ported `option-1.css` into `kun-auto-chatbot/client/src/home-premium.css`. Inline SVG paper grain is clipped to the dark green entrance facade walls, and a 48px band sits at the top of `#featured`. Shopboard stays above the grain. No new image files, no animation, no glow. Not merged or deployed.
+
+**Outcome:** Typecheck, build, and smoke passed locally. Hero contrast stays WCAG AA. Walk-in photo clearance from PR #139 still holds at 390x560 and 390x844.
+
+---
+
 ## 2026-12-31 — Motion review fixes
 
 **Context:** Review on PR #140 found a few gaps after the approved motion landed: valuation stayed on 立即估價 when motion was off, a failed re-estimate kept 已完成 beside the old price, a cleared draft could be written back by the autosave timer, a second favorite pulse could be cut short, and the closed wishlist drawer stayed in the tab order.

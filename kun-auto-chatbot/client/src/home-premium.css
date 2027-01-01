@@ -2169,3 +2169,36 @@ body:has(.home-stage) {
     transform: none;
   }
 }
+
+/* 紙紋：店門口深綠外牆，以及主視覺與「先看這幾台」之間的空白交界。
+   避開玻璃門、車照、價格、里程與 LINE／電話按鈕。靜態紋理，無動畫。 */
+.home-stage .walk[data-step="entrance"] .facade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--b)), calc(100% - var(--r)) calc(100% - var(--b)), calc(100% - var(--r)) var(--t), var(--l) var(--t), var(--l) calc(100% - var(--b)), 0 calc(100% - var(--b)));
+}
+/* 讓店面招牌維持原樣 */
+.home-stage .walk[data-step="entrance"] .facade .shopboard {
+  z-index: 1;
+}
+/* 首頁主視覺與「先看這幾台」之間的空白交界 */
+.home-stage #featured {
+  position: relative;
+}
+.home-stage #featured::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  pointer-events: none;
+}
+.home-stage .walk[data-step="entrance"] .facade::after {
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.55 .8' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.973  0 0 0 0 0.965  0 0 0 0 0.945  1.6 0 0 0 -.62'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.13'/><path d='M12 24q8-3 17-1m71 18q5 2 12 0M31 83q7-2 14 1m89 9q6-3 13-2M57 132q8 1 15-2m-49 9q4-2 9-1m105-14q5 1 11-1' fill='none' stroke='%23F8F6F1' stroke-opacity='.06' stroke-linecap='round'/></svg>") 0 0 / 160px 160px repeat;
+}
+.home-stage #featured::before {
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.55 .8' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.541  0 0 0 0 0.408  0 0 0 0 0.180  1.6 0 0 0 -.62'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.65'/><path d='M12 24q8-3 17-1m71 18q5 2 12 0M31 83q7-2 14 1m89 9q6-3 13-2M57 132q8 1 15-2m-49 9q4-2 9-1m105-14q5 1 11-1' fill='none' stroke='%238A682E' stroke-opacity='.16' stroke-linecap='round'/></svg>") 0 0 / 160px 160px repeat;
+}
