@@ -14,6 +14,16 @@
 
 ---
 
+## 2027-01-01 — Merge assembly removal and mobile effects into GSC answers
+
+**Context:** After PR #141 absorbed main `6f91cdf`, main moved again. #156 removed the homepage 3D assembly. #151 added mobile homepage scroll effects.
+
+**Decision:** Merge latest main into `cursor/gsc-long-question-answers-8748`. Keep main's homepage: no assembly, plus the mobile CTA band, booking picker, Kaohsiung page, `SHOP_NAP`, and `DESIGN.md`. Keep the GSC answers. The southern-dealer block now sits after the walk-in showroom, before welcome and featured stock. Homepage AEO keeps the question in the FAQ list and does not repeat it as a second standalone heading. Not merged.
+
+**Outcome:** Typecheck, build, and smoke passed. Main entry JS is +364 B gzip versus main `912d902`.
+
+---
+
 ## 2027-01-01 — Merge main into GSC long-question answers
 
 **Context:** PR #141 was approved, then conflicted with main after PRs #145–#157 (card grid, booking picker, Kaohsiung GEO page, `SHOP_NAP`, `DESIGN.md`).
@@ -21,6 +31,66 @@
 **Decision:** Merged latest main into `cursor/gsc-long-question-answers-8748`. Kept main's homepage assembly, booking picker, Kaohsiung page, and design rules. Kept the three GSC answer blocks, FAQs, and FAQPage JSON-LD. Homepage answer now sits after the assembly section so the hero-to-assembly order from main stays. Store name, address, hours, and phone in the southern-dealer answer read `SHOP_NAP`. Founding year, years in business, and third-party certification stay because the owner's father confirmed those existing claims. Homepage copy lives in `shared/southernDealerSeo.ts` so the main entry does not pull inspection and loan FAQ text.
 
 **Outcome:** Typecheck, build, and smoke passed. Main entry JS is +320 B gzip versus main `6f91cdf`. Not merged.
+
+---
+
+## 2027-01-01 — Merge assembly removal into mobile scroll effects
+
+**Context:** PR #156 removed the homepage 3D car assembly and merged to main as `4f3cd1e`. PR #151 conflicted again.
+
+**Decision:** Merge `4f3cd1e` into `cursor/mobile-scroll-effects-30fd`. Keep main's removal: no `CarAssemblySection`, `assemblyAutoplay`, Three.js scene, sedan model, HDRI, or `three` dependency. Keep the booking picker, all four mobile homepage effects, and `SHOP_NAP` CTA hours and address.
+
+**Why:** The owner-approved effects branch has to stay mergeable with current main, and the assembly section is gone from the live homepage.
+
+**Outcome:** Typecheck, build, and Playwright smoke passed. Homepage has no assembly section. Booking picker and the four mobile effects remain. Main entry JS is +669 B gzip versus `4f3cd1e`. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Merge design rules into mobile scroll effects
+
+**Context:** After merging booking picker main `1e0f926`, main moved again to `6f91cdf` with the design-rules document (#157). PR #151 conflicted again on the journal and primer.
+
+**Decision:** Merge `6f91cdf` into `cursor/mobile-scroll-effects-30fd`. Keep the booking picker, all four mobile homepage effects, `SHOP_NAP` CTA hours and address, and the new `kun-auto-chatbot/DESIGN.md` rules.
+
+**Why:** The owner-approved effects branch still has to merge cleanly with current main.
+
+**Outcome:** Typecheck, build, and Playwright smoke passed. Client mobile-FX and booking tests passed. Full vitest still has the same 29 pre-existing failures as main. Main entry JS is +634 B gzip versus `6f91cdf`. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Merge booking picker into mobile scroll effects
+
+**Context:** PR #151 conflicted with main `1e0f926` after the LINE visit booking picker (#146) merged. The owner approved merging #151, but this agent must not merge it.
+
+**Decision:** Merge `1e0f926` into `cursor/mobile-scroll-effects-30fd`. Keep the booking picker and all four mobile homepage effects. Build the CTA hours and address line from `SHOP_NAP`.
+
+**Why:** Both features belong on the homepage. Hours and address must stay on the canonical NAP object.
+
+**Outcome:** Typecheck, build, and Playwright smoke passed. Client mobile-FX and booking tests passed. Full vitest still has the same 29 pre-existing failures as main. Main entry JS is +634 B gzip versus `1e0f926`. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Mobile homepage scroll effects
+
+**Context:** Phone visitors should feel the homepage is designed while they scroll, with motion that carries LINE and stock CTAs, without slowing the page.
+
+**Decision:** Add four homepage effects: sequential CTA line reveal, unsold-count count-up, stock photo zoom-settle, and a capped LINE-bar shine. Prefer CSS `animation-timeline: view()` with `@supports`, and fall back to one shared IntersectionObserver. Lazy-load the motion chunk. Keep copy to hours, address, photos, and LINE. Gate motion on `prefers-reduced-motion` only. Show the final state when JS is off.
+
+**Why:** Transform and opacity keep layout stable. One moving effect at a time keeps the page calm for older readers. Isolating the work from HomeVehicleCard, StickyBookingBar, and main.tsx avoids open PR conflicts.
+
+**Outcome:** Main JS +602 B gzip, CSS +450 B gzip. Local Lighthouse mobile medians stayed inside the budget. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Remove the homepage car assembly
+
+**Context:** The owner asked to remove the 3D assembly section. The homepage should go from the hero to the stock list.
+
+**Decision:** Remove the assembly section, autoplay, scene, fallback images, sedan model, HDRI, related CSS and tests, and the unused three.js dependency. Do not add the later night-drive hero in this change.
+
+**Why:** The assembly sat between the hero and the in-stock cars. Removing it leaves that path direct.
+
+**Outcome:** Homepage order is hero, welcome and featured blocks, then the stock list. Not merged or deployed.
 
 ---
 

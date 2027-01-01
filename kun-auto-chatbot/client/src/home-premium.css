@@ -1023,8 +1023,8 @@ html.js-reveal .home-stage .stock-card.is-in {
   margin: 0;
   max-width: 40rem;
   color: var(--muted-foreground);
-  font-size: 1rem;
-  line-height: 1.7;
+  font-size: 17px;
+  line-height: 1.65;
 }
 
 .home-stage .shop-sign {
@@ -2420,175 +2420,103 @@ body:has(.home-stage) {
   text-decoration-color: transparent;
 }
 
-/* Homepage demo-car assembly. Desktop sticky scene; phones keep the static picture. */
-.home-stage .car-assembly {
-  background: var(--background);
+/* Mobile scroll effects. Final state is the default; motion is opt-in. */
+.home-stage .fx-cta { padding: 2.25rem 0 1.25rem; }
+@media (max-width: 899px) {
+  .home-stage .fx-cta .container { padding-right: 1.15rem; }
+}
+.home-stage .fx-line {
+  margin: 0 0 0.7rem;
+  overflow: hidden;
   color: var(--foreground);
-  border-top: 1px solid var(--border);
+  font-size: clamp(1rem, 4.15vw, 1.55rem);
+  line-height: 1.35;
 }
-
-.home-stage .car-assembly-pin {
-  display: grid;
-  gap: 1.25rem;
-  padding: 2.5rem 1.25rem 2.75rem;
-  max-width: 72rem;
-  margin: 0 auto;
-}
-
-.home-stage .car-assembly-kicker {
-  margin: 0 0 0.5rem;
-  color: var(--muted-foreground);
-  font-size: 0.95rem;
-}
-
-.home-stage .car-assembly-copy h2 {
-  margin: 0;
-  font-size: clamp(1.75rem, 3vw, 2.75rem);
-}
-
-.home-stage .car-assembly-note {
-  margin: 0.75rem 0 0;
-  color: var(--muted-foreground);
-  font-size: 1.0625rem;
-  line-height: 1.65;
-}
-
-.home-stage .car-assembly-stage {
-  position: relative;
-  min-height: 16rem;
-  background: var(--background);
-}
-
-.home-stage .car-assembly-stage img,
-.home-stage .car-assembly-canvas,
-.home-stage .car-assembly-canvas canvas {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.home-stage .car-assembly-canvas {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-}
-
-.home-stage .car-assembly-canvas.is-ready {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-stage .car-assembly,
-  .home-stage .car-assembly-pin {
-    height: auto;
-    position: static;
-  }
-}
-
-html[data-motion="off"] .home-stage .car-assembly,
-html[data-motion="off"] .home-stage .car-assembly-pin {
-  height: auto;
-  position: static;
-}
-
-.home-stage .car-assembly-canvas canvas {
-  height: 100%;
-}
-
-.home-stage .car-assembly-progress {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.home-stage .car-assembly-progress li {
+.home-stage .fx-line > span { display: block; }
+.home-stage .fx-count {
+  display: inline-flex;
+  align-items: baseline;
   min-height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-top: 2px solid var(--border);
-  color: var(--muted-foreground);
-  font-size: 0.95rem;
-}
-
-.home-stage .car-assembly-progress li.is-active {
-  border-top-color: var(--accent-pop);
+  margin-top: 0.35rem;
   color: var(--foreground);
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+.home-stage .fx-count-n {
+  display: inline-block;
+  min-width: 1.4em;
+  margin: 0 0.15em;
+  color: var(--gold);
+  font-size: 1.85rem;
+  font-weight: 700;
+  text-align: right;
+}
+.booking-bar-line { position: relative; overflow: hidden; }
+.booking-bar-line::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 42%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.42), transparent);
+  opacity: 0;
+  transform: translate3d(-140%, 0, 0);
+}
+.booking-bar-line.is-shine::after {
+  animation: fx-shine 600ms ease-out;
+}
+@keyframes fx-line-in {
+  from { opacity: 0; transform: translate3d(0, 110%, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fx-photo-in {
+  from { opacity: 0.28; transform: scale(1.08); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes fx-shine {
+  0% { opacity: 0; transform: translate3d(-140%, 0, 0); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(280%, 0, 0); }
 }
 
-.home-stage .car-assembly-skip {
-  justify-self: start;
-  min-height: 48px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--foreground);
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  cursor: pointer;
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html.fx-view .home-stage .stock-card .photo-frame img {
+      animation: fx-photo-in ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    html.fx-busy .home-stage .stock-card .photo-frame img { animation-play-state: paused; }
+  }
+  html.fx-seq .home-stage .fx-line > span {
+    opacity: 0;
+    transform: translate3d(0, 110%, 0);
+  }
+  html.fx-seq .home-stage .fx-line.is-in > span {
+    opacity: 1;
+    transform: none;
+    transition: opacity 480ms ease-out, transform 480ms ease-out;
+  }
+  html.fx-io .home-stage .fx-photo img {
+    opacity: 0.28;
+    transform: scale(1.08);
+  }
+  html.fx-io .home-stage .fx-photo.is-in img {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 520ms ease-out, transform 520ms ease-out;
+  }
+  html.fx-io .home-stage .fx-photo.is-settled img { transition: transform 480ms var(--ease-hover); }
 }
 
-.home-stage .car-assembly-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-@media (pointer: fine) and (min-width: 1024px) {
-  html[data-motion="on"] .home-stage .car-assembly.is-interactive {
-    height: 250svh;
-  }
-
-  html[data-motion="on"] .home-stage .car-assembly.is-interactive .car-assembly-pin {
-    position: sticky;
-    top: var(--nav-h);
-    height: calc(100svh - var(--nav-h));
-    overflow: hidden;
-    grid-template-columns: minmax(16rem, 22rem) 1fr;
-    grid-template-rows: minmax(0, 1fr) auto auto auto;
-    align-items: center;
-    padding: 2rem 2.5rem 1.5rem;
-  }
-
-  html[data-motion="on"] .home-stage .car-assembly.is-interactive .car-assembly-copy {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  html[data-motion="on"] .home-stage .car-assembly.is-interactive .car-assembly-stage {
-    grid-column: 2;
-    grid-row: 1;
-    min-height: 0;
-    height: min(62vh, 36rem);
-    max-height: 100%;
-  }
-
-  html[data-motion="on"] .home-stage .car-assembly.is-interactive .car-assembly-skip {
-    grid-column: 2;
-  }
-
-  html[data-motion="on"] .home-stage .car-assembly.is-interactive .car-assembly-progress {
-    grid-column: 1 / -1;
-  }
-
-  html[data-motion="on"] .home-stage .car-assembly.is-interactive .car-assembly-actions {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (pointer: fine) and (min-width: 1024px) and (max-height: 760px) {
-  html[data-motion="on"] .home-stage .car-assembly.is-interactive .car-assembly-pin {
-    overflow: auto;
-    padding: 1rem 1.5rem 1rem;
-    gap: 0.75rem;
-  }
-
-  html[data-motion="on"] .home-stage .car-assembly.is-interactive .car-assembly-stage {
-    height: min(42vh, 18rem);
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .home-stage .fx-line > span,
+  .home-stage .stock-card .photo-frame img,
+  .booking-bar-line::after {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
   }
 }
 

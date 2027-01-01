@@ -20,8 +20,6 @@ import {
   LOAN_CALCULATOR_DESCRIPTION,
   LOAN_CALCULATOR_FAQS,
   LOAN_CALCULATOR_TITLE,
-  SOUTHERN_DEALER_QUESTION,
-  southernDealerAnswer,
   southernDealerFaq,
 } from "../shared/rankingAttackSeo";
 import {
@@ -1662,10 +1660,6 @@ async function generateAeoContent(): Promise<string> {
         <h2 style="font-size:1.5rem;font-weight:700;color:#1A1917;margin-bottom:2rem;text-align:center;">
           崑家汽車｜高雄二手車與中古車
         </h2>
-        <div style="margin-bottom:2rem;">
-          <h3 style="font-size:1.125rem;font-weight:700;color:#1A1917;margin-bottom:0.75rem;">${SOUTHERN_DEALER_QUESTION}</h3>
-          <p style="color:#5A564F;margin:0;line-height:1.7;">${southernDealerAnswer()}</p>
-        </div>
         <div style="display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
           ${businessHtml}
           ${vehicleListHtml}

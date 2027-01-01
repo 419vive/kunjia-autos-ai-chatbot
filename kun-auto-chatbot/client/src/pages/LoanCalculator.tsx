@@ -63,10 +63,10 @@ export default function LoanCalculator() {
       <main className="container max-w-4xl py-10">
         <section className="gsc-answer inner-card mb-8 p-6" id="gsc-loan-2019" data-speakable aria-labelledby="gsc-loan-2019-title">
           <h2 id="gsc-loan-2019-title" className="mb-3 text-2xl">{LOAN_GSC_QUESTION}</h2>
-          <p className="text-sm leading-relaxed text-muted-foreground">
+          <p className="text-base leading-relaxed text-muted-foreground">
             2019 年、車價大約 27 萬的二手車，通常還可以申貸，但可貸期數往往比新近車款短。本頁常見試算是 12～60 期，實際能貸幾期要一起看車齡、車價和信用，以銀行審核為準。
           </p>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-3 text-base leading-relaxed text-muted-foreground">
             你可以先在下面的
             <a href="#loan-amount" className="underline underline-offset-4">貸款金額</a>
             、

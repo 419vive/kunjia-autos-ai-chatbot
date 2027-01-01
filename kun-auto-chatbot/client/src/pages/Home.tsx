@@ -22,7 +22,8 @@ import HomeVehicleCard from "@/components/home/HomeVehicleCard";
 import ScrollProgress from "@/components/home/ScrollProgress";
 import { useHomeReveal } from "@/components/home/useHomeReveal";
 import WalkInShowroom from "@/components/home/WalkInShowroom";
-import CarAssemblyGate from "@/components/home/CarAssemblyGate";
+import MobileCtaBand from "@/components/home/MobileCtaBand";
+import { unsoldCount } from "@/lib/mobileFx";
 import { useFlipGrid } from "@/hooks/useFlipGrid";
 import BookingPickerLazy from "@/components/BookingPickerLazy";
 import "../home-premium.css";
@@ -201,6 +202,7 @@ export default function Home() {
     }
   }, [filteredVehicles, sortBy]);
 
+  const availableCount = unsoldCount(vehicles);
   const featured = useMemo(() => {
     const list = (vehicles ?? []).filter((vehicle) => (vehicle.status ?? "available") === "available");
     return [...list].sort((a, b) => {
@@ -278,8 +280,6 @@ export default function Home() {
 
       <WalkInShowroom car={heroCar} count={vehicles?.length ?? 0} />
 
-      <CarAssemblyGate />
-
       <section className="gsc-answer" id="gsc-southern-dealer" data-speakable aria-labelledby="gsc-southern-dealer-title">
         <div className="container">
           <h2 id="gsc-southern-dealer-title">{SOUTHERN_DEALER_QUESTION}</h2>
@@ -292,8 +292,10 @@ export default function Home() {
 
       <FeaturedAccordion
         cars={featured}
-        totalCount={(vehicles ?? []).filter((vehicle) => (vehicle.status ?? "available") === "available").length}
+        totalCount={availableCount}
       />
+
+      <MobileCtaBand count={availableCount} />
 
       {/* Search & Filter */}
       <div className="filter-bar sticky z-40 border-b border-border">

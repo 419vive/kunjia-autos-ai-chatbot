@@ -303,9 +303,18 @@ describe("injectSeoTags", () => {
     expect(result.html).toContain("每日 09:30–20:00");
     expect(result.html).toContain("@825oftez");
     expect(result.html.match(/"@type":"FAQPage"/g)?.length ?? 0).toBe(1);
+    const faq = [...result.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]))
+      .find((block) => block["@type"] === "FAQPage");
+    expect(faq.mainEntity.some((item: { name: string }) => item.name === "南部二手車行推薦")).toBe(true);
   });
 
   it("emits parseable FAQPage JSON-LD on the three GSC answer pages", async () => {
+    const expected: Record<string, string> = {
+      "/": "南部二手車行推薦",
+      "/loan-calculator": "2019年二手車 27萬 可以貸幾期",
+      "/blog/used-car-inspection-cost": "汽車鑑定費用",
+    };
     for (const path of ["/", "/loan-calculator", "/blog/used-car-inspection-cost"]) {
       const result = await injectSeoTags(BASE_HTML, path);
       const blocks = [...result.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
@@ -314,6 +323,7 @@ describe("injectSeoTags", () => {
       const faq = parsed.find((block) => block["@type"] === "FAQPage");
       expect(faq, path).toBeTruthy();
       expect(Array.isArray(faq.mainEntity), path).toBe(true);
+      expect(faq.mainEntity.some((item: { name: string }) => item.name === expected[path]), path).toBe(true);
     }
   });
 });

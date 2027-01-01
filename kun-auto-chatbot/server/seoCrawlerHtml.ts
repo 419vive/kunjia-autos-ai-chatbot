@@ -427,7 +427,10 @@ export async function generateCrawlerNoscript(path: string, notFound: boolean): 
         <h1>${escHtml(LOAN_CALCULATOR_H1)}</h1>
         <h2>${escHtml(LOAN_GSC_QUESTION)}</h2>
         <p>${escHtml(LOAN_GSC_ANSWER)}</p>
-        <p><a href="#loan-amount">貸款金額</a>　<a href="#loan-months">分期期數</a>　<a href="#loan-rate">年利率</a>　<a href="/loan-inquiry">貸款諮詢</a>　<a href="${LINE_OA_URL}">LINE @825oftez</a></p>
+        <p><a href="#loan-amount">貸款金額</a>　<a href="#loan-months">分期期數</a>　<a href="#loan-rate">年利率</a>　<a href="/loan-inquiry">貸款諮詢</a>　<a href="${LINE_OA_URL}">LINE ${SHOP_NAP.lineId}</a></p>
+        <p id="loan-amount">貸款金額：在這一頁輸入要貸的金額。</p>
+        <p id="loan-months">分期期數：常見 12～60 期。</p>
+        <p id="loan-rate">年利率：以銀行審核為準。</p>
         <p>二手車可以貸幾期？一般常見 12～60 期，視車齡、車價與個人信用條件而定。最高可貸期數與貸款成數以銀行審核為準。</p>
         <p>輸入車價、期數與利率，可立即試算月付金額。崑家汽車提供高雄免費貸款評估。</p>
         ${faqs}`);
