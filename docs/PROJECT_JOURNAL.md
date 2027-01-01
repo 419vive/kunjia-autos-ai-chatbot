@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Carousel review fixes
+
+**Context:** Review of the newest-stock carousel found hover peeling the cover, card positions measured against the wrong ancestor, arrow keys firing twice, and desktop cards shrinking because percentage padding reduced the flex basis.
+
+**Decision:** Peel only while a pointer is pressed. Make the track the cards' offset parent and size cards from the track width, with side margins so the first card can sit in the center. Handle arrow keys once on the track. Keep rapid next/prev clicks on a pending index. Guard sessionStorage access, dispose resize listeners, remount when the featured car ids change, and hide dead desktop arrows if the lazy chunk fails. Homepage carousel buttons and 「直接看車」 use 48px. The cover monogram stays bronze `#8A682E`, as specified.
+
+**Why:** A hover must not uncover the car, and the caption must name the card that is actually in the center.
+
+**Outcome:** Desktop now opens on the newest car at 418px wide. Arrow keys move one car. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Newest-stock carousel and car-cover reveal
 
 **Context:** The homepage 「庫存裡最新的 N 台」 block needed a swipe carousel of the real cars, plus a cloth cover on the newest arrival that the visitor pulls aside. No holiday wrapping, snow, or ribbons.

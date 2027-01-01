@@ -70,20 +70,27 @@ export default function FeaturedAccordion({ cars, totalCount = 0 }: { cars: Feat
   const first = cars[0];
   const firstName = first ? `${first.brand} ${first.model}`.trim() : "";
   const firstPrice = first ? priceOf(first) : "";
+  const carKey = cars.map((car) => car.id).join(",");
 
   useEffect(() => {
     const root = sectionRef.current;
     if (!root || cars.length === 0) return;
     let stop = false;
+    let dispose: (() => void) | undefined;
     const boot = () => {
-      void import("@/featuredStock").then((mod) => {
-        if (!stop) mod.mountFeaturedStock(root);
-      });
+      void import("@/featuredStock")
+        .then((mod) => {
+          if (!stop) dispose = mod.mountFeaturedStock(root);
+        })
+        .catch(() => {
+          root.querySelector(".featured-nav")?.setAttribute("hidden", "");
+        });
     };
     if (!("IntersectionObserver" in window)) {
       boot();
       return () => {
         stop = true;
+        dispose?.();
       };
     }
     const observer = new IntersectionObserver(
@@ -98,8 +105,9 @@ export default function FeaturedAccordion({ cars, totalCount = 0 }: { cars: Feat
     return () => {
       stop = true;
       observer.disconnect();
+      dispose?.();
     };
-  }, [cars.length]);
+  }, [carKey, cars.length]);
 
   if (cars.length === 0) return null;
 

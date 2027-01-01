@@ -590,13 +590,14 @@ html.js-reveal .home-stage .mask-heading.is-in > span {
 }
 
 .home-stage .featured-track {
+  position: relative;
   display: flex;
   gap: 16px;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: 9%;
-  padding: 12px 9% 8px;
+  padding: 12px 0 8px;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -605,6 +606,14 @@ html.js-reveal .home-stage .mask-heading.is-in > span {
   min-width: 0;
   scroll-snap-align: center;
   outline: none;
+}
+
+.home-stage .featured-card:first-child {
+  margin-left: 9%;
+}
+
+.home-stage .featured-card:last-child {
+  margin-right: 9%;
 }
 
 .home-stage .featured-card-lift {
@@ -678,9 +687,13 @@ html.js-reveal .home-stage .mask-heading.is-in > span {
   margin-top: 12px;
 }
 
+.home-stage .featured-nav[hidden] {
+  display: none;
+}
+
 .home-stage .featured-nav button {
   min-width: 5.5rem;
-  min-height: 44px;
+  min-height: 48px;
   padding: 0 16px;
   border: 1px solid var(--foreground);
   background: var(--card);
@@ -766,7 +779,7 @@ html[data-desktop-effects="on"][data-motion="on"] .home-stage .featured-card.is-
   right: 12px;
   bottom: 12px;
   z-index: 3;
-  min-height: 44px;
+  min-height: 48px;
   padding: 0 14px;
   border: 1px solid var(--background);
   background: var(--foreground);
@@ -783,11 +796,16 @@ html[data-motion="off"] .home-stage .featured-card-lift {
 
 @media (min-width: 768px) {
   .home-stage .featured-track {
-    scroll-padding-inline: 18%;
-    padding-inline: 18%;
+    scroll-padding-inline: 27%;
   }
   .home-stage .featured-card {
     flex-basis: 46%;
+  }
+  .home-stage .featured-card:first-child {
+    margin-left: 27%;
+  }
+  .home-stage .featured-card:last-child {
+    margin-right: 27%;
   }
   .home-stage .featured-photo {
     height: 18rem;
@@ -795,11 +813,23 @@ html[data-motion="off"] .home-stage .featured-card-lift {
   .home-stage .featured-nav {
     display: flex;
   }
+  .home-stage .featured-nav[hidden] {
+    display: none;
+  }
 }
 
 @media (min-width: 1024px) {
+  .home-stage .featured-track {
+    scroll-padding-inline: 32%;
+  }
   .home-stage .featured-card {
     flex-basis: 36%;
+  }
+  .home-stage .featured-card:first-child {
+    margin-left: 32%;
+  }
+  .home-stage .featured-card:last-child {
+    margin-right: 32%;
   }
   .home-stage .featured-photo {
     height: 20rem;

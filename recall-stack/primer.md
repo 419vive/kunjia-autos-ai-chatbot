@@ -1,13 +1,12 @@
 # Primer
 
-**Active project:** Newest-stock carousel and car-cover reveal on `cursor/car-cover-carousel-5ad2`. Do not merge or deploy until the owner asks.
+**Active project:** Newest-stock carousel and car-cover reveal on `cursor/car-cover-carousel-5ad2`. PR #145. Do not merge or deploy until the owner asks.
 
 **Done this session:**
 - 「庫存裡最新的 N 台」 is a native scroll-snap carousel with peek, 「左右滑看更多」, and an aria-live caption.
 - Desktop drag-to-scroll and 上一台／下一台. Centered card lifts; desktop chunk adds ±4deg rotateY.
 - Newest car has a charcoal fabric cover. Horizontal drag peels it; 「直接看車」 uncovers at once. 35% threshold, 400ms finish, sessionStorage remember.
-- Reveal/carousel JS loads only when `#featured` is near the viewport. Motion off shows cars uncovered.
-- Closed mobile nav drawer stays off-screen under reduced motion.
+- Review fixes: hover does not peel, card centers use the track, arrows move one car, desktop cards stay full width, 48px homepage actions.
 
 **Next step:** Owner reviews the PR screenshots. Do not merge or deploy unless asked.
 
@@ -19,5 +18,5 @@
 - Desktop effects gate: `matchMedia('(pointer: fine) and (min-width: 1024px)')` then `import('./desktopEffects')`.
 - Featured stock chunk: `import('./featuredStock')` when `#featured` nears the viewport.
 - Motion stays off when `html[data-motion=off]`, reduced motion, `hardwareConcurrency<=4`, or saveData.
-- Gold accent selectors: `.accent-pop-keyword`, `.accent-pop-label`, `#featured::after`, entrance `.btn.secondary` inset outline.
-- LINE green is reserved for LINE CTAs. Cover monogram uses bronze `--gold` (`#8A682E`), not `#FFC233`.
+- Cover monogram uses bronze `--gold` (`#8A682E`), not `#FFC233`.
+- `.featured-track` is `position: relative`. Card side margins center the first and last cards; percentage padding on the track shrinks flex-basis and must stay off.

@@ -25,3 +25,23 @@ export function featuredTiltDeg(index: number, centered: number): number {
   if (index === centered) return 0;
   return index < centered ? 4 : -4;
 }
+
+/** Card center in the scroller's content coordinates, independent of offsetParent. */
+export function centerInScroller(
+  scrollLeft: number,
+  scrollerLeft: number,
+  cardLeft: number,
+  cardWidth: number,
+): number {
+  return scrollLeft + (cardLeft - scrollerLeft) + cardWidth / 2;
+}
+
+export function scrollLeftForCenteredCard(
+  scrollLeft: number,
+  scrollerLeft: number,
+  scrollerWidth: number,
+  cardLeft: number,
+  cardWidth: number,
+): number {
+  return scrollLeft + (cardLeft - scrollerLeft) - (scrollerWidth - cardWidth) / 2;
+}
