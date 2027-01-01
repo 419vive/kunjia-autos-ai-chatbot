@@ -14,6 +14,42 @@
 
 ---
 
+## 2027-01-01 — Stock phone review fixes
+
+**Context:** Review on PR #150 found the overlay height omitted the 8px caption gap, listing updates in place did not repaint the phone, and the placement test used a narrower box than the runtime overlay.
+
+**Decision:** Placement uses the rendered 188×336 overlay. The stock observer also watches `data-stock-status`, LINE `href`, and text changes. The placement test uses a desktop row and the runtime box. The LINE bubble stays LINE green, as specified. A failed decorative chunk still leaves the card buttons in place.
+
+**Why:** The phone must not cover the inquiry buttons, and a sold or repriced card must not keep a stale inquiry.
+
+**Outcome:** Helper tests cover the runtime box. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Hide the stock phone when its car is offscreen
+
+**Context:** Review on PR #150 noted that scroll progress was mapped across the whole grid onto only the in-stock cards. After a car scrolled away, placement clamped the phone into the viewport, so a clickable inquiry could float over a different listing.
+
+**Decision:** Choose the stop from each in-stock card's own position under the focus line. Hide the phone when that card is offscreen, when the focus line is over a sold gap, or when the phone no longer overlaps the active card.
+
+**Why:** The phone must stay tied to the car the visitor can see.
+
+**Outcome:** Helper tests cover the offscreen and sold-gap cases. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Desktop stock phone LINE glide
+
+**Context:** Owner shared a scroll reel of a phone moving over a card grid, with the phone screen showing the card underneath. The homepage in-stock list needed that idea without a photoreal hand, fake chat, or extra mobile cost.
+
+**Decision:** On `(pointer: fine) and (min-width: 1024px)`, and only when motion is on, a CSS phone outline glides over `#stock` as the visitor scrolls. It holds on one in-stock card, then travels to the next. The screen shows the exact homepage 「LINE 詢問這台」 prefill from `homeLineInquiry`. Caption: 「按一下，就用 LINE 問這台」. Clicking the phone opens that card's LINE URL. Sold/reserved cards are skipped. Placement avoids the price, the photo key area, and the LINE/detail buttons. The phone is `tabindex=-1` so keyboard order stays on the card buttons. The chunk loads by dynamic import. Phones, touch, reduced motion, and `data-motion=off` render nothing extra.
+
+**Why:** Older desktop visitors can see the real LINE question before they tap, while phones keep the existing cards and LCP path.
+
+**Outcome:** Main entry gzip +223 B versus this machine's main build. Phone chunk ~2.3 KB gzip, desktop only. Five-run mobile Lighthouse medians stayed inside the budget. Unit tests for the new helpers, typecheck, build, and smoke passed. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Cancel assembly mounts that lose the canvas
 
 **Context:** Sourcery noted that a cancelled assembly mount could finish loading, build a renderer on the shared canvas, and then dispose that context after a newer mount had started.

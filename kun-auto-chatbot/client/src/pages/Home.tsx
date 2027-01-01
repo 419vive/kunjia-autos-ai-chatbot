@@ -245,6 +245,30 @@ export default function Home() {
     return () => observer.disconnect();
   }, [selectedBrand, brands]);
 
+  useEffect(() => {
+    const desktop = window.matchMedia("(pointer: fine) and (min-width: 1024px)");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let stop = false;
+    let dispose: (() => void) | undefined;
+    const boot = () => {
+      if (dispose || !desktop.matches || reduce.matches || document.documentElement.dataset.motion === "off") return;
+      void import("@/phoneGlide")
+        .then((mod) => {
+          if (!stop && !dispose) dispose = mod.mountPhoneGlide();
+        })
+        .catch(() => {});
+    };
+    boot();
+    desktop.addEventListener("change", boot);
+    reduce.addEventListener("change", boot);
+    return () => {
+      stop = true;
+      desktop.removeEventListener("change", boot);
+      reduce.removeEventListener("change", boot);
+      dispose?.();
+    };
+  }, []);
+
   return (
     <div ref={stageRef} className="home-stage home-stage-showroom min-h-0 lg:min-h-screen">
       <ScrollProgress />
