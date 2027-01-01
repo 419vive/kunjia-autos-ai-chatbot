@@ -61,4 +61,29 @@ describe("openStockLineCue", () => {
     expect(classes.has("is-line-cue")).toBe(false);
     scope.window = original;
   });
+
+  it("does not open the bubble when reduced motion or the desktop gate blocks it", () => {
+    const classes = new Set<string>();
+    const card = {
+      classList: {
+        add: (name: string) => classes.add(name),
+        remove: (name: string) => classes.delete(name),
+      },
+    } as unknown as HTMLElement;
+    const scope = globalThis as typeof globalThis & { window?: { matchMedia: (query: string) => { matches: boolean } } };
+    const original = scope.window;
+
+    scope.window = {
+      matchMedia: (query: string) => ({ matches: query.includes("prefers-reduced-motion") || query.includes("min-width: 1024px") }),
+    };
+    openStockLineCue(card);
+    expect(classes.has("is-line-cue")).toBe(false);
+
+    scope.window = {
+      matchMedia: () => ({ matches: false }),
+    };
+    openStockLineCue(card);
+    expect(classes.has("is-line-cue")).toBe(false);
+    scope.window = original;
+  });
 });

@@ -207,8 +207,8 @@ export default function ServiceAreaPage() {
             </div>
           ) : (
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {vehicles.map((v, index) => (
-                <VehicleListCard key={v.id} vehicle={v} priority={index === 0} />
+              {vehicles.map((v) => (
+                <VehicleListCard key={v.id} vehicle={v} />
               ))}
             </div>
           )}
