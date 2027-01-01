@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Remove the homepage car assembly
+
+**Context:** The owner asked to remove the 3D assembly section. The homepage should go from the hero to the stock list.
+
+**Decision:** Remove the assembly section, autoplay, scene, fallback images, sedan model, HDRI, related CSS and tests, and the unused three.js dependency. Do not add the later night-drive hero in this change.
+
+**Why:** The assembly sat between the hero and the in-stock cars. Removing it leaves that path direct.
+
+**Outcome:** Homepage order is hero, welcome and featured blocks, then the stock list. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Design rules document
 
 **Context:** Future pages, built by people or agents, needed one design-rules file taken from the live CSS and components.

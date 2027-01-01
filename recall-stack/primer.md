@@ -1,15 +1,16 @@
 # Primer
 
-**Active project:** Design rules document on `cursor/design-rules-doc-e82a`. Draft PR only. Do not merge or deploy unless the owner asks.
+**Active project:** Remove the homepage 3D car assembly on `cursor/remove-car-assembly-9bf6`. Do not merge or deploy until the owner asks.
 
 **Done this session:**
-- Added `kun-auto-chatbot/DESIGN.md` from live tokens, CSS, cards, motion, booking picker, and `SHOP_NAP`.
-- Pointed `docs/DESIGN.md`, `AGENTS.md` (repo root and app), root `CLAUDE.md`, `client/CLAUDE.md`, and `server/CLAUDE.md` at that file.
-- Recorded current inconsistencies instead of silently choosing a side.
+- Removed the assembly section, autoplay, Three.js scene, fallback images, `family-sedan.glb`, studio HDRI, related CSS and tests, and the unused `three` dependency.
+- Homepage order is hero, then `WelcomeBack` and `FeaturedAccordion`, then `#stock`, then the booking picker and the rest.
+- Branch includes latest `main`: `/kaohsiung-used-cars`, the LINE visit booking picker, and `kun-auto-chatbot/DESIGN.md`.
+- A Kaohsiung night-drive hero video is deferred to a later PR.
 
-**Next step:** Owner reviews the draft design-rules PR. Do not merge or deploy unless asked.
+**Next step:** Owner reviews the removal PR. Do not merge or deploy unless asked.
 
-**Blockers:** NAP is unconfirmed across platforms. Full `npm test` still has pre-existing failures (LINE secrets, some DB/intent tests).
+**Blockers:** NAP is unconfirmed across platforms (site/union 0936-812-818, carbesold 0956-607-498, 8891 0938-056-367; hours also differ). Full `npm test` still has pre-existing failures (LINE secrets, some DB/intent tests). Local preview `vehicle.list` may return 0 cars.
 
 **Key knowledge:**
 - Canonical design rules: `kun-auto-chatbot/DESIGN.md`. Tokens: `kun-auto-chatbot/client/src/index.css`.
@@ -17,3 +18,4 @@
 - Production URL stays `https://claude-code-remote-production.up.railway.app`. Do not add a custom domain.
 - LINE green is reserved for LINE elements. Warm-paper tokens stay in `index.css`. Homepage gold accent is `#FFC233`.
 - Motion stays off when `html[data-motion=off]`, reduced motion, `hardwareConcurrency<=4`, or saveData.
+- Landing copy: `kun-auto-chatbot/shared/kaohsiungUsedCars.ts`.
