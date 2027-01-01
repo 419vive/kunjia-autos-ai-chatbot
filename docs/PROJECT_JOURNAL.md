@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — LINE visit booking picker
+
+**Context:** The shop asked for a 「預約看車」 picker on each unsold car page and on the homepage between the stock list and the contact block. There is no booking backend. The visitor picks a Taipei day and 30-minute slot, then opens LINE @825oftez with a prefilled message.
+
+**Decision:** Days and slots are computed with `Intl.DateTimeFormat` in `Asia/Taipei`. Today hides slots earlier than now + 1 hour, including leftover seconds; if none remain, today is disabled with 「今天已滿，選明天」. The selected day is stored as a Taipei calendar date so a page left open past midnight keeps the same date. The LINE URL uses the official oaMessage form `https://line.me/R/oaMessage/%40825oftez/?{urlencoded message}`. A `?text=` query is wrong: LINE treats that as the draft text `text=...`. Fallback chat URL is `https://line.me/R/ti/p/%40825oftez`. The picker JS and CSS load only when the reserved block enters the viewport. GA4 `booking_line_click` fires when `window.gtag` exists. Picker hours, phone, and LINE id read `SHOP_NAP`.
+
+**Why:** Older phone visitors need large day tiles and time buttons, and the owner confirms the time in LINE. Instant confirmation is not promised.
+
+**Outcome:** Merged latest main at `6bace69`, including PRs #147–#155. Picker hours and phone now read `SHOP_NAP`. Main entry JS is +765 B gzip versus that main. Typecheck, build, and smoke passed. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Kaohsiung used-car citation page
 
 **Context:** AI assistants answering 高雄二手車行 / 高雄二手車 / 高雄中古車 were not citing 崑家汽車. The live homepage title and H1 did not state those queries plainly, and there was no dedicated quotable landing page.
