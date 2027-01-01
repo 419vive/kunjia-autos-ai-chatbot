@@ -78,35 +78,37 @@ export default function PublicPageShell({
 }: PublicPageShellProps) {
   return (
     <div className="public-stage min-h-screen">
-      <PublicMasthead />
-      {crumbs && crumbs.length > 0 && (
-        <div className="border-b border-border">
-          <div className="container py-2">
-            <nav className="flex flex-wrap items-center gap-1 text-xs text-muted-foreground" aria-label="breadcrumb">
-              {crumbs.map((crumb, index) => (
-                <span key={`${crumb.label}-${index}`} className="flex items-center gap-1">
-                  {index > 0 && <ChevronRight className="h-3 w-3" aria-hidden="true" />}
-                  {crumb.href ? (
-                    <a href={crumb.href} className="hover:text-foreground transition-colors">{crumb.label}</a>
-                  ) : (
-                    <span className="text-foreground">{crumb.label}</span>
-                  )}
-                </span>
-              ))}
-            </nav>
+      <div className="stage-cover">
+        <PublicMasthead />
+        {crumbs && crumbs.length > 0 && (
+          <div className="border-b border-border">
+            <div className="container py-2">
+              <nav className="flex flex-wrap items-center gap-1 text-xs text-muted-foreground" aria-label="breadcrumb">
+                {crumbs.map((crumb, index) => (
+                  <span key={`${crumb.label}-${index}`} className="flex items-center gap-1">
+                    {index > 0 && <ChevronRight className="h-3 w-3" aria-hidden="true" />}
+                    {crumb.href ? (
+                      <a href={crumb.href} className="hover:text-foreground transition-colors">{crumb.label}</a>
+                    ) : (
+                      <span className="text-foreground">{crumb.label}</span>
+                    )}
+                  </span>
+                ))}
+              </nav>
+            </div>
           </div>
-        </div>
-      )}
-      {!hideIntro && (
-        <div className="page-intro">
-          <div className="container py-8 md:py-12">
-            {kicker && <p className="page-kicker">{kicker}</p>}
-            <h1 className="page-title font-display">{title}</h1>
-            {description && <p className="page-lead">{description}</p>}
+        )}
+        {!hideIntro && (
+          <div className="page-intro">
+            <div className="container py-8 md:py-12">
+              {kicker && <p className="page-kicker">{kicker}</p>}
+              <h1 className="page-title font-display">{title}</h1>
+              {description && <p className="page-lead">{description}</p>}
+            </div>
           </div>
-        </div>
-      )}
-      {children}
+        )}
+        {children}
+      </div>
       <SeoFooter />
       {bookingBar && <StickyBookingBar vehicleId={vehicleId} vehicleName={vehicleName} />}
     </div>
