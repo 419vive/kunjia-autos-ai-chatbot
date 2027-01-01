@@ -223,6 +223,10 @@ describe("injectSeoTags", () => {
     expect(result.html).toContain("看高雄在售認證車");
     expect(result.html).toContain("每日 09:30–20:00");
     expect(result.html).toContain("@825oftez");
+    expect(result.html).toContain("汽車鑑定費用");
+    expect(result.html).toContain("第三方鑑定費用");
+    expect(result.html).toContain("goo認證費用");
+    expect(result.html).toContain("本文沒有寫 Goo 鑑定的固定價錢");
     expect(result.html).toContain("看完費用，下一步");
     expect(result.html).toContain('href="/car-valuation"');
     expect(result.html).toContain('href="/loan-calculator"');
@@ -287,5 +291,41 @@ describe("injectSeoTags", () => {
     expect(result.html).toContain("12～60 期");
     expect(result.html).toContain("可貸期數");
     expect(result.html).toContain("2019 年");
+    expect(result.html).toContain("2019年二手車 27萬 可以貸幾期");
+    expect(result.html).toContain("本頁常見試算是 12～60 期");
+    expect(result.html).toContain('href="/loan-inquiry"');
+  });
+
+  it("answers the southern dealer GSC question on the homepage FAQ schema", async () => {
+    const result = await injectSeoTags(BASE_HTML, "/");
+    expect(result.statusCode).toBe(200);
+    expect(result.html).toContain('"@type":"FAQPage"');
+    expect(result.html).toContain("南部二手車行推薦");
+    expect(result.html).toContain("高雄市三民區大順二路269號");
+    expect(result.html).toContain("每日 09:30–20:00");
+    expect(result.html).toContain("@825oftez");
+    expect(result.html.match(/"@type":"FAQPage"/g)?.length ?? 0).toBe(1);
+    const faq = [...result.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]))
+      .find((block) => block["@type"] === "FAQPage");
+    expect(faq.mainEntity.some((item: { name: string }) => item.name === "南部二手車行推薦")).toBe(true);
+  });
+
+  it("emits parseable FAQPage JSON-LD on the three GSC answer pages", async () => {
+    const expected: Record<string, string> = {
+      "/": "南部二手車行推薦",
+      "/loan-calculator": "2019年二手車 27萬 可以貸幾期",
+      "/blog/used-car-inspection-cost": "汽車鑑定費用",
+    };
+    for (const path of ["/", "/loan-calculator", "/blog/used-car-inspection-cost"]) {
+      const result = await injectSeoTags(BASE_HTML, path);
+      const blocks = [...result.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+      expect(blocks.length, path).toBeGreaterThan(0);
+      const parsed = blocks.map((match) => JSON.parse(match[1]));
+      const faq = parsed.find((block) => block["@type"] === "FAQPage");
+      expect(faq, path).toBeTruthy();
+      expect(Array.isArray(faq.mainEntity), path).toBe(true);
+      expect(faq.mainEntity.some((item: { name: string }) => item.name === expected[path]), path).toBe(true);
+    }
   });
 });

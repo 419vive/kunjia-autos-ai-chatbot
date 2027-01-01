@@ -16,13 +16,33 @@
 
 ## 2027-01-01 — Homepage night-drive hero
 
-**Context:** The owner asked for a Kaohsiung night-drive homepage hero, then a desktop scene change into `#stock` when the scroll-scrubbed video ends. Main is `912d902` after the assembly removal, design rules, and mobile scroll effects.
+**Context:** The owner asked for a Kaohsiung night-drive homepage hero, then a desktop scene change into `#stock` when the scroll-scrubbed video ends. Main later moved to `059725a` with the GSC long-question answers.
 
-**Decision:** Put `DriveHero` at the top of the homepage. Desktop fine-pointer visitors with motion scrub `/hero/hero-drive.webm` (mp4 fallback) over a 150vh sticky section. Phones, coarse pointers, reduced motion, and Save-Data keep a still image and never download the video. Overlay copy comes from `SHOP_NAP`. Near the end of the scrub the last frame scales, then fades as the sticky pin releases, and the `#stock` heading plus the first row of cards rise with scroll. Transform and opacity only, rAF-throttled, no scroll-jacking. Reduced motion skips the transition. The scrub code stays in a lazy chunk.
+**Decision:** Put `DriveHero` at the top of the homepage. Desktop fine-pointer visitors with motion scrub `/hero/hero-drive.webm` (mp4 fallback) over a 150vh sticky section. Phones, coarse pointers, reduced motion, and Save-Data keep a still image and never download the video. Overlay copy comes from `SHOP_NAP`. Near the end of the scrub the last frame scales, then fades as the sticky pin releases, and the `#stock` heading plus the first row of cards rise with scroll. Transform and opacity only, rAF-throttled, no scroll-jacking. Reduced motion skips the transition. The scrub code stays in a lazy chunk. After main moved, merge `059725a` and keep the southern-dealer answer after the walk-in showroom.
 
-**Why:** The night drive is the new first scene. The stock list is the destination of 「看在售車輛」. Walk-in, welcome, featured, and filters still sit between the hero and `#stock`, so the stock rise runs when that list enters the viewport.
+**Why:** The night drive is the new first scene. The stock list is the destination of 「看在售車輛」. Walk-in, the GSC answer, welcome, featured, and filters still sit between the hero and `#stock`, so the stock rise runs when that list enters the viewport.
 
-**Outcome:** Typecheck, hero/SEO/mobileFx tests, production build, and Playwright smoke passed. Main entry JS is +966 B gzip versus `912d902`. Lighthouse mobile performance 44 → 52, LCP 16313 → 15826 ms, CLS 0.0006, TBT 535 → 243. Draft PR. Not merged or deployed.
+**Outcome:** Typecheck, hero/SEO/mobileFx tests, production build, and Playwright smoke passed. After merging `059725a`, main entry JS is +936 B gzip versus that main. Earlier Lighthouse versus `912d902`: mobile performance 44 → 52, LCP 16313 → 15826 ms, CLS 0.0006, TBT 535 → 243. Draft PR. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Merge assembly removal and mobile effects into GSC answers
+
+**Context:** After PR #141 absorbed main `6f91cdf`, main moved again. #156 removed the homepage 3D assembly. #151 added mobile homepage scroll effects.
+
+**Decision:** Merge latest main into `cursor/gsc-long-question-answers-8748`. Keep main's homepage: no assembly, plus the mobile CTA band, booking picker, Kaohsiung page, `SHOP_NAP`, and `DESIGN.md`. Keep the GSC answers. The southern-dealer block now sits after the walk-in showroom, before welcome and featured stock. Homepage AEO keeps the question in the FAQ list and does not repeat it as a second standalone heading. Not merged.
+
+**Outcome:** Typecheck, build, and smoke passed. Main entry JS is +364 B gzip versus main `912d902`.
+
+---
+
+## 2027-01-01 — Merge main into GSC long-question answers
+
+**Context:** PR #141 was approved, then conflicted with main after PRs #145–#157 (card grid, booking picker, Kaohsiung GEO page, `SHOP_NAP`, `DESIGN.md`).
+
+**Decision:** Merged latest main into `cursor/gsc-long-question-answers-8748`. Kept main's homepage assembly, booking picker, Kaohsiung page, and design rules. Kept the three GSC answer blocks, FAQs, and FAQPage JSON-LD. Homepage answer now sits after the assembly section so the hero-to-assembly order from main stays. Store name, address, hours, and phone in the southern-dealer answer read `SHOP_NAP`. Founding year, years in business, and third-party certification stay because the owner's father confirmed those existing claims. Homepage copy lives in `shared/southernDealerSeo.ts` so the main entry does not pull inspection and loan FAQ text.
+
+**Outcome:** Typecheck, build, and smoke passed. Main entry JS is +320 B gzip versus main `6f91cdf`. Not merged.
 
 ---
 
@@ -293,6 +313,14 @@
 **Decision:** Ported `option-1.css` into `kun-auto-chatbot/client/src/home-premium.css`. Inline SVG paper grain is clipped to the dark green entrance facade walls, and a 48px band sits at the top of `#featured`. Shopboard stays above the grain. No new image files, no animation, no glow. Not merged or deployed.
 
 **Outcome:** Typecheck, build, and smoke passed locally. Hero contrast stays WCAG AA. Walk-in photo clearance from PR #139 still holds at 390x560 and 390x844.
+
+---
+
+## 2026-12-31 — GSC long-question answers on ranking pages
+
+**Context:** Search Console (Sep–Dec 2026) showed high-impression, near-zero-click queries: `2019年二手車 27萬 可以貸幾期` on `/loan-calculator`; `汽車鑑定費用`, `第三方鑑定費用`, and `goo認證費用` on `/blog/used-car-inspection-cost`; `南部二手車行推薦` on `/`.
+
+**Decision:** Each ranking page now has a short Traditional Chinese answer near the top, the same question in the existing FAQ, and FAQPage JSON-LD. Loan copy uses only calculator/loan-page terms (12～60 期, 車齡/車價/信用, 銀行審核). Inspection copy uses only prices already in that article; Goo has no fixed price in the repo, so the answer says so. Homepage copy states who 崑家 is, address, hours, LINE, and what buyers can check, without claiming to be the best. Not merged or deployed.
 
 ---
 

@@ -1014,6 +1014,25 @@ html.js-reveal .home-stage .stock-card.is-in {
   color: var(--foreground);
 }
 
+.home-stage .gsc-answer {
+  padding: 2rem 0 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.home-stage .gsc-answer h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+  line-height: 1.35;
+}
+
+.home-stage .gsc-answer p {
+  margin: 0;
+  max-width: 40rem;
+  color: var(--muted-foreground);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
 .home-stage .shop-sign {
   background: var(--card);
   color: var(--foreground);
