@@ -63,6 +63,48 @@ export function glideStop(progress: number, count: number, hold = PHONE_GLIDE_HO
   return { from, to: from + 1, t: clamp01(t) };
 }
 
+export function cardVisibleEnough(card: GlideRect, viewH: number, minRatio = 0.28): boolean {
+  const visible = Math.min(card.bottom, viewH) - Math.max(card.top, 0);
+  if (visible <= 0) return false;
+  return visible >= Math.min(card.height, viewH) * minRatio;
+}
+
+/** Pick the in-stock card under the focus line. Hide when that car is offscreen or a sold gap is in view. */
+export function glideStopForCards(cards: GlideRect[], viewH: number, focusRatio = 0.42): GlideStop | null {
+  if (cards.length === 0 || viewH <= 0) return null;
+  const focus = viewH * focusRatio;
+
+  for (let i = 0; i < cards.length; i++) {
+    const card = cards[i]!;
+    if (focus >= card.top && focus <= card.bottom) {
+      if (!cardVisibleEnough(card, viewH)) return null;
+      return { from: i, to: i, t: 0 };
+    }
+  }
+
+  for (let i = 0; i < cards.length - 1; i++) {
+    const from = cards[i]!;
+    const to = cards[i + 1]!;
+    if (focus <= from.bottom || focus >= to.top) continue;
+    const gap = to.top - from.bottom;
+    const adjacent = gap <= Math.max(48, from.height * 0.28);
+    if (!adjacent) return null;
+    if (from.bottom < 0 || to.top > viewH) return null;
+    return { from: i, to: i + 1, t: clamp01((focus - from.bottom) / Math.max(gap, 1)) };
+  }
+
+  const first = cards[0]!;
+  if (focus < first.top && cardVisibleEnough(first, viewH, 0.3)) {
+    return { from: 0, to: 0, t: 0 };
+  }
+  const lastIndex = cards.length - 1;
+  const last = cards[lastIndex]!;
+  if (focus > last.bottom && cardVisibleEnough(last, viewH, 0.3)) {
+    return { from: lastIndex, to: lastIndex, t: 0 };
+  }
+  return null;
+}
+
 export function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
 }

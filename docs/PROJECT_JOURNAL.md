@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Hide the stock phone when its car is offscreen
+
+**Context:** Review on PR #150 noted that scroll progress was mapped across the whole grid onto only the in-stock cards. After a car scrolled away, placement clamped the phone into the viewport, so a clickable inquiry could float over a different listing.
+
+**Decision:** Choose the stop from each in-stock card's own position under the focus line. Hide the phone when that card is offscreen, when the focus line is over a sold gap, or when the phone no longer overlaps the active card.
+
+**Why:** The phone must stay tied to the car the visitor can see.
+
+**Outcome:** Helper tests cover the offscreen and sold-gap cases. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Desktop stock phone LINE glide
 
 **Context:** Owner shared a scroll reel of a phone moving over a card grid, with the phone screen showing the card underneath. The homepage in-stock list needed that idea without a photoreal hand, fake chat, or extra mobile cost.

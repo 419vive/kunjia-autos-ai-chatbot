@@ -7,6 +7,7 @@
 - Phone screen shows the exact homepage 「LINE 詢問這台」 prefill for the current in-stock car.
 - Caption 「按一下，就用 LINE 問這台」. Clicking the phone opens the same LINE URL as that card.
 - Skips sold/reserved cards. Avoids covering prices, photo key areas, and LINE/detail buttons.
+- Hides the phone when the selected in-stock card is offscreen or the focus line is over a sold gap.
 - Keyboard tab order stays on the card buttons (`tabindex=-1` on the phone).
 - Phones, touch, reduced motion, and `data-motion=off` render nothing extra. Chunk is dynamic-imported.
 

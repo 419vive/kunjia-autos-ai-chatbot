@@ -5,12 +5,13 @@ import {
   PHONE_CAPTION_H,
   PHONE_FRAME_H,
   PHONE_FRAME_W,
-  glideStop,
+  cardVisibleEnough,
+  glideStopForCards,
   isInStockStatus,
   lerp,
   phoneGlideAllowed,
   placePhoneOverCard,
-  sectionScrollProgress,
+  rectsOverlap,
   type GlideRect,
 } from "@/lib/phoneGlide";
 
@@ -109,15 +110,20 @@ function paint(root: HTMLElement) {
     return;
   }
 
-  const progress = sectionScrollProgress(
-    window.scrollY,
-    gridBox.top + window.scrollY,
-    gridBox.height,
-    window.innerHeight,
-  );
-  const stop = glideStop(progress, cards.length);
+  const cardRects = cards.map((card) => asRect(card)!);
+  const stop = glideStopForCards(cardRects, window.innerHeight);
+  if (!stop) {
+    hide(root);
+    return;
+  }
   const from = cards[stop.from]!;
   const to = cards[stop.to]!;
+  const activePreview = stop.t < 0.5 ? from : to;
+  const activeRect = asRect(activePreview)!;
+  if (!cardVisibleEnough(activeRect, window.innerHeight)) {
+    hide(root);
+    return;
+  }
   const fromPlace = placePhoneOverCard({
     card: asRect(from)!,
     photo: asRect(from.querySelector(".photo-frame")),
@@ -138,6 +144,20 @@ function paint(root: HTMLElement) {
   });
   const x = lerp(fromPlace.x, toPlace.x, stop.t);
   const y = lerp(fromPlace.y, toPlace.y, stop.t);
+  const phoneBox = {
+    left: x,
+    top: y,
+    right: x + 188,
+    bottom: y + PHONE_FRAME_H + PHONE_CAPTION_H,
+    width: 188,
+    height: PHONE_FRAME_H + PHONE_CAPTION_H,
+  };
+  const fromRect = asRect(from)!;
+  const toRect = asRect(to)!;
+  if (!rectsOverlap(phoneBox, fromRect) && !rectsOverlap(phoneBox, toRect)) {
+    hide(root);
+    return;
+  }
   const active = stop.t < 0.5 ? from : to;
   const inquiry = lineFromCard(active);
   if (!inquiry) {

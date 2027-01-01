@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  cardVisibleEnough,
   glideStop,
+  glideStopForCards,
   isInStockStatus,
   phoneGlideAllowed,
   photoKeyRect,
@@ -47,6 +49,44 @@ describe("sectionScrollProgress", () => {
     const mid = sectionScrollProgress(1400, 800, 2000, 900);
     expect(mid).toBeGreaterThan(0.2);
     expect(mid).toBeLessThan(0.8);
+  });
+});
+
+describe("glideStopForCards", () => {
+  const viewH = 900;
+  const card = (top: number, height = 280) => ({
+    left: 80,
+    top,
+    right: 900,
+    bottom: top + height,
+    width: 820,
+    height,
+  });
+
+  it("holds on the in-stock card under the focus line", () => {
+    const cards = [card(40), card(340), card(640)];
+    expect(glideStopForCards(cards, viewH)).toEqual({ from: 1, to: 1, t: 0 });
+  });
+
+  it("hides when the card that progress would select has scrolled offscreen", () => {
+    const offscreen = card(-400);
+    expect(cardVisibleEnough(offscreen, viewH)).toBe(false);
+    expect(glideStopForCards([offscreen, card(40)], viewH)).toEqual({ from: 1, to: 1, t: 0 });
+    expect(glideStopForCards([offscreen], viewH)).toBeNull();
+  });
+
+  it("hides while the focus line is over a sold gap between in-stock cards", () => {
+    const cards = [card(-20, 200), card(620, 200)];
+    expect(glideStopForCards(cards, viewH)).toBeNull();
+  });
+
+  it("travels across a small gap between neighboring in-stock cards", () => {
+    const cards = [card(40, 320), card(400, 320)];
+    const stop = glideStopForCards(cards, viewH);
+    expect(stop?.from).toBe(0);
+    expect(stop?.to).toBe(1);
+    expect(stop?.t).toBeGreaterThan(0);
+    expect(stop?.t).toBeLessThan(1);
   });
 });
 
