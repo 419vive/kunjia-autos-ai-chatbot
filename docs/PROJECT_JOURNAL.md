@@ -26,6 +26,30 @@
 
 ---
 
+## 2027-01-01 — Carousel review fixes
+
+**Context:** Review of the newest-stock carousel found hover peeling the cover, card positions measured against the wrong ancestor, arrow keys firing twice, and desktop cards shrinking because percentage padding reduced the flex basis.
+
+**Decision:** Peel only while a pointer is pressed. Make the track the cards' offset parent and size cards from the track width, with side margins so the first card can sit in the center. Handle arrow keys once on the track. Keep rapid next/prev clicks on a pending index. Guard sessionStorage access, dispose resize listeners, remount when the featured car ids change, and hide dead desktop arrows if the lazy chunk fails. Homepage carousel buttons and 「直接看車」 use 48px. The cover monogram stays bronze `#8A682E`, as specified.
+
+**Why:** A hover must not uncover the car, and the caption must name the card that is actually in the center.
+
+**Outcome:** Desktop now opens on the newest car at 418px wide. Arrow keys move one car. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Newest-stock carousel and car-cover reveal
+
+**Context:** The homepage 「庫存裡最新的 N 台」 block needed a swipe carousel of the real cars, plus a cloth cover on the newest arrival that the visitor pulls aside. No holiday wrapping, snow, or ribbons.
+
+**Decision:** Replaced the featured accordion with a native `scroll-snap` row. Phones swipe with CSS only. Desktop adds drag-to-scroll and 上一台／下一台. The centered card scales to 1.0 (neighbors 0.94). Desktop `desktopEffects` adds ±4deg rotateY. A caption under the row updates with `aria-live=polite`. The newest card is marked 新到車 and, when motion is on, gets a charcoal fabric cover. Horizontal drag on the cover peels it; drag elsewhere scrolls the row. Past 35% the cover finishes in 400ms; otherwise it snaps back. 「直接看車」 uncovers at once. Revealed cars stay uncovered in sessionStorage. Cover and carousel enhancement load by dynamic import when `#featured` is near the viewport. Motion off, reduced motion, low-end devices, saveData, or failed JS show the cars uncovered. Also kept a closed mobile nav drawer off-screen under reduced motion, because the old reduce rule forced that panel visible.
+
+**Why:** Elderly phone users need a visible 「直接看車」 escape, vertical scroll must keep working, and the listing photo still loads under the cover.
+
+**Outcome:** Main entry JS +465 B gzip versus this machine's main build. Lighthouse mobile medians stayed inside the budget. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Desktop stock hover index
 
 **Context:** A Charles Liu hover-index reel asked the stock list to fill charcoal on hover and let that car's listing photo follow the cursor. This folds into the earlier hover reveal, which had been skipped because the stock UI was photo cards.
