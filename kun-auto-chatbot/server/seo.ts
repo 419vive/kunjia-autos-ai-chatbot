@@ -1498,14 +1498,10 @@ export async function injectSeoTags(html: string, url: string): Promise<SeoInjec
     try {
       const vehicle = await db.getVehicleById(vehicleId);
       const photo = vehicle ? parseFirstPhoto(vehicle.photoUrls) : "";
-      const heroPreload = /<link rel="preload" href="https:\/\/files\.manuscdn\.com\/[^"]+" as="image" fetchpriority="high" \/>/;
+      result = result.replace(/<link\s+rel="preload"[^>]*as="image"[^>]*>/gi, "");
       if (photo) {
         const vehiclePreload = `<link rel="preconnect" href="https://photo.8891.com.tw" crossorigin />\n    <link rel="preload" href="${escAttr(photo)}" as="image" fetchpriority="high" />`;
-        result = heroPreload.test(result)
-          ? result.replace(heroPreload, vehiclePreload)
-          : result.replace("</head>", `    ${vehiclePreload}\n</head>`);
-      } else {
-        result = result.replace(heroPreload, "");
+        result = result.replace("</head>", `    ${vehiclePreload}\n</head>`);
       }
     } catch (err) {
       logger.error("SEO", "Failed to preload vehicle photo:", err);

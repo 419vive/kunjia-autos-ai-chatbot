@@ -353,7 +353,7 @@ export default function VehicleLanding() {
               return (
                 <a key={v.id} href={`/vehicle/${v.id}`} className="related-row">
                   <div className="h-14 w-20 shrink-0 overflow-hidden bg-muted">
-                    {vPhoto ? <img src={vPhoto} alt={`${v.brand} ${v.model}`} className="h-full w-full object-cover" /> : <Car className="m-auto h-6 w-6 text-muted-foreground/40" />}
+                    {vPhoto ? <img src={vPhoto} alt={`${v.brand} ${v.model}`} className="h-full w-full object-cover" width={80} height={56} loading="lazy" decoding="async" /> : <Car className="m-auto h-6 w-6 text-muted-foreground/40" />}
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-display">{v.brand} {v.model}</p>

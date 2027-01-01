@@ -37,6 +37,7 @@ export default function VehiclePhotoGallery({
   const current = wrapPhotoIndex(index, total);
   const [prevIndex, setPrevIndex] = useState(current);
   const [entered, setEntered] = useState(false);
+  const [heroReady, setHeroReady] = useState(false);
   const [thumbsReady, setThumbsReady] = useState(false);
   const [paused, setPaused] = useState(false);
   const [desktop, setDesktop] = useState(false);
@@ -75,12 +76,23 @@ export default function VehiclePhotoGallery({
   }, []);
 
   useEffect(() => {
-    if (total < 2) return;
+    if (!heroReady) return;
+    const reveal = () => setThumbsReady(true);
+    const idle = window.requestIdleCallback?.(reveal, { timeout: 1200 });
+    const fallback = idle == null ? window.setTimeout(reveal, 1) : 0;
+    return () => {
+      if (idle != null) window.cancelIdleCallback?.(idle);
+      if (fallback) window.clearTimeout(fallback);
+    };
+  }, [heroReady]);
+
+  useEffect(() => {
+    if (total < 2 || !heroReady) return;
     const next = photos[wrapPhotoIndex(current + 1, total)];
     if (!next) return;
     const preload = new Image();
     preload.src = next;
-  }, [current, photos, total]);
+  }, [current, heroReady, photos, total]);
 
   useEffect(() => {
     if (!canGalleryAutoAdvance({ photoCount: total, desktop, reducedMotion, paused })) return;
@@ -155,11 +167,11 @@ export default function VehiclePhotoGallery({
               className={`vpg-slide is-active${entered && !reducedMotion ? " is-entering" : ""}`}
               width={1200}
               height={900}
-              decoding={current === 0 ? "sync" : "async"}
+              decoding="async"
               loading={current === 0 ? "eager" : "lazy"}
               fetchPriority={current === 0 ? "high" : "auto"}
-              onLoad={() => setThumbsReady(true)}
-              onError={() => setThumbsReady(true)}
+              onLoad={() => setHeroReady(true)}
+              onError={() => setHeroReady(true)}
             />
           </>
         ) : (
