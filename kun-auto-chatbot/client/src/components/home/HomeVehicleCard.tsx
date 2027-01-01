@@ -3,16 +3,13 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Car, ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ProgressiveImage } from "@/components/ProgressiveImage";
+import { StockLineCue } from "@/components/StockLineCue";
 import { useListingCover } from "@/lib/useListingCover";
 import WishlistButton from "@/components/WishlistButton";
 import { useHomeReveal } from "@/components/home/useHomeReveal";
-import { homeLineInquiryUrl, homePriceOf } from "@/lib/homeLineInquiry";
-
-function specValue(value: string | number | null | undefined, fallback = "未提供"): string {
-  if (value == null) return fallback;
-  const text = String(value).trim();
-  return text || fallback;
-}
+import { homeLineInquiryText, homeLineInquiryUrl, homePriceOf } from "@/lib/homeLineInquiry";
+import { closeStockLineCue, closeStockLineCueOnBlur, openStockLineCue } from "@/lib/stockLineCue";
+import { stockSpecLine } from "@/lib/stockSpecLine";
 
 export default function HomeVehicleCard({
   vehicle,
@@ -20,12 +17,14 @@ export default function HomeVehicleCard({
   isComparing,
   onToggleCompare,
   onOpenGallery,
+  priority = false,
 }: {
   vehicle: any;
   index?: number;
   isComparing: boolean;
   onToggleCompare: () => void;
   onOpenGallery?: (photos: string[], index: number, alt: string) => void;
+  priority?: boolean;
 }) {
   const revealRef = useHomeReveal<HTMLDivElement>();
   const photos = useMemo(() => {
@@ -82,10 +81,24 @@ export default function HomeVehicleCard({
     setTouchEnd(null);
   };
 
+  const lineMessage = homeLineInquiryText(vehicle);
   const lineHref = homeLineInquiryUrl(vehicle);
+  const available = vehicle.status === "available" || vehicle.status == null;
 
   return (
-    <Card ref={revealRef} data-flip-id={String(vehicle.id)} data-stock-status={vehicle.status ?? "available"} data-hover-photo={photos[currentPhoto] || photos[0] || ""} className="stock-card group overflow-hidden py-0 gap-0" data-effect="tilt" style={{ ["--i" as string]: index }}>
+    <Card
+      ref={revealRef}
+      data-flip-id={String(vehicle.id)}
+      data-stock-status={vehicle.status ?? "available"}
+      data-hover-photo={photos[currentPhoto] || photos[0] || ""}
+      data-effect="tilt"
+      className="stock-card group py-0 gap-0"
+      style={{ ["--i" as string]: index }}
+      onPointerEnter={(event) => { if (available) openStockLineCue(event.currentTarget); }}
+      onPointerLeave={(event) => closeStockLineCue(event.currentTarget)}
+      onFocus={(event) => { if (available) openStockLineCue(event.currentTarget); }}
+      onBlur={(event) => closeStockLineCueOnBlur(event.currentTarget, event.relatedTarget)}
+    >
       <div className="card-lift">
         <div
           className="photo-frame relative aspect-[4/3] overflow-hidden bg-muted"
@@ -101,6 +114,7 @@ export default function HomeVehicleCard({
                 containerClassName="h-full w-full"
                 className="card-photo"
                 aspectRatio="4/3"
+                priority={priority && currentPhoto === 0}
                 reveal={manualPhoto != null || cover.settled}
                 onLoad={manualPhoto == null ? cover.onLoad : undefined}
               />
@@ -108,14 +122,14 @@ export default function HomeVehicleCard({
                 <>
                   <button
                     onClick={goPrev}
-                    className="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center bg-black/55 text-white"
+                    className="absolute left-2 top-1/2 z-[2] flex h-11 w-11 -translate-y-1/2 items-center justify-center bg-black/55 text-white"
                     aria-label="上一張"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
                   <button
                     onClick={goNext}
-                    className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center bg-black/55 text-white"
+                    className="absolute right-2 top-1/2 z-[2] flex h-11 w-11 -translate-y-1/2 items-center justify-center bg-black/55 text-white"
                     aria-label="下一張"
                   >
                     <ChevronRight className="h-5 w-5" />
@@ -129,12 +143,12 @@ export default function HomeVehicleCard({
             </div>
           )}
           {vehicle.status !== "available" && (
-            <Badge className="absolute top-3 left-3 bg-foreground text-background text-xs">
+            <Badge className="absolute top-3 left-3 z-[2] bg-foreground text-background text-xs">
               {vehicle.status === "reserved" ? "已預訂" : "已售出"}
             </Badge>
           )}
-          <div className="absolute top-3 right-3 flex items-center gap-2">
-            {vehicle.status === "available" && (
+          <div className="absolute top-3 right-3 z-[2] flex items-center gap-2">
+            {available && (
               <WishlistButton
                 vehicle={{
                   id: vehicle.id,
@@ -156,6 +170,7 @@ export default function HomeVehicleCard({
               </button>
             )}
           </div>
+          {available && <StockLineCue href={lineHref} message={lineMessage} />}
         </div>
         <CardContent className="space-y-3 p-4 md:p-5">
           <div className="min-w-0">
@@ -167,33 +182,7 @@ export default function HomeVehicleCard({
               {homePriceOf(vehicle)}
             </p>
           </div>
-          <dl className="spec-rows">
-            <div>
-              <dt>年式</dt>
-              <dd>{vehicle.modelYear ? `${vehicle.modelYear}年` : "未提供"}</dd>
-            </div>
-            <div>
-              <dt>里程</dt>
-              <dd>{specValue(vehicle.mileage)}</dd>
-            </div>
-            <div>
-              <dt>外裝</dt>
-              <dd>{specValue(vehicle.color)}</dd>
-            </div>
-            {(vehicle.displacement || vehicle.engineDisplacement) && (
-              <div>
-                <dt>排氣量</dt>
-                <dd>{specValue(vehicle.displacement || vehicle.engineDisplacement)}</dd>
-              </div>
-            )}
-          </dl>
-          <button
-            type="button"
-            onClick={(e) => { e.stopPropagation(); onToggleCompare(); }}
-            className={`text-sm font-medium ${isComparing ? "text-gold" : "text-muted-foreground"}`}
-          >
-            {isComparing ? "已加入比較" : "加入比較"}
-          </button>
+          <p className="stock-specs tabular-nums">{stockSpecLine(vehicle)}</p>
           <div className="stock-actions">
             <a
               href={lineHref}
@@ -204,13 +193,22 @@ export default function HomeVehicleCard({
             >
               LINE 詢問這台
             </a>
-            <a
-              href={`/vehicle/${vehicle.id}`}
-              onClick={(e) => e.stopPropagation()}
-              className="btn-detail"
-            >
-              看詳細
-            </a>
+            <div className="stock-secondary">
+              <a
+                href={`/vehicle/${vehicle.id}`}
+                onClick={(e) => e.stopPropagation()}
+                className="btn-detail"
+              >
+                看詳細
+              </a>
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); onToggleCompare(); }}
+                className={`btn-compare ${isComparing ? "is-on" : ""}`}
+              >
+                {isComparing ? "已加入比較" : "加入比較"}
+              </button>
+            </div>
           </div>
         </CardContent>
       </div>

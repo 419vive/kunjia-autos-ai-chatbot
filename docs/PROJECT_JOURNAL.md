@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Stock card grid and instant LINE bubble
+
+**Context:** The owner replaced the one-row stock list and the gliding phone with a card grid. Jerry then required the per-card LINE bubble to show the correct prefilled message with no perceived hover delay.
+
+**Decision:** Homepage and list-page stock cards use a 1/2/3 column grid. Each in-stock card renders its LINE message and URL up front. Desktop pointerenter and focusin open that card's bubble immediately. The bubble has no fade, debounce, or exit animation. The gliding phone, dark hover-index rows, and floating cursor photo are removed from this list. Desktop stock-card tilt stays.
+
+**Why:** The previous phone waited on its travel animation before the inquiry text changed. A pre-rendered bubble can swap in the same frame.
+
+**Outcome:** Measured pointerenter-to-text time was 0.1ms or less. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Rebase niche effects onto cinematic homepage chapters
 
 **Context:** Main moved to `d62fcca` when the cinematic homepage chapters landed. The effects branch had just been rebased onto the vehicle gallery at `6199e69`.
@@ -35,7 +47,9 @@
 **Why:** The owner wants one headline per beat and real inventory, without new long sections, AI images, or fake speed numbers.
 
 **Outcome:** Rebased onto main `6199e69` and kept the vehicle gallery. Typecheck, gallery/cine tests, production build, and Playwright smoke passed. Main entry JS is 399.03 kB gzip. Lighthouse mobile medians versus main `6199e69` on `/`: performance 62 → 62, LCP 8602 → 8672 ms, CLS 0 → 0.001, TBT 492 → 513 ms. Draft PR. Not merged or deployed.
-=======
+
+---
+
 ## 2027-01-01 — Rebase niche effects onto the vehicle gallery
 
 **Context:** Main moved to `6199e69` when the listing-photo gallery landed on `/vehicle/:id`. The effects branch still targeted the old swipe gallery.
