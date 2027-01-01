@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Merge design rules into mobile scroll effects
+
+**Context:** After merging booking picker main `1e0f926`, main moved again to `6f91cdf` with the design-rules document (#157). PR #151 conflicted again on the journal and primer.
+
+**Decision:** Merge `6f91cdf` into `cursor/mobile-scroll-effects-30fd`. Keep the booking picker, all four mobile homepage effects, `SHOP_NAP` CTA hours and address, and the new `kun-auto-chatbot/DESIGN.md` rules.
+
+**Why:** The owner-approved effects branch still has to merge cleanly with current main.
+
+**Outcome:** Typecheck, build, and Playwright smoke passed. Client mobile-FX and booking tests passed. Full vitest still has the same 29 pre-existing failures as main. Main entry JS is +634 B gzip versus `6f91cdf`. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Merge booking picker into mobile scroll effects
 
 **Context:** PR #151 conflicted with main `1e0f926` after the LINE visit booking picker (#146) merged. The owner approved merging #151, but this agent must not merge it.
@@ -35,6 +47,18 @@
 **Why:** Transform and opacity keep layout stable. One moving effect at a time keeps the page calm for older readers. Isolating the work from HomeVehicleCard, StickyBookingBar, and main.tsx avoids open PR conflicts.
 
 **Outcome:** Main JS +602 B gzip, CSS +450 B gzip. Local Lighthouse mobile medians stayed inside the budget. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Design rules document
+
+**Context:** Future pages, built by people or agents, needed one design-rules file taken from the live CSS and components.
+
+**Decision:** Add `kun-auto-chatbot/DESIGN.md` as the canonical rules. Point `docs/DESIGN.md`, root and app `AGENTS.md`, and the existing `CLAUDE.md` files at it. Record live tokens, type, motion, cards, booking, NAP, performance budget, Railway URL, and anti-slop checks. Where the code disagrees with itself, mark a current inconsistency instead of picking a winner.
+
+**Why:** Agents were still reading an older `docs/DESIGN.md`. The live homepage, booking picker, and `SHOP_NAP` had moved on.
+
+**Outcome:** Docs only. No app code, Railway settings, or env vars changed. Draft PR. Not merged.
 
 ---
 
