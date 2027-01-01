@@ -31,24 +31,18 @@ import BookingPickerLazy from "@/components/BookingPickerLazy";
 import "../home-premium.css";
 
 const FullscreenGallery = lazy(() => import("@/components/FullscreenGallery"));
-const ArrivalsGate = lazy(() => import("@/components/home/ArrivalsGate"));
+const DesktopArrivals = lazy(() => import("@/components/home/DesktopArrivals"));
 
-function DesktopArrivals({ cars }: { cars: { id: number; brand: string; model: string; photoUrls?: string | null }[] }) {
-  const [on, setOn] = useState(false);
+function DesktopArrivalsSlot({ cars }: { cars: { id: number; brand: string; model: string; photoUrls?: string | null }[] }) {
+  const [desk, setDesk] = useState(false);
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine) and (min-width: 1024px)").matches) return;
-    let idle = 0;
-    const start = () => setOn(true);
-    if (typeof window.requestIdleCallback === "function") idle = window.requestIdleCallback(start, { timeout: 1500 });
-    else start();
-    return () => {
-      if (idle) window.cancelIdleCallback(idle);
-    };
+    setDesk(true);
   }, []);
-  if (!on) return null;
+  if (!desk) return null;
   return (
     <Suspense fallback={null}>
-      <ArrivalsGate cars={cars} />
+      <DesktopArrivals cars={cars} />
     </Suspense>
   );
 }
@@ -350,7 +344,7 @@ export default function Home() {
       <MobileCtaBand count={availableCount} />
 
       {featured.length > 0 && (
-        <DesktopArrivals cars={featured} />
+        <DesktopArrivalsSlot cars={featured} />
       )}
 
       {/* Search & Filter */}

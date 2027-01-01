@@ -15,7 +15,6 @@ export function ProgressiveImage({
   fallback,
   onLoad,
   reveal = true,
-  priority = false,
 }: {
   src: string;
   alt: string;
@@ -26,8 +25,6 @@ export function ProgressiveImage({
   onLoad?: (img: HTMLImageElement) => void;
   /** Keep the gray placeholder up while a later listing photo is still being chosen. */
   reveal?: boolean;
-  /** First vehicle photo is the mobile LCP image. Paint it as soon as it loads. */
-  priority?: boolean;
 }) {
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState(false);
@@ -75,9 +72,8 @@ export function ProgressiveImage({
         }}
         onError={() => setError(true)}
         className={cn(
-          "h-full w-full object-cover",
-          !priority && "transition-opacity duration-500",
-          (priority ? loaded : loaded && reveal) ? "opacity-100" : "opacity-0",
+          "h-full w-full object-cover transition-opacity duration-500",
+          loaded && reveal ? "opacity-100" : "opacity-0",
           className
         )}
       />

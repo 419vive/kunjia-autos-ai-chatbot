@@ -22,7 +22,7 @@
 
 **Why:** The chapters and the gallery are the current main homepage and vehicle page. This branch only adds its own desktop effects on top of them.
 
-**Outcome:** Pending check, build, smoke, and the phone budget remeasure against `d62fcca`.
+**Outcome:** `npm run check`, production build, and smoke 8/8 passed. After the rebase, entry JS was +1075 bytes gzip, over the 1 KB limit, because main's entry shrank. The unused `ProgressiveImage` priority path was restored to main, and the desktop hours pill and arrivals gate moved into chunks phones do not download. Entry JS is now +898 bytes gzip and the CSS file is +315 bytes gzip versus the `d62fcca` build. Phone Lighthouse remeasure is next. Not merged or deployed.
 
 ---
 
