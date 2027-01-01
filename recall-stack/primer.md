@@ -8,9 +8,10 @@
 - Homepage keeps `CineRail`, chapter headlines, and lazy `cineMotion`.
 - Phones still do not import `effects/boot` or `VehicleDesktopFx`.
 - Homepage phone cuts stay: no hours pill and no duplicate nav-roll labels on phones.
-- Entry JS is +898 bytes gzip versus `d62fcca` after moving the desktop hours pill and arrivals gate out of the entry.
+- Entry JS is +898 bytes gzip and CSS is +315 bytes gzip versus `d62fcca`.
+- Nine-run mobile medians versus `d62fcca`: `/` perf 39→40, LCP −24ms, TBT −83ms; `/vehicle/15` perf 48→49, LCP +6ms, TBT −11ms.
 
-**Next step:** Push the gzip fix, wait for CI, and remeasure Lighthouse mobile on `/` and `/vehicle/15` versus `d62fcca`. Do not merge.
+**Next step:** Owner review. Do not merge or deploy unless asked.
 
 **Blockers:** Full `npm test` still has pre-existing failures. This VM reports `hardwareConcurrency` 4, so motion stays off unless that value is overridden. NAP is unconfirmed across platforms.
 

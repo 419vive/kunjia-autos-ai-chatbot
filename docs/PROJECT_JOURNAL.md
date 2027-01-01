@@ -22,7 +22,7 @@
 
 **Why:** The chapters and the gallery are the current main homepage and vehicle page. This branch only adds its own desktop effects on top of them.
 
-**Outcome:** `npm run check`, production build, and smoke 8/8 passed. After the rebase, entry JS was +1075 bytes gzip, over the 1 KB limit, because main's entry shrank. The unused `ProgressiveImage` priority path was restored to main, and the desktop hours pill and arrivals gate moved into chunks phones do not download. Entry JS is now +898 bytes gzip and the CSS file is +315 bytes gzip versus the `d62fcca` build. Phone Lighthouse remeasure is next. Not merged or deployed.
+**Outcome:** `npm run check`, production build, and smoke 8/8 passed. After the rebase, entry JS was +1075 bytes gzip, over the 1 KB limit, because main's entry shrank. The unused `ProgressiveImage` priority path was restored to main, and the desktop hours pill and arrivals gate moved into chunks phones do not download. Entry JS is now +898 bytes gzip and the CSS file is +315 bytes gzip versus the `d62fcca` build. Nine-run mobile Lighthouse medians, main then branch: `/` performance 39→40, LCP 22139→22115, CLS 0.0006→0.0006, TBT 673→590. `/vehicle/15` performance 48→49, LCP 26558→26564 (+6ms), CLS 0→0, TBT 342→331. Both pages stayed inside the limits. GitHub `Build, typecheck, and smoke` passed on `781b879`. Not merged or deployed.
 
 ---
 
