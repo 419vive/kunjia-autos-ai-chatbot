@@ -1,7 +1,17 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import CarAssemblyStatic from "./CarAssemblyStatic";
 
 const CarAssemblySection = lazy(() => import("./CarAssemblySection"));
+
+class AssemblyChunkBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? <CarAssemblyStatic /> : this.props.children;
+  }
+}
 
 /** Keep the homepage entry small: paint the static block, then load the scene near the viewport. */
 export default function CarAssemblyGate() {
@@ -10,7 +20,7 @@ export default function CarAssemblyGate() {
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || typeof IntersectionObserver === "undefined") return;
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) setNear(true);
@@ -24,9 +34,11 @@ export default function CarAssemblyGate() {
   return (
     <div ref={ref}>
       {near ? (
-        <Suspense fallback={<CarAssemblyStatic />}>
-          <CarAssemblySection />
-        </Suspense>
+        <AssemblyChunkBoundary>
+          <Suspense fallback={<CarAssemblyStatic />}>
+            <CarAssemblySection />
+          </Suspense>
+        </AssemblyChunkBoundary>
       ) : (
         <CarAssemblyStatic />
       )}

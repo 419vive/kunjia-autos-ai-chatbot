@@ -70,7 +70,7 @@ export function canUseInteractiveAssembly(input: AssemblyCapability): boolean {
   if (!input.pointerFine || !input.minWidth1024 || !input.motionOn || !input.webgl) {
     return false;
   }
-  if ((input.hardwareConcurrency ?? 8) <= 4) return false;
+  if (input.hardwareConcurrency == null || input.hardwareConcurrency <= 4) return false;
   if (input.saveData) return false;
   return true;
 }
@@ -82,7 +82,11 @@ export function detectWebGL(
 ): boolean {
   if (!canvas) return false;
   try {
-    return Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl"));
+    const gl = (canvas.getContext("webgl2") || canvas.getContext("webgl")) as
+      | { getExtension?: (name: string) => { loseContext?: () => void } | null }
+      | null;
+    gl?.getExtension?.("WEBGL_lose_context")?.loseContext?.();
+    return Boolean(gl);
   } catch {
     return false;
   }
@@ -100,13 +104,20 @@ export function readAssemblyCapability(
     };
   }
   const nav = win.navigator as Navigator & { connection?: { saveData?: boolean } };
+  const pointerFine = win.matchMedia("(pointer: fine)").matches;
+  const minWidth1024 = win.matchMedia("(min-width: 1024px)").matches;
+  const motionOn = win.document.documentElement.dataset.motion === "on";
+  const hardwareConcurrency = nav.hardwareConcurrency;
+  const saveData = Boolean(nav.connection?.saveData);
+  const maybeInteractive =
+    pointerFine && minWidth1024 && motionOn && hardwareConcurrency != null && hardwareConcurrency > 4 && !saveData;
   return {
-    pointerFine: win.matchMedia("(pointer: fine)").matches,
-    minWidth1024: win.matchMedia("(min-width: 1024px)").matches,
-    motionOn: win.document.documentElement.dataset.motion === "on",
-    webgl: detectWebGL(),
-    hardwareConcurrency: nav.hardwareConcurrency,
-    saveData: Boolean(nav.connection?.saveData),
+    pointerFine,
+    minWidth1024,
+    motionOn,
+    webgl: maybeInteractive ? detectWebGL() : false,
+    hardwareConcurrency,
+    saveData,
   };
 }
 

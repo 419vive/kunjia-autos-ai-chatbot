@@ -9,6 +9,7 @@
 - Phones, reduced motion, and weak devices keep a static assembled picture. No Three.js or GLB on those paths.
 - Checkpoint QA at 0/25/50/75/100% on 1440x900 and 390x844.
 - Merged main, which now has the newest-stock carousel and car-cover reveal from PR #145.
+- Review fixes: per-part material clones, static fallback is not pinned, reduced-motion recheck, unknown cores fail closed, chunk/observer errors keep the homepage.
 
 **Next step:** Owner reviews the car-assembly PR. Do not merge or deploy unless asked.
 

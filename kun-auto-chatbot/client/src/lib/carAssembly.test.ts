@@ -49,6 +49,7 @@ describe("canUseInteractiveAssembly", () => {
     expect(canUseInteractiveAssembly({ ...desktop, motionOn: false })).toBe(false);
     expect(canUseInteractiveAssembly({ ...desktop, webgl: false })).toBe(false);
     expect(canUseInteractiveAssembly({ ...desktop, hardwareConcurrency: 4 })).toBe(false);
+    expect(canUseInteractiveAssembly({ ...desktop, hardwareConcurrency: undefined })).toBe(false);
     expect(canUseInteractiveAssembly({ ...desktop, saveData: true })).toBe(false);
   });
 });

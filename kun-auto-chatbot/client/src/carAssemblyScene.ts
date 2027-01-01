@@ -146,6 +146,18 @@ function collectParts(root: Object3D): Part[] {
   return parts;
 }
 
+function clonePartMaterials(parts: Part[]) {
+  for (const part of parts) {
+    part.object.traverse((node) => {
+      const mesh = node as Mesh;
+      if (!mesh.isMesh || !mesh.material) return;
+      mesh.material = Array.isArray(mesh.material)
+        ? mesh.material.map((material) => material.clone())
+        : mesh.material.clone();
+    });
+  }
+}
+
 function applyParts(parts: Part[], progress: number) {
   const p = clamp01(progress);
   for (const part of parts) {
@@ -210,20 +222,46 @@ export async function mountCarAssembly(
   shadow.receiveShadow = true;
   scene.add(shadow);
 
+  const disposeGpu = () => {
+    env.dispose();
+    pmrem.dispose();
+    renderer.dispose();
+    scene.traverse((node) => {
+      const mesh = node as Mesh;
+      if (!mesh.isMesh) return;
+      mesh.geometry?.dispose();
+      const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      for (const material of materials) material?.dispose();
+    });
+  };
+
   const loader = new GLTFLoader();
-  const gltf = await loader.loadAsync(MODEL_URL);
-  const car = gltf.scene;
-  prepareMaterials(car);
+  let gltf;
+  try {
+    gltf = await loader.loadAsync(MODEL_URL);
+  } catch (error) {
+    disposeGpu();
+    throw error;
+  }
+  let parts: Part[];
+  try {
+    const car = gltf.scene;
+    prepareMaterials(car);
 
-  const box = new Box3().setFromObject(car);
-  const size = box.getSize(new Vector3());
-  const center = box.getCenter(new Vector3());
-  car.position.sub(center);
-  car.position.y += size.y / 2;
-  scene.add(car);
+    const box = new Box3().setFromObject(car);
+    const size = box.getSize(new Vector3());
+    const center = box.getCenter(new Vector3());
+    car.position.sub(center);
+    car.position.y += size.y / 2;
+    scene.add(car);
 
-  const parts = collectParts(car);
-  applyParts(parts, 0);
+    parts = collectParts(car);
+    clonePartMaterials(parts);
+    applyParts(parts, 0);
+  } catch (error) {
+    disposeGpu();
+    throw error;
+  }
 
   let progress = 0;
   let disposed = false;
@@ -262,16 +300,7 @@ export async function mountCarAssembly(
     },
     dispose() {
       disposed = true;
-      env.dispose();
-      pmrem.dispose();
-      renderer.dispose();
-      scene.traverse((node) => {
-        const mesh = node as Mesh;
-        if (!mesh.isMesh) return;
-        mesh.geometry?.dispose();
-        const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-        for (const material of materials) material?.dispose();
-      });
+      disposeGpu();
     },
   };
 }

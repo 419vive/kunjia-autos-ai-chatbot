@@ -22,7 +22,7 @@
 
 **Why:** Hero LCP stays untouched. Main entry JS stays inside +1 KB gzip. Scrolltide patterns informed timing and checkpoint QA; Kunjia paper, type, and gold tokens stayed in charge.
 
-**Outcome:** `npm run check`, production build, smoke, and assembly unit tests passed. Same-session Lighthouse medians on `/` stayed inside the mobile budget. Not merged or deployed.
+**Outcome:** `npm run check`, production build, smoke, and assembly unit tests passed. Same-session Lighthouse medians on `/` stayed inside the mobile budget. Review follow-up: clone shared GLB materials per part, drop the 250svh pin on the static fallback, re-check reduced motion, fail closed on unknown core counts, and keep the homepage if the section chunk or IntersectionObserver is missing. Not merged or deployed.
 
 ---
 

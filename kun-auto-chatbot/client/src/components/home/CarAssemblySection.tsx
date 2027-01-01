@@ -41,6 +41,7 @@ export default function CarAssemblySection() {
   const canvasHostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<1 | 2 | 3 | 4>(4);
+  const interactiveRef = useRef(false);
   const [interactive, setInteractive] = useState(false);
   const [failed, setFailed] = useState(false);
   const [stage, setStage] = useState<1 | 2 | 3 | 4>(4);
@@ -49,15 +50,26 @@ export default function CarAssemblySection() {
   useEffect(() => {
     const decide = () => {
       const ok = canUseInteractiveAssembly(readAssemblyCapability());
+      if (interactiveRef.current === ok) return;
+      interactiveRef.current = ok;
       setInteractive(ok);
+      if (!ok) setReady3d(false);
       const next = ok ? 1 : 4;
       stageRef.current = next;
       setStage(next);
     };
     decide();
     const desktop = window.matchMedia("(pointer: fine) and (min-width: 1024px)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motion = new MutationObserver(decide);
     desktop.addEventListener("change", decide);
-    return () => desktop.removeEventListener("change", decide);
+    reduced.addEventListener("change", decide);
+    motion.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
+    return () => {
+      desktop.removeEventListener("change", decide);
+      reduced.removeEventListener("change", decide);
+      motion.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -120,18 +132,27 @@ export default function CarAssemblySection() {
       }
     };
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        visible = entries.some((entry) => entry.isIntersecting);
-        if (visible) {
-          preloadModel();
-          void load();
-          schedule();
-        }
-      },
-      { root: null, rootMargin: "280px 0px", threshold: 0.01 },
-    );
-    io.observe(section);
+    if (typeof IntersectionObserver === "undefined") {
+      visible = true;
+      preloadModel();
+      void load();
+      schedule();
+    }
+    const io =
+      typeof IntersectionObserver === "undefined"
+        ? null
+        : new IntersectionObserver(
+            (entries) => {
+              visible = entries.some((entry) => entry.isIntersecting);
+              if (visible) {
+                preloadModel();
+                void load();
+                schedule();
+              }
+            },
+            { root: null, rootMargin: "280px 0px", threshold: 0.01 },
+          );
+    io?.observe(section);
 
     const onScroll = () => {
       if (!visible) return;
@@ -146,7 +167,7 @@ export default function CarAssemblySection() {
     window.addEventListener("resize", onResize);
     return () => {
       cancelled = true;
-      io.disconnect();
+      io?.disconnect();
       scroller.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       if (frame) cancelAnimationFrame(frame);
