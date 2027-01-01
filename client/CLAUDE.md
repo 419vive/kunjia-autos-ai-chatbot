@@ -1,5 +1,6 @@
 ## Client (Frontend)
 
+- Read [`../kun-auto-chatbot/DESIGN.md`](../kun-auto-chatbot/DESIGN.md) before any UI work
 - React 19 + Vite + TypeScript
 - TailwindCSS + shadcn/ui components
 - tRPC client for API calls

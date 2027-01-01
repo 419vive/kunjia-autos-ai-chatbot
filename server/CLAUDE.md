@@ -1,5 +1,6 @@
 ## Server (Backend)
 
+- Customer-facing HTML and copy follow [`../kun-auto-chatbot/DESIGN.md`](../kun-auto-chatbot/DESIGN.md)
 - Express + tRPC + TypeScript
 - MySQL + Drizzle ORM
 - LINE Messaging API webhook at /webhook
