@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Desktop assembly autoplay
+
+**Context:** After the scroll-scrub assembly shipped, the owner worried visitors would not know to scroll through the pinned section.
+
+**Decision:** On the first desktop visit, when the pinned assembly is at least 60% visible, play the four stages over 4.5s and then scroll to the in-stock heading in 800ms. Wheel, touch, key, pointer, or a divergent scroll cancels the auto-scroll. A 「看實車 ↓」 button does the same scroll. The autoplay module loads only on the desktop motion path. If the visitor is already at the stock list before the section expands, keep that place and skip autoplay.
+
+**Why:** The assembly should introduce the cars without trapping scroll or changing the phone and reduced-motion picture.
+
+**Outcome:** Helper tests cover the timeline, start gate, landing offset, and session flag. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Stock phone review fixes
 
 **Context:** Review on PR #150 found the overlay height omitted the 8px caption gap, listing updates in place did not repaint the phone, and the placement test used a narrower box than the runtime overlay.
