@@ -5,6 +5,11 @@
   --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-hover: cubic-bezier(0.22, 1, 0.36, 1);
   --nav-h: 3.5rem;
+  /* Homepage pop accent. Bright gold stays on the four approved marks.
+     --accent-pop-ink is the darker paper-text shade; this pass does not use it. */
+  --accent-pop: #FFC233;
+  --accent-pop-ink: #8A5300;
+  --accent-pop-on: #1A1917;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
@@ -2201,4 +2206,37 @@ body:has(.home-stage) {
 }
 .home-stage #featured::before {
   background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.55 .8' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.541  0 0 0 0 0.408  0 0 0 0 0.180  1.6 0 0 0 -.62'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.65'/><path d='M12 24q8-3 17-1m71 18q5 2 12 0M31 83q7-2 14 1m89 9q6-3 13-2M57 132q8 1 15-2m-49 9q4-2 9-1m105-14q5 1 11-1' fill='none' stroke='%238A682E' stroke-opacity='.16' stroke-linecap='round'/></svg>") 0 0 / 160px 160px repeat;
+}
+
+/* 金黃強調：只套在「實車」、最新庫存標籤、主視覺到庫存的分隔線、以及「看全部 N 台在售車」外框。
+   價格、里程、車照、LINE 與電話按鈕維持原色。 */
+.home-stage .walk[data-step="entrance"] .intro h1 .accent-pop-keyword {
+  color: var(--accent-pop);
+}
+
+.home-stage #featured .accent-pop-label {
+  background-color: var(--accent-pop);
+  color: var(--accent-pop-on);
+  padding: 3px 7px;
+  border-radius: 3px;
+  font-weight: 700;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.home-stage #featured::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--accent-pop);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.home-stage .walk[data-step="entrance"] .intro .actions .btn.secondary {
+  box-shadow: inset 0 0 0 2px var(--accent-pop);
+  text-decoration-color: transparent;
 }

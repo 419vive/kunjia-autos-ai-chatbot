@@ -306,7 +306,7 @@ export default function WalkInShowroom({ car, count, onSkipToInventory }: WalkIn
           </p>
           <h1 className="font-display">
             來大順二路，<br />
-            看崑家的實車
+            看崑家的<span className="accent-pop-keyword">實車</span>
           </h1>
           <p className="lead">
             1986 年創立，在地經營超過 40 年。<br />
