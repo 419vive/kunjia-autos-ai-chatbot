@@ -5,6 +5,11 @@
   --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-hover: cubic-bezier(0.22, 1, 0.36, 1);
   --nav-h: 3.5rem;
+  /* Homepage pop accent. Bright gold stays on the four approved marks.
+     --accent-pop-ink is the darker paper-text shade; this pass does not use it. */
+  --accent-pop: #FFC233;
+  --accent-pop-ink: #8A5300;
+  --accent-pop-on: #1A1917;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
@@ -580,86 +585,255 @@ html.js-reveal .home-stage .mask-heading.is-in > span {
   border: 0;
 }
 
-.home-stage .accordion {
-  display: flex;
-  gap: 8px;
-  height: 28rem;
+.home-stage .featured-carousel {
   margin-top: 2rem;
 }
 
-.home-stage .accordion-panel {
+.home-stage .featured-track {
   position: relative;
-  flex: 1 1 0;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 9%;
+  padding: 12px 0 8px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.home-stage .featured-card {
+  flex: 0 0 82%;
   min-width: 0;
+  scroll-snap-align: center;
+  outline: none;
+}
+
+.home-stage .featured-card:first-child {
+  margin-left: 9%;
+}
+
+.home-stage .featured-card:last-child {
+  margin-right: 9%;
+}
+
+.home-stage .featured-card-lift {
   overflow: hidden;
   background: var(--card);
   color: var(--foreground);
   border: 1px solid var(--border);
-  transition: flex-grow 480ms var(--ease-hover);
+  transform-origin: center center;
 }
 
-.home-stage .accordion-panel.is-open,
-.home-stage .accordion-panel:hover,
-.home-stage .accordion-panel:focus-within {
-  flex-grow: 3.4;
+.home-stage .featured-photo {
+  position: relative;
+  height: 16.5rem;
+  background: var(--muted);
 }
 
-.home-stage .accordion-panel img {
+.home-stage .featured-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 520ms var(--ease-hover);
 }
 
-.home-stage .accordion-panel:hover img,
-.home-stage .accordion-panel.is-open img {
-  transform: scale(1.035);
-}
-
-.home-stage .accordion-hit {
+.home-stage .featured-new {
   position: absolute;
-  inset: 0;
+  top: 10px;
+  left: 10px;
   z-index: 1;
-  background: transparent;
-  border: 0;
+  padding: 4px 8px;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
 }
 
-.home-stage .accordion-caption {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 2;
+.home-stage .featured-card-body {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 1.25rem;
-  background: oklch(1 0 0 / 0.94);
-  color: var(--foreground);
-  border-top: 1px solid var(--border);
+  gap: 6px;
+  padding: 1rem 1.1rem 1.15rem;
 }
 
-html.js-reveal .accordion-caption {
-  opacity: 0;
-  transform: translate3d(0, 10px, 0);
-  pointer-events: none;
-}
-
-html.js-reveal .accordion-panel.is-open .accordion-caption,
-html.js-reveal .accordion-panel:hover .accordion-caption,
-html.js-reveal .accordion-panel:focus-within .accordion-caption {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-  transition:
-    opacity 320ms var(--ease-enter),
-    transform 320ms var(--ease-enter);
-}
-
-.home-stage .accordion-caption a {
-  margin-top: 0.5rem;
+.home-stage .featured-card-body a {
+  margin-top: 0.35rem;
   color: var(--gold);
   text-underline-offset: 4px;
+}
+
+.home-stage .featured-live,
+.home-stage .featured-hint,
+.home-stage .featured-all {
+  margin: 12px 0 0;
+  text-align: center;
+}
+
+.home-stage .featured-live {
+  min-height: 1.6em;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-stage .featured-hint {
+  min-height: 1.5em;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+}
+
+.home-stage .featured-nav {
+  display: none;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.home-stage .featured-nav[hidden] {
+  display: none;
+}
+
+.home-stage .featured-nav button {
+  min-width: 5.5rem;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--foreground);
+  background: var(--card);
+  color: var(--foreground);
+}
+
+.home-stage .featured-all a {
+  color: var(--foreground);
+  text-underline-offset: 4px;
+}
+
+html[data-motion="on"] .home-stage .featured-card-lift {
+  transform: scale(0.94);
+  transition: transform 280ms var(--ease-enter);
+}
+
+html[data-motion="on"] .home-stage .featured-card.is-centered .featured-card-lift {
+  transform: scale(1);
+}
+
+html[data-desktop-effects="on"][data-motion="on"] .home-stage .featured-card-lift {
+  transform: perspective(900px) scale(0.94) rotateY(var(--tilt, 0deg));
+}
+
+html[data-desktop-effects="on"][data-motion="on"] .home-stage .featured-card.is-centered .featured-card-lift {
+  transform: perspective(900px) scale(1) rotateY(0deg);
+}
+
+.car-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.car-cover-cloth {
+  --peel: 0;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background-color: var(--foreground);
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.52  0 0 0 0 0.48  0 0 0 .42 0'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+  color: var(--background);
+  transform-origin: 100% 50%;
+  transform: perspective(880px) translate3d(calc(var(--peel) * -108%), 0, 0) rotateY(calc(var(--peel) * 62deg));
+  clip-path: inset(0 calc(var(--peel) * 6%) 0 0);
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.08);
+}
+
+.car-cover-cloth::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 18%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, oklch(1 0 0 / 0.16));
+  opacity: calc(var(--peel) * 0.9);
+}
+
+.car-cover-mark {
+  padding: 8px 12px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--font-display);
+  letter-spacing: 0.28em;
+}
+
+.car-cover-copy {
+  margin: 0;
+  color: var(--background);
+  font-size: 1rem;
+}
+
+.car-cover-skip {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--background);
+  background: var(--foreground);
+  color: var(--background);
+}
+
+html[data-motion="off"] .car-cover {
+  display: none;
+}
+
+html[data-motion="off"] .home-stage .featured-card-lift {
+  transform: none;
+}
+
+@media (min-width: 768px) {
+  .home-stage .featured-track {
+    scroll-padding-inline: 27%;
+  }
+  .home-stage .featured-card {
+    flex-basis: 46%;
+  }
+  .home-stage .featured-card:first-child {
+    margin-left: 27%;
+  }
+  .home-stage .featured-card:last-child {
+    margin-right: 27%;
+  }
+  .home-stage .featured-photo {
+    height: 18rem;
+  }
+  .home-stage .featured-nav {
+    display: flex;
+  }
+  .home-stage .featured-nav[hidden] {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-stage .featured-track {
+    scroll-padding-inline: 32%;
+  }
+  .home-stage .featured-card {
+    flex-basis: 36%;
+  }
+  .home-stage .featured-card:first-child {
+    margin-left: 32%;
+  }
+  .home-stage .featured-card:last-child {
+    margin-right: 32%;
+  }
+  .home-stage .featured-photo {
+    height: 20rem;
+  }
 }
 
 .home-stage .filter-bar {
@@ -986,22 +1160,8 @@ body:has(.home-stage) {
     right: 0.5rem;
     bottom: calc(var(--book-bar) + 3.25rem + env(safe-area-inset-bottom, 0px));
   }
-  .home-stage .accordion {
-    height: auto;
-    margin-right: 0;
-    padding-bottom: 8px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-  }
-  .home-stage .accordion-panel {
-    flex: 0 0 82%;
-    height: 20rem;
-    scroll-snap-align: start;
-  }
-  html.js-reveal .accordion-caption {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
+  .home-stage .featured-photo {
+    height: 14.5rem;
   }
   .home-stage .featured,
 .home-stage .shop-sign {
@@ -1059,23 +1219,33 @@ body:has(.home-stage) {
 .home-stage .hero-line > span,
 .home-stage .mask-heading > span,
 .home-stage .stock-card,
-.home-stage .accordion-caption,
 .home-stage .hero-photo,
-.home-stage .hero-photo-shift,
-.home-stage .nav-drawer-panel,
-.home-stage .nav-drawer-scrim {
+.home-stage .hero-photo-shift {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
     transition: none !important;
     animation: none !important;
   }
-  .home-stage .accordion-panel,
-.home-stage .accordion-panel img,
-.home-stage .stock-card .card-photo,
+  .home-stage .nav-drawer-panel,
+  .home-stage .nav-drawer-scrim {
+    transition: none !important;
+    animation: none !important;
+  }
+  .home-stage .nav-drawer:not(.is-open) .nav-drawer-panel {
+    transform: translate3d(100%, 0, 0) !important;
+  }
+  .home-stage .nav-drawer:not(.is-open) .nav-drawer-scrim {
+    opacity: 0 !important;
+  }
+  .home-stage .featured-card-lift,
+  .home-stage .featured-photo img,
+  .home-stage .car-cover-cloth,
+  .home-stage .stock-card .card-photo,
 .home-stage .stock-card .photo-frame img,
 .home-stage .scroll-progress,
 .home-stage .hero-scroll-line {
+    transform: none !important;
     transition: none !important;
     animation: none !important;
   }
@@ -1089,8 +1259,7 @@ body:has(.home-stage) {
 .home-stage .hero-scroll-cue,
 .home-stage .hero-line > span,
 .home-stage .stock-card,
-.home-stage .mask-heading > span,
-.home-stage .accordion-caption {
+.home-stage .mask-heading > span {
     opacity: 1;
     transform: none;
     clip-path: none;
@@ -1815,7 +1984,7 @@ body:has(.home-stage) {
   }
 
   .intro h1 br {
-    display: none;
+    display: inline;
   }
 
   .intro .lead {
@@ -2025,8 +2194,7 @@ body:has(.home-stage) {
 /* Homepage cleanup: mobile */
 @media (max-width: 767px) {
   .home-stage .shopboard { border-top-color: transparent; border-bottom-color: transparent; }
-  .home-stage .accordion-panel { border-color: transparent; }
-  .home-stage .accordion-caption { border-top-color: transparent; }
+  .home-stage .featured-card-lift { border-color: transparent; }
   .home-stage .stock-card,
   .home-stage .stock-card:hover,
   .home-stage .stock-card:focus-within,
@@ -2055,15 +2223,14 @@ body:has(.home-stage) {
     text-decoration: underline; text-underline-offset: 5px;
   }
 
-  .home-stage .featured { padding: 72px 0; }
+  .home-stage .featured { padding: 72px 0 calc(72px + var(--book-bar, 4.75rem)); }
   .home-stage .mask-heading { line-height: 1.32; }
   .home-stage .shop-address { line-height: 1.35; }
   .home-stage #featured > .container > p { line-height: 1.8; margin-top: 16px; }
-  .home-stage .accordion { margin-top: 24px; gap: 16px; }
-  .home-stage .accordion-caption { gap: 8px; }
-  .home-stage .accordion-caption > p:first-child { line-height: 1.35; }
-  .home-stage .accordion-caption > p:nth-child(2) { font-size: 16px; line-height: 1.6; }
-  .home-stage .accordion-panel { height: 22rem; }
+  .home-stage .featured-carousel { margin-top: 24px; }
+  .home-stage .featured-card-body { gap: 8px; }
+  .home-stage .featured-card-body > p:first-child { line-height: 1.35; }
+  .home-stage .featured-card-body > p:nth-child(2) { font-size: 16px; line-height: 1.6; }
   .home-stage #stock { padding-top: 72px; padding-bottom: 72px; }
   .home-stage #stock > div:first-child { margin-bottom: 36px; }
   .home-stage .stock-grid { gap: 48px; }
@@ -2098,8 +2265,7 @@ body:has(.home-stage) {
 /* Homepage cleanup: desktop */
 @media (min-width: 768px) {
   .home-stage .shopboard { border-top-color: transparent; border-bottom-color: transparent; }
-  .home-stage .accordion-panel { border-color: transparent; }
-  .home-stage .accordion-caption { border-top-color: transparent; }
+  .home-stage .featured-card-lift { border-color: transparent; }
   .home-stage .stock-card,
   .home-stage .stock-card:hover,
   .home-stage .stock-card:focus-within,
@@ -2124,10 +2290,9 @@ body:has(.home-stage) {
   .home-stage .mask-heading { line-height: 1.32; }
   .home-stage .shop-address { line-height: 1.35; }
   .home-stage #featured > .container > p { line-height: 1.8; margin-top: 16px; }
-  .home-stage .accordion { gap: 16px; }
-  .home-stage .accordion-caption { gap: 8px; }
-  .home-stage .accordion-caption > p:first-child { line-height: 1.35; }
-  .home-stage .accordion-caption > p:nth-child(2) { font-size: 16px; line-height: 1.6; }
+  .home-stage .featured-card-body { gap: 8px; }
+  .home-stage .featured-card-body > p:first-child { line-height: 1.35; }
+  .home-stage .featured-card-body > p:nth-child(2) { font-size: 16px; line-height: 1.6; }
   .home-stage #stock > div:first-child { margin-bottom: 36px; }
   .home-stage .stock-grid { gap: 48px 32px; }
 
@@ -2186,5 +2351,336 @@ body:has(.home-stage) {
   .car-main {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* 紙紋：店門口深綠外牆，以及主視覺與「先看這幾台」之間的空白交界。
+   避開玻璃門、車照、價格、里程與 LINE／電話按鈕。靜態紋理，無動畫。 */
+.home-stage .walk[data-step="entrance"] .facade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--b)), calc(100% - var(--r)) calc(100% - var(--b)), calc(100% - var(--r)) var(--t), var(--l) var(--t), var(--l) calc(100% - var(--b)), 0 calc(100% - var(--b)));
+}
+/* 讓店面招牌維持原樣 */
+.home-stage .walk[data-step="entrance"] .facade .shopboard {
+  z-index: 1;
+}
+/* 首頁主視覺與「先看這幾台」之間的空白交界 */
+.home-stage #featured {
+  position: relative;
+}
+.home-stage #featured::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  pointer-events: none;
+}
+.home-stage .walk[data-step="entrance"] .facade::after {
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.55 .8' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.973  0 0 0 0 0.965  0 0 0 0 0.945  1.6 0 0 0 -.62'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.13'/><path d='M12 24q8-3 17-1m71 18q5 2 12 0M31 83q7-2 14 1m89 9q6-3 13-2M57 132q8 1 15-2m-49 9q4-2 9-1m105-14q5 1 11-1' fill='none' stroke='%23F8F6F1' stroke-opacity='.06' stroke-linecap='round'/></svg>") 0 0 / 160px 160px repeat;
+}
+.home-stage #featured::before {
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.55 .8' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.541  0 0 0 0 0.408  0 0 0 0 0.180  1.6 0 0 0 -.62'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.65'/><path d='M12 24q8-3 17-1m71 18q5 2 12 0M31 83q7-2 14 1m89 9q6-3 13-2M57 132q8 1 15-2m-49 9q4-2 9-1m105-14q5 1 11-1' fill='none' stroke='%238A682E' stroke-opacity='.16' stroke-linecap='round'/></svg>") 0 0 / 160px 160px repeat;
+}
+
+/* 金黃強調：只套在「實車」、最新庫存標籤、主視覺到庫存的分隔線、以及「看全部 N 台在售車」外框。
+   價格、里程、車照、LINE 與電話按鈕維持原色。 */
+.home-stage .walk[data-step="entrance"] .intro h1 .accent-pop-keyword {
+  color: var(--accent-pop);
+}
+
+.home-stage #featured .accent-pop-label {
+  background-color: var(--accent-pop);
+  color: var(--accent-pop-on);
+  padding: 3px 7px;
+  border-radius: 3px;
+  font-weight: 700;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.home-stage #featured::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--accent-pop);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.home-stage .walk[data-step="entrance"] .intro .actions .btn.secondary {
+  box-shadow: inset 0 0 0 2px var(--accent-pop);
+  text-decoration-color: transparent;
+}
+
+/* Homepage demo-car assembly. Desktop sticky scene; phones keep the static picture. */
+.home-stage .car-assembly {
+  background: var(--background);
+  color: var(--foreground);
+  border-top: 1px solid var(--border);
+}
+
+.home-stage .car-assembly-pin {
+  display: grid;
+  gap: 1.25rem;
+  padding: 2.5rem 1.25rem 2.75rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.home-stage .car-assembly-kicker {
+  margin: 0 0 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+}
+
+.home-stage .car-assembly-copy h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.home-stage .car-assembly-note {
+  margin: 0.75rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.home-stage .car-assembly-stage {
+  position: relative;
+  min-height: 16rem;
+  background: var(--background);
+}
+
+.home-stage .car-assembly-stage img,
+.home-stage .car-assembly-canvas,
+.home-stage .car-assembly-canvas canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home-stage .car-assembly-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.home-stage .car-assembly-canvas.is-ready {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-stage .car-assembly,
+  .home-stage .car-assembly-pin {
+    height: auto;
+    position: static;
+  }
+}
+
+html[data-motion="off"] .home-stage .car-assembly,
+html[data-motion="off"] .home-stage .car-assembly-pin {
+  height: auto;
+  position: static;
+}
+
+.home-stage .car-assembly-canvas canvas {
+  height: 100%;
+}
+
+.home-stage .car-assembly-progress {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-stage .car-assembly-progress li {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 2px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+}
+
+.home-stage .car-assembly-progress li.is-active {
+  border-top-color: var(--accent-pop);
+  color: var(--foreground);
+}
+
+.home-stage .car-assembly-skip {
+  justify-self: start;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.home-stage .car-assembly-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (pointer: fine) and (min-width: 1024px) {
+  html[data-motion="on"] .home-stage .car-assembly.is-interactive {
+    height: 250svh;
+  }
+
+  html[data-motion="on"] .home-stage .car-assembly.is-interactive .car-assembly-pin {
+    position: sticky;
+    top: var(--nav-h);
+    height: calc(100svh - var(--nav-h));
+    overflow: hidden;
+    grid-template-columns: minmax(16rem, 22rem) 1fr;
+    grid-template-rows: minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    padding: 2rem 2.5rem 1.5rem;
+  }
+
+  html[data-motion="on"] .home-stage .car-assembly.is-interactive .car-assembly-copy {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  html[data-motion="on"] .home-stage .car-assembly.is-interactive .car-assembly-stage {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 0;
+    height: min(62vh, 36rem);
+    max-height: 100%;
+  }
+
+  html[data-motion="on"] .home-stage .car-assembly.is-interactive .car-assembly-skip {
+    grid-column: 2;
+  }
+
+  html[data-motion="on"] .home-stage .car-assembly.is-interactive .car-assembly-progress {
+    grid-column: 1 / -1;
+  }
+
+  html[data-motion="on"] .home-stage .car-assembly.is-interactive .car-assembly-actions {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (pointer: fine) and (min-width: 1024px) and (max-height: 760px) {
+  html[data-motion="on"] .home-stage .car-assembly.is-interactive .car-assembly-pin {
+    overflow: auto;
+    padding: 1rem 1.5rem 1rem;
+    gap: 0.75rem;
+  }
+
+  html[data-motion="on"] .home-stage .car-assembly.is-interactive .car-assembly-stage {
+    height: min(42vh, 18rem);
+  }
+}
+
+/* Desktop stock phone glide. Hidden unless the lazy chunk mounts it. */
+.phone-glide {
+  display: none;
+}
+
+@media (pointer: fine) and (min-width: 1024px) {
+  html[data-motion="on"] .phone-glide:not([hidden]) {
+    display: block;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 28;
+    width: 188px;
+    pointer-events: none;
+    transform: translate3d(var(--phone-x, 0px), var(--phone-y, 0px), 0);
+  }
+
+  html[data-motion="on"] .phone-glide-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    color: inherit;
+    text-decoration: none;
+    pointer-events: auto;
+  }
+
+  html[data-motion="on"] .phone-glide-device {
+    position: relative;
+    display: block;
+    width: var(--phone-w, 148px);
+    margin-inline: auto;
+    height: var(--phone-h, 292px);
+    border: 3px solid var(--foreground);
+    border-radius: 22px;
+    background: var(--background);
+    box-shadow: 0 10px 24px rgb(26 25 23 / 0.12);
+  }
+
+  html[data-motion="on"] .phone-glide-speaker {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: 42px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--foreground);
+    transform: translateX(-50%);
+  }
+
+  html[data-motion="on"] .phone-glide-screen {
+    position: absolute;
+    inset: 24px 10px 16px;
+    display: flex;
+    align-items: flex-end;
+    padding: 10px 8px 12px;
+    border-radius: 14px;
+    background: var(--muted);
+    overflow: hidden;
+  }
+
+  html[data-motion="on"] .phone-glide-bubble {
+    display: block;
+    max-width: 100%;
+    padding: 8px 10px;
+    border-radius: 12px 12px 12px 4px;
+    background: var(--line);
+    color: var(--line-foreground);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 1.45;
+    word-break: break-word;
+  }
+
+  html[data-motion="on"] .phone-glide-caption {
+    display: block;
+    min-height: var(--phone-caption-h, 36px);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: center;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-glide {
+    display: none !important;
   }
 }

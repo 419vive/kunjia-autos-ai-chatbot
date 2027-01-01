@@ -1,0 +1,228 @@
+/* Visit booking picker. Tokens from index.css. Square tiles, 48px taps. */
+
+.booking-picker-reserve {
+  min-height: 68rem;
+}
+
+.booking-picker-fallback {
+  min-height: 68rem;
+}
+
+.booking-picker {
+  margin: 0 auto;
+  max-width: 40rem;
+  padding: 1.5rem 0 2rem;
+  color: var(--foreground);
+}
+
+.public-stage .booking-picker {
+  max-width: none;
+  margin-top: 1.5rem;
+  padding: 1.5rem 0 0;
+  border-top: 1px solid var(--border);
+}
+
+.public-stage .booking-day-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.home-stage .booking-picker-reserve {
+  border-top: 1px solid var(--border);
+  background: var(--background);
+  padding-bottom: 6rem;
+}
+
+.booking-picker-title {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.booking-picker-lead,
+.booking-picker-hint,
+.booking-note {
+  margin: 0.5rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.booking-picker-block {
+  margin-top: 1.5rem;
+}
+
+.booking-picker-label,
+.booking-field span {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.booking-day-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.booking-day-tile,
+.booking-slot-pill,
+.booking-line-btn,
+.booking-input,
+.booking-phone-link {
+  min-height: 48px;
+}
+
+.booking-day-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 4.5rem;
+  padding: 0.5rem 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+}
+
+.booking-day-tile[aria-checked="true"] {
+  border-color: var(--foreground);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.booking-day-tile:disabled {
+  grid-column: 1 / -1;
+  min-height: 48px;
+  color: var(--muted-foreground);
+  background: var(--muted);
+}
+
+.booking-day-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.booking-day-date,
+.booking-day-full {
+  font-size: 0.95rem;
+}
+
+.booking-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.booking-slot-pill {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 1.05rem;
+}
+
+.booking-slot-pill[aria-checked="true"] {
+  border-color: var(--foreground);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.booking-field {
+  display: block;
+  margin-top: 1rem;
+}
+
+.booking-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 1.05rem;
+}
+
+.booking-summary {
+  margin: 1rem 0 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.booking-line-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--line);
+  color: var(--line-foreground);
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.booking-line-btn:disabled {
+  opacity: 0.45;
+}
+
+.booking-line-icon {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.booking-phone-link {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 48px;
+  margin-top: 0.5rem;
+  color: var(--foreground);
+  font-size: 1.05rem;
+  text-underline-offset: 4px;
+}
+
+.booking-picker :focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .home-stage .booking-day-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .booking-slot-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .booking-picker-reserve,
+  .booking-picker-fallback {
+    min-height: 58rem;
+  }
+
+  .home-stage .booking-picker-reserve {
+    padding-bottom: 2rem;
+  }
+}
+
+html[data-motion="on"] .booking-day-tile,
+html[data-motion="on"] .booking-slot-pill,
+html[data-motion="on"] .booking-line-btn {
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-motion="off"] .booking-day-tile,
+html[data-motion="off"] .booking-slot-pill,
+html[data-motion="off"] .booking-line-btn {
+  transition: none;
+}

@@ -144,6 +144,310 @@ html[data-motion="off"] .public-stage .inner-field:focus {
   background-size: 100% 2px;
 }
 
+html.footer-reveal .stock-grid {
+  overflow: visible;
+}
+
+.home-stage .stock-card.is-flipping {
+  transition: none;
+  z-index: 2;
+}
+
+html.footer-reveal .site-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  width: 100%;
+  height: var(--footer-reveal-h, 100vh);
+  max-height: 100vh;
+  overflow: auto;
+}
+
+html.footer-reveal .stage-cover {
+  position: relative;
+  z-index: 1;
+  background: var(--background);
+  margin-bottom: var(--footer-reveal-h, 0px);
+  min-height: 100vh;
+}
+
+.footer-brand {
+  position: relative;
+  display: inline-block;
+}
+
+.footer-brand-pen {
+  display: none;
+}
+
+html.footer-pen .footer-brand-pen {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4.6em;
+  height: 1.3em;
+  overflow: visible;
+  pointer-events: none;
+  color: inherit;
+}
+
+html.footer-pen .footer-brand-pen path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 28;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+html.footer-pen.footer-pen-drawing .footer-brand-label,
+html.footer-pen.footer-pen-drawn .footer-brand-label {
+  opacity: 0;
+}
+
+html.footer-pen.footer-pen-drawing .footer-brand-pen path {
+  animation: footer-pen-draw 220ms ease-out forwards;
+}
+
+html.footer-pen.footer-pen-drawing .footer-brand-pen path:nth-child(2) {
+  animation-delay: 220ms;
+}
+
+html.footer-pen.footer-pen-drawing .footer-brand-pen path:nth-child(3) {
+  animation-delay: 440ms;
+}
+
+html.footer-pen.footer-pen-drawing .footer-brand-pen path:nth-child(4) {
+  animation-delay: 660ms;
+}
+
+html.footer-pen.footer-pen-drawn .footer-brand-pen path {
+  stroke-dashoffset: 0;
+  fill: currentColor;
+}
+
+@keyframes footer-pen-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+html[data-motion="off"] .footer-brand-pen {
+  display: none;
+}
+
+html[data-motion="off"] .footer-brand-label {
+  opacity: 1;
+}
+
+html[data-motion="off"] .card-lift {
+  transform: none !important;
+}
+
+html[data-motion="off"] .masthead-line-btn,
+html[data-motion="off"] .public-stage .btn-line {
+  transform: none !important;
+  transition: none !important;
+}
+
+@media (pointer: fine) and (min-width: 1024px) {
+  html.hover-index[data-motion="on"] .home-stage .stock-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  html.hover-index[data-motion="on"] .home-stage .stock-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0;
+    transition: background-color 180ms ease-out;
+  }
+
+  html.hover-index[data-motion="on"] .home-stage .stock-card .card-lift {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    align-items: center;
+  }
+
+  html.hover-index[data-motion="on"] .home-stage .stock-card .photo-frame {
+    aspect-ratio: 4 / 3;
+    min-height: 7.5rem;
+  }
+
+  html.hover-index[data-motion="on"] .home-stage .stock-card [data-slot="card-content"] {
+    display: grid;
+    grid-template-columns: minmax(11rem, 0.9fr) minmax(10rem, 0.8fr) 11.5rem 16.5rem;
+    grid-template-rows: auto auto;
+    gap: 0.5rem 1.25rem;
+    align-items: center;
+  }
+
+  html.hover-index[data-motion="on"] .home-stage .stock-card [data-slot="card-content"] > div:first-child {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  html.hover-index[data-motion="on"] .home-stage .stock-card .spec-rows {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+
+  html.hover-index[data-motion="on"] .home-stage .stock-card [data-slot="card-content"] > button {
+    grid-column: 4;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  html.hover-index[data-motion="on"] .home-stage .stock-card .stock-actions {
+    grid-column: 4;
+    grid-row: 2;
+    margin-top: 0;
+    min-width: 16.5rem;
+  }
+
+  html.hover-index[data-motion="on"] .home-stage .stock-card:hover,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:focus-within {
+    background: var(--foreground);
+    border-color: var(--foreground);
+  }
+
+  html.hover-index[data-motion="on"] .home-stage .stock-card:hover .card-lift,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:focus-within .card-lift,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:hover [data-slot="card-content"],
+  html.hover-index[data-motion="on"] .home-stage .stock-card:focus-within [data-slot="card-content"] {
+    background: transparent;
+  }
+
+  html.hover-index[data-motion="on"] .home-stage .stock-card:hover h3,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:hover p,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:hover dt,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:hover dd,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:hover button,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:focus-within h3,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:focus-within p,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:focus-within dt,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:focus-within dd,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:focus-within button {
+    color: var(--background);
+  }
+
+  html.hover-index[data-motion="on"] .home-stage .stock-card:hover .text-gold,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:focus-within .text-gold {
+    color: var(--background);
+  }
+
+  html.hover-index[data-motion="on"] .home-stage .stock-card:hover .btn-detail,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:focus-within .btn-detail {
+    color: var(--background);
+    border-color: var(--background);
+  }
+
+  html.hover-index[data-motion="on"] .home-stage .stock-card:hover h3,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:hover p,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:hover .spec-rows,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:hover button,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:hover .stock-actions,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:focus-within h3,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:focus-within p,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:focus-within .spec-rows,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:focus-within button,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:focus-within .stock-actions {
+    position: relative;
+    z-index: 4;
+    background: var(--foreground);
+  }
+
+  html.hover-index[data-motion="on"] .home-stage .stock-card .btn-line,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:hover .btn-line,
+  html.hover-index[data-motion="on"] .home-stage .stock-card:focus-within .btn-line {
+    position: relative;
+    z-index: 5;
+    background: var(--line);
+    color: var(--line-foreground);
+  }
+
+  html.hover-index[data-motion="on"] .hover-index-photo {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    z-index: 2;
+    width: 168px;
+    height: 112px;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(0, -50%);
+    transition: transform 180ms ease-out, opacity 180ms ease-out;
+  }
+}
+
+html[data-motion="off"] .hover-index-photo,
+html:not(.hover-index) .hover-index-photo {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  html.footer-reveal .site-footer {
+    position: static;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  html.footer-reveal .stage-cover {
+    margin-bottom: 0;
+    min-height: 0;
+  }
+
+  .footer-brand-pen {
+    display: none !important;
+  }
+
+  .footer-brand-label {
+    opacity: 1 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-lift,
+  .masthead-line-btn,
+  .public-stage .btn-line {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  html.footer-reveal .site-footer {
+    position: static;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  html.footer-reveal .stage-cover {
+    margin-bottom: 0;
+    min-height: 0;
+  }
+
+  .footer-brand-pen {
+    display: none !important;
+  }
+
+  .footer-brand-label {
+    opacity: 1 !important;
+  }
+
+  .footer-brand-pen path {
+    animation: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .favorite-flyer,
   .wishlist-float-pulse::after {

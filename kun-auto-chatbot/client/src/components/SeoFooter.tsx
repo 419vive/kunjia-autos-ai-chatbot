@@ -31,6 +31,7 @@ const BLOG_LINKS = [
 ];
 
 const LOCAL_AREA_LINKS = [
+  { label: "高雄二手車／中古車", href: "/kaohsiung-used-cars" },
   { label: "高雄二手車", href: "/area/kaohsiung" },
   { label: "三民區二手車", href: "/area/kaohsiung-sanmin" },
   { label: "左營區二手車", href: "/area/kaohsiung-zuoying" },
@@ -48,16 +49,19 @@ const OUT_OF_CITY_LINKS = [
   { label: "南投二手車", href: "/area/nantou" },
 ];
 
-export default function SeoFooter() {
+export default function SeoFooter({ reveal = true }: { reveal?: boolean }) {
   const years = yearsInBusiness();
   return (
-    <footer className="site-footer bg-background text-muted-foreground border-t border-border">
+    <footer data-reveal={reveal ? "on" : "off"} className="site-footer bg-background text-muted-foreground border-t border-border">
       {/* Main footer grid */}
       <div className="container py-10">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: About */}
           <div>
-            <h3 className="text-sm font-bold text-foreground mb-3">崑家汽車</h3>
+            <h3 className="footer-brand text-sm font-bold text-foreground mb-3">
+              <span className="footer-brand-label">崑家汽車</span>
+              <svg className="footer-brand-pen" aria-hidden="true" focusable="false" />
+            </h3>
             <p className="text-xs leading-relaxed text-muted-foreground mb-4">
               高雄在地{years}年二手車行，正派經營。全車第三方認證、超強貸款方案，是您買二手車最值得信賴的選擇。
             </p>

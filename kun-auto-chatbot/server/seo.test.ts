@@ -247,6 +247,39 @@ describe("injectSeoTags", () => {
     expect(result.html).toContain('"@type":"Question","name":"認證報告上的事故等級 A/B/C 怎麼看？要不要買？"');
   });
 
+  it("serves the Kaohsiung used-car landing page with NAP, FAQ, and inventory copy", async () => {
+    const result = await injectSeoTags(BASE_HTML, "/kaohsiung-used-cars");
+    expect(result.statusCode).toBe(200);
+    expect(result.html).toContain("<title>高雄二手車／中古車行｜崑家汽車（三民區大順二路）</title>");
+    expect(result.html).toContain("崑家汽車是高雄市三民區的二手車行");
+    expect(result.html).toContain("0936-812-818");
+    expect(result.html).toContain("@825oftez");
+    expect(result.html).toContain("高雄市三民區大順二路269號");
+    expect(result.html).toContain('"@type":"FAQPage"');
+    expect(result.html).toContain('"@type":"AutoDealer"');
+    expect(result.html).toContain("從台南或屏東怎麼到崑家汽車？");
+    expect(result.html).toContain("<h1>高雄二手車／中古車行｜崑家汽車（三民區大順二路）</h1>");
+    expect(result.html).not.toContain("aggregateRating");
+    expect(result.html).not.toContain("abccar.com.tw/dealer/53764");
+    expect(result.html).not.toContain("facebook.com/hong0961");
+    expect(result.html).not.toContain("8891.com.tw/findBuz-info-1726");
+    expect(result.html).not.toContain("carbesold.com/store/807-0956-607-498");
+    expect(result.html.match(/<h1[\s>]/g)?.length ?? 0).toBe(1);
+  });
+
+  it("uses the updated homepage title and AutoDealer NAP", async () => {
+    const result = await injectSeoTags(BASE_HTML, "/");
+    expect(result.html).toContain("<title>高雄二手車與中古車｜崑家汽車｜三民區大順二路</title>");
+    expect(result.html).toContain('"openingHours":"Mo-Su 09:30-20:00"');
+    expect(result.html).toContain('"streetAddress":"高雄市三民區大順二路269號"');
+    expect(result.html).toContain("page.line.me/825oftez");
+    expect(result.html).toContain("/kaohsiung-used-cars");
+    expect(result.html).toContain("<h1 class=\"font-display\">高雄二手車／中古車<br>來大順二路看實車</h1>");
+    expect(result.html).not.toContain("facebook.com/hong0961");
+    expect(result.html).not.toContain("8891.com.tw/findBuz-info-1726");
+    expect(result.html).not.toContain("carbesold.com/store/807-0956-607-498");
+  });
+
   it("ranks /loan-calculator with 2027 loan-term title and FAQ", async () => {
     const result = await injectSeoTags(BASE_HTML, "/loan-calculator");
     expect(result.statusCode).toBe(200);

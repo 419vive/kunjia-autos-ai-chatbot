@@ -3,12 +3,18 @@
  * Server meta, JSON-LD, crawler HTML, and client titles/FAQ all read from here.
  */
 
+import { SHOP_NAP } from "./shopConfig";
 import {
-  SHOP_ADDRESS_PLAIN,
-  SHOP_LINE_ID,
-  SHOP_PHONE,
-  yearsInBusiness,
-} from "./shopConfig";
+  SOUTHERN_DEALER_QUESTION,
+  southernDealerAnswer,
+  southernDealerFaq,
+} from "./southernDealerSeo";
+
+export {
+  SOUTHERN_DEALER_QUESTION,
+  southernDealerAnswer,
+  southernDealerFaq,
+};
 
 export const INSPECTION_COST_SLUG = "used-car-inspection-cost";
 
@@ -21,7 +27,7 @@ export const INSPECTION_REPORT_LINE_TEXT = "我想看這台的認證報告";
  * The codebase does not use `https://line.me/R/oaMessage/...`.
  */
 export function inspectionReportLineUrl(): string {
-  const linePage = `https://page.line.me/${SHOP_LINE_ID.replace(/^@/, "")}`;
+  const linePage = `https://page.line.me/${SHOP_NAP.lineId.replace(/^@/, "")}`;
   return `${linePage}?openQrCodeReader=false&msg=${encodeURIComponent(INSPECTION_REPORT_LINE_TEXT)}`;
 }
 
@@ -44,11 +50,11 @@ export const INSPECTION_COST_DESCRIPTION =
 export const INSPECTION_COST_GSC_FAQS: Array<{ q: string; a: string }> = [
   {
     q: "汽車鑑定費用",
-    a: "汽車鑑定要看做哪一種。本文整理：監理所定檢約 200 元，第三方認證常見 1,500–3,000 元，原廠認證約 5,000 元起。崑家汽車在售車附第三方認證報告，這筆費用不另外向買家收。",
+    a: `汽車鑑定要看做哪一種。本文整理：監理所定檢約 200 元，第三方認證常見 1,500–3,000 元，原廠認證約 5,000 元起。${SHOP_NAP.name}在售車附第三方認證報告，這筆費用不另外向買家收。`,
   },
   {
     q: "第三方鑑定費用",
-    a: "第三方認證或鑑定，本文整理常見約 1,500–3,000 元。巨鎧約 1,800–2,800 元，SGS 約 2,500–3,500 元。正規車行多由賣家吸收；崑家汽車這筆費用不另外收。",
+    a: `第三方認證或鑑定，本文整理常見約 1,500–3,000 元。巨鎧約 1,800–2,800 元，SGS 約 2,500–3,500 元。正規車行多由賣家吸收；${SHOP_NAP.name}這筆費用不另外收。`,
   },
   {
     q: "goo認證費用",
@@ -95,7 +101,7 @@ export const LOAN_CALCULATOR_DESCRIPTION =
 export const LOAN_GSC_QUESTION = "2019年二手車 27萬 可以貸幾期";
 
 export const LOAN_GSC_ANSWER =
-  "2019 年、車價大約 27 萬的二手車，通常還可以申貸，但可貸期數往往比新近車款短。本頁常見試算是 12～60 期，實際能貸幾期要一起看車齡、車價和信用，以銀行審核為準。你可以先在下面的貸款金額、分期期數和年利率試算月付，或到貸款諮詢頁、加 LINE @825oftez 請我們幫你看。";
+  `2019 年、車價大約 27 萬的二手車，通常還可以申貸，但可貸期數往往比新近車款短。本頁常見試算是 12～60 期，實際能貸幾期要一起看車齡、車價和信用，以銀行審核為準。你可以先在下面的貸款金額、分期期數和年利率試算月付，或到貸款諮詢頁、加 LINE ${SHOP_NAP.lineId} 請我們幫你看。`;
 
 export const LOAN_CALCULATOR_FAQS: Array<{ q: string; a: string }> = [
   {
@@ -147,17 +153,6 @@ export function inspectionCostGscAnswerHtml(): string {
   return `<section class="gsc-answer inner-card" id="gsc-inspection-answers" data-speakable aria-labelledby="gsc-inspection-answers-title"><h2 id="gsc-inspection-answers-title">這頁常被問的費用</h2>${items}</section>`;
 }
 
-export const SOUTHERN_DEALER_QUESTION = "南部二手車行推薦";
-
-export function southernDealerAnswer(): string {
-  const years = yearsInBusiness();
-  return `南部要找二手車行，可以先認識崑家汽車。我們是高雄三民區的二手車行，1986 年創立，在地經營超過${years}年，店址在${SHOP_ADDRESS_PLAIN}，每日 09:30–20:00，電話 ${SHOP_PHONE}，LINE ${SHOP_LINE_ID}。來看車可以核對第三方認證報告、里程，以及實車實價。`;
-}
-
-export function southernDealerFaq(): { q: string; a: string } {
-  return { q: SOUTHERN_DEALER_QUESTION, a: southernDealerAnswer() };
-}
-
 export function loanGscAnswerHtml(): string {
-  return `<section class="gsc-answer inner-card" id="gsc-loan-2019" data-speakable aria-labelledby="gsc-loan-2019-title"><h2 id="gsc-loan-2019-title">${LOAN_GSC_QUESTION}</h2><p>2019 年、車價大約 27 萬的二手車，通常還可以申貸，但可貸期數往往比新近車款短。本頁常見試算是 12～60 期，實際能貸幾期要一起看車齡、車價和信用，以銀行審核為準。</p><p>你可以先在下面的<a href="#loan-amount">貸款金額</a>、<a href="#loan-months">分期期數</a>和<a href="#loan-rate">年利率</a>試算月付，或到<a href="/loan-inquiry">貸款諮詢</a>、加 <a href="https://page.line.me/825oftez" target="_blank" rel="noopener noreferrer">LINE @825oftez</a> 請我們幫你看。</p></section>`;
+  return `<section class="gsc-answer inner-card" id="gsc-loan-2019" data-speakable aria-labelledby="gsc-loan-2019-title"><h2 id="gsc-loan-2019-title">${LOAN_GSC_QUESTION}</h2><p>2019 年、車價大約 27 萬的二手車，通常還可以申貸，但可貸期數往往比新近車款短。本頁常見試算是 12～60 期，實際能貸幾期要一起看車齡、車價和信用，以銀行審核為準。</p><p>你可以先在下面的<a href="#loan-amount">貸款金額</a>、<a href="#loan-months">分期期數</a>和<a href="#loan-rate">年利率</a>試算月付，或到<a href="/loan-inquiry">貸款諮詢</a>、加 <a href="${SHOP_NAP.lineUrl}" target="_blank" rel="noopener noreferrer">LINE ${SHOP_NAP.lineId}</a> 請我們幫你看。</p></section>`;
 }

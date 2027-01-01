@@ -19,6 +19,7 @@ import ProactiveChatTrigger from "@/components/ProactiveChatTrigger";
 import WishlistButton from "@/components/WishlistButton";
 import WishlistDrawer from "@/components/WishlistDrawer";
 import SeoFooter from "@/components/SeoFooter";
+import BookingPickerLazy from "@/components/BookingPickerLazy";
 
 const FullscreenGallery = lazy(() => import("@/components/FullscreenGallery"));
 const Vehicle360Viewer = lazy(() => import("@/components/Vehicle360Viewer"));
@@ -331,7 +332,7 @@ export default function VehicleLanding() {
             </p>
 
             <div className="cta-row mt-6">
-              <a href={`${LINE_OA_URL}?openQrCodeReader=false&msg=${lineMsg}`} target="_blank" rel="noopener noreferrer" className="btn-line min-h-12">
+              <a href={`${LINE_OA_URL}?openQrCodeReader=false&msg=${lineMsg}`} target="_blank" rel="noopener noreferrer" className="btn-line min-h-12" data-magnetic="">
                 {isSold ? "LINE 詢問類似車款" : "LINE 詢問這台"}
               </a>
               <a href="tel:0936812818" className="btn-detail min-h-12 tabular-nums">
@@ -345,6 +346,12 @@ export default function VehicleLanding() {
               <a href={`/book-visit?vehicleId=${vehicle.id}&vehicle=${encodeURIComponent(name)}`} className="btn-primary mt-3 min-h-12 w-full">
                 預約看車
               </a>
+            )}
+            {!isSold && (
+              <BookingPickerLazy
+                vehicleLine={[name, year, price].filter(Boolean).join(" ")}
+                listingUrl={`${window.location.origin}/vehicle/${vehicle.id}`}
+              />
             )}
 
             <table className="spec-table mt-8">
@@ -436,7 +443,7 @@ export default function VehicleLanding() {
           <FullscreenGallery photos={photos} initialIndex={currentPhoto} alt={name} onClose={() => setGalleryOpen(false)} />
         </Suspense>
       )}
-      <SeoFooter />
+      <SeoFooter reveal={false} />
     </div>
   );
 }

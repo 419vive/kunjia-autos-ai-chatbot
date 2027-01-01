@@ -8,8 +8,9 @@ import {
   LOAN_CALCULATOR_TITLE,
   LOAN_GSC_QUESTION,
 } from "../../../shared/rankingAttackSeo";
+import { SHOP_NAP } from "../../../shared/shopConfig";
 
-const LINE_OA_URL = "https://page.line.me/825oftez";
+const LINE_OA_URL = SHOP_NAP.lineUrl;
 
 interface LoanResult {
   monthlyPayment: number;
@@ -76,7 +77,7 @@ export default function LoanCalculator() {
             <a href="/loan-inquiry" className="underline underline-offset-4">貸款諮詢</a>
             、加
             {" "}
-            <a href={LINE_OA_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">LINE @825oftez</a>
+            <a href={LINE_OA_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">LINE {SHOP_NAP.lineId}</a>
             {" "}
             請我們幫你看。
           </p>

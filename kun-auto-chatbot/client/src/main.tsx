@@ -58,6 +58,12 @@ const trpcClient = trpc.createClient({
 applyMotionDataset();
 if (typeof window !== "undefined") {
   window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => applyMotionDataset());
+  const desktopMq = window.matchMedia("(pointer: fine) and (min-width: 1024px)");
+  const loadDesktopEffects = () => {
+    if (desktopMq.matches) void import("./desktopEffects").then((mod) => mod.mountDesktopEffects());
+  };
+  loadDesktopEffects();
+  desktopMq.addEventListener("change", loadDesktopEffects);
 }
 
 createRoot(document.getElementById("root")!).render(

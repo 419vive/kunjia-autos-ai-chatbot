@@ -12,7 +12,7 @@ import { getRecentlyViewed, type RecentlyViewedItem } from "@/lib/recentlyViewed
 import SeoFooter from "@/components/SeoFooter";
 import StickyBookingBar from "@/components/StickyBookingBar";
 import { yearsInBusiness } from "../../../shared/shopConfig";
-import { SOUTHERN_DEALER_QUESTION, southernDealerAnswer } from "../../../shared/rankingAttackSeo";
+import { SOUTHERN_DEALER_QUESTION, southernDealerAnswer } from "../../../shared/southernDealerSeo";
 import WelcomeBack from "@/components/WelcomeBack";
 import WishlistDrawer from "@/components/WishlistDrawer";
 import { nanoid } from "nanoid";
@@ -22,6 +22,9 @@ import HomeVehicleCard from "@/components/home/HomeVehicleCard";
 import ScrollProgress from "@/components/home/ScrollProgress";
 import { useHomeReveal } from "@/components/home/useHomeReveal";
 import WalkInShowroom from "@/components/home/WalkInShowroom";
+import CarAssemblyGate from "@/components/home/CarAssemblyGate";
+import { useFlipGrid } from "@/hooks/useFlipGrid";
+import BookingPickerLazy from "@/components/BookingPickerLazy";
 import "../home-premium.css";
 
 const FullscreenGallery = lazy(() => import("@/components/FullscreenGallery"));
@@ -214,6 +217,8 @@ export default function Home() {
   const brandRowRef = useRef<HTMLDivElement>(null);
   const [pill, setPill] = useState({ x: 0, w: 0 });
   const stockTitleRef = useHomeReveal<HTMLHeadingElement>();
+  const stockOrderKey = sortedVehicles.map((vehicle) => vehicle.id).join(",");
+  const { rootRef: stockGridRef, captureFlip } = useFlipGrid(stockOrderKey);
 
   useLayoutEffect(() => {
     const node = stageRef.current;
@@ -242,12 +247,38 @@ export default function Home() {
     return () => observer.disconnect();
   }, [selectedBrand, brands]);
 
+  useEffect(() => {
+    const desktop = window.matchMedia("(pointer: fine) and (min-width: 1024px)");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let stop = false;
+    let dispose: (() => void) | undefined;
+    const boot = () => {
+      if (dispose || !desktop.matches || reduce.matches || document.documentElement.dataset.motion === "off") return;
+      void import("@/phoneGlide")
+        .then((mod) => {
+          if (!stop && !dispose) dispose = mod.mountPhoneGlide();
+        })
+        .catch(() => {});
+    };
+    boot();
+    desktop.addEventListener("change", boot);
+    reduce.addEventListener("change", boot);
+    return () => {
+      stop = true;
+      desktop.removeEventListener("change", boot);
+      reduce.removeEventListener("change", boot);
+      dispose?.();
+    };
+  }, []);
+
   return (
     <div ref={stageRef} className="home-stage home-stage-showroom min-h-0 lg:min-h-screen">
       <ScrollProgress />
       <HomeNav />
 
       <WalkInShowroom car={heroCar} count={vehicles?.length ?? 0} />
+
+      <CarAssemblyGate />
 
       <section className="gsc-answer" id="gsc-southern-dealer" data-speakable aria-labelledby="gsc-southern-dealer-title">
         <div className="container">
@@ -259,21 +290,24 @@ export default function Home() {
       {/* Smart Welcome Back Banner */}
       <WelcomeBack />
 
-      <FeaturedAccordion cars={featured} />
+      <FeaturedAccordion
+        cars={featured}
+        totalCount={(vehicles ?? []).filter((vehicle) => (vehicle.status ?? "available") === "available").length}
+      />
 
       {/* Search & Filter */}
       <div className="filter-bar sticky z-40 border-b border-border">
         <div className="container py-4">
           <div ref={brandRowRef} className="brand-row mb-3" role="group" aria-label="品牌">
             <span className="brand-pill" style={{ width: pill.w, transform: `translate3d(${pill.x}px,0,0)` }} aria-hidden="true" />
-            <button type="button" className="brand-chip" aria-pressed={selectedBrand === "all"} onClick={() => setSelectedBrand("all")}>全部</button>
+            <button type="button" className="brand-chip" aria-pressed={selectedBrand === "all"} onClick={() => { captureFlip(); setSelectedBrand("all"); }}>全部</button>
             {brands?.map((brand) => (
               <button
                 key={brand}
                 type="button"
                 className="brand-chip"
                 aria-pressed={selectedBrand === brand}
-                onClick={() => setSelectedBrand(brand)}
+                onClick={() => { captureFlip(); setSelectedBrand(brand); }}
               >
                 {brand}
               </button>
@@ -285,11 +319,11 @@ export default function Home() {
               <Input
                 placeholder="搜尋車款、品牌、配備..."
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => { captureFlip(); setSearchQuery(e.target.value); }}
                 className="h-12 pl-9 text-base"
               />
             </div>
-            <Select value={priceRange} onValueChange={setPriceRange}>
+            <Select value={priceRange} onValueChange={(value) => { captureFlip(); setPriceRange(value); }}>
               <SelectTrigger className="h-12 w-[8.5rem] text-base sm:w-[9.5rem]">
                 <SelectValue placeholder="價格" />
               </SelectTrigger>
@@ -301,7 +335,7 @@ export default function Home() {
                 <SelectItem value="over80">80萬以上</SelectItem>
               </SelectContent>
             </Select>
-            <Select value={sortBy} onValueChange={(v) => setSortBy(v as typeof sortBy)}>
+            <Select value={sortBy} onValueChange={(v) => { captureFlip(); setSortBy(v as typeof sortBy); }}>
               <SelectTrigger className="h-12 w-[8.5rem] text-base sm:w-[9.5rem]">
                 <SelectValue placeholder="排序" />
               </SelectTrigger>
@@ -409,6 +443,7 @@ export default function Home() {
             <Button
               variant="secondary"
               onClick={() => {
+                captureFlip();
                 setSearchQuery("");
                 setSelectedBrand("all");
                 setPriceRange("all");
@@ -462,13 +497,17 @@ export default function Home() {
             </Button>
           </div>
         ) : (
-          <div className="stock-grid" key={`${selectedBrand}-${priceRange}-${sortBy}-${searchQuery}`}>
+          <div ref={stockGridRef} className="stock-grid">
             {sortedVehicles.map((v, index) => (
               <HomeVehicleCard key={v.id} vehicle={v} index={index} isComparing={compare.has(v.id)} onToggleCompare={() => compare.toggle(v.id)} onOpenGallery={openGallery} />
             ))}
           </div>
         )}
       </main>
+
+      <div className="container">
+        <BookingPickerLazy allowCarField />
+      </div>
 
       <section className="shop-sign" aria-labelledby="shop-sign-title">
         <div className="container">
@@ -479,11 +518,12 @@ export default function Home() {
             <a href="tel:0936812818" className="tabular-nums underline">0936-812-818</a>
             <a href="https://page.line.me/825oftez" target="_blank" rel="noopener noreferrer" className="underline">LINE @825oftez</a>
             <a href="https://maps.google.com/?q=高雄市三民區大順二路269號" target="_blank" rel="noopener noreferrer" className="underline">Google 地圖</a>
+            <a href="/kaohsiung-used-cars" className="underline">高雄二手車／中古車</a>
           </div>
         </div>
       </section>
 
-      <SeoFooter />
+      <SeoFooter reveal={false} />
 
       {/* Floating Chat Popup */}
       {chatOpen && (

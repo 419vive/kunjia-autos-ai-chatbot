@@ -6,14 +6,7 @@ import { ProgressiveImage } from "@/components/ProgressiveImage";
 import { useListingCover } from "@/lib/useListingCover";
 import WishlistButton from "@/components/WishlistButton";
 import { useHomeReveal } from "@/components/home/useHomeReveal";
-
-function priceOf(vehicle: { priceDisplay?: string | null; price?: string | number | null }): string {
-  const display = (vehicle.priceDisplay ?? "").trim();
-  if (display) return display;
-  const amount = Number(vehicle.price);
-  if (!Number.isFinite(amount) || amount <= 0) return "售價未提供";
-  return `${amount}萬`;
-}
+import { homeLineInquiryUrl, homePriceOf } from "@/lib/homeLineInquiry";
 
 function specValue(value: string | number | null | undefined, fallback = "未提供"): string {
   if (value == null) return fallback;
@@ -89,12 +82,10 @@ export default function HomeVehicleCard({
     setTouchEnd(null);
   };
 
-  const lineMsg = encodeURIComponent(
-    `我想了解這台 ${vehicle.brand} ${vehicle.model} ${vehicle.modelYear}年款 ${priceOf(vehicle)}`,
-  );
+  const lineHref = homeLineInquiryUrl(vehicle);
 
   return (
-    <Card ref={revealRef} className="stock-card group overflow-hidden py-0 gap-0" style={{ ["--i" as string]: index }}>
+    <Card ref={revealRef} data-flip-id={String(vehicle.id)} data-stock-status={vehicle.status ?? "available"} data-hover-photo={photos[currentPhoto] || photos[0] || ""} className="stock-card group overflow-hidden py-0 gap-0" style={{ ["--i" as string]: index }}>
       <div className="card-lift">
         <div
           className="photo-frame relative aspect-[4/3] overflow-hidden bg-muted"
@@ -149,7 +140,7 @@ export default function HomeVehicleCard({
                   id: vehicle.id,
                   brand: vehicle.brand,
                   model: vehicle.model,
-                  price: priceOf(vehicle),
+                  price: homePriceOf(vehicle),
                   photo: photos[currentPhoto] || photos[0],
                 }}
                 size="sm"
@@ -173,7 +164,7 @@ export default function HomeVehicleCard({
               {vehicle.model}
             </h3>
             <p className="mt-3 text-3xl font-semibold tabular-nums leading-none text-gold">
-              {priceOf(vehicle)}
+              {homePriceOf(vehicle)}
             </p>
           </div>
           <dl className="spec-rows">
@@ -205,7 +196,7 @@ export default function HomeVehicleCard({
           </button>
           <div className="stock-actions">
             <a
-              href={`https://page.line.me/825oftez?openQrCodeReader=false&msg=${lineMsg}`}
+              href={lineHref}
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}

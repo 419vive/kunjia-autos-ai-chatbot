@@ -129,6 +129,7 @@ export default function BlogPost() {
                 LINE 免費諮詢
               </a>
               <a href="/" className="btn-detail mt-2 min-h-12 w-full">瀏覽在售車輛</a>
+              <a href="/kaohsiung-used-cars" className="btn-detail mt-2 min-h-12 w-full">高雄二手車／中古車</a>
               <a href="/faq" className="btn-detail mt-2 min-h-12 w-full">常見問題 FAQ</a>
             </div>
 

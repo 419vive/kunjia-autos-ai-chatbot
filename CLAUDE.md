@@ -58,9 +58,10 @@ This repo has multiple memory layers. USE them — do not claim you'll "forget t
 
 ## Frontend Design System
 
-- **Read [`kun-auto-chatbot/docs/DESIGN.md`](kun-auto-chatbot/docs/DESIGN.md) before any UI work**
+- **Read [`kun-auto-chatbot/DESIGN.md`](kun-auto-chatbot/DESIGN.md) before any UI work**
 - Canonical tokens live in `kun-auto-chatbot/client/src/index.css`. If `DESIGN.md` and `index.css` disagree, `index.css` wins — update the doc.
-- Palette: bright warm-paper showroom (`--background`, hex reference `#F8F6F1`), white cards, stone hairlines (`#E4DFD6`), charcoal type (`#1A1917`), warm stone secondary text (`#5A564F`), and bronze-gold (`--gold`, hex reference `#8A682E`) for prices and editorial accents. Primary buttons are charcoal ink with white text. LINE green (`--line`, `#06C755`) with white text is reserved for LINE CTA buttons only.
+- `kun-auto-chatbot/docs/DESIGN.md` now points at `kun-auto-chatbot/DESIGN.md`.
+- Palette: bright warm-paper showroom (`--background`, hex reference `#F8F6F1`), white cards, stone hairlines (`#E4DFD6`), charcoal type (`#1A1917`), warm stone secondary text (`#5A564F`), and bronze-gold (`--gold`, hex reference `#8A682E`) for prices and editorial accents. Homepage gold accent is `--accent-pop` `#FFC233`. Primary buttons are charcoal ink with white text. LINE green (`--line`, `#06C755`) is reserved for LINE elements only.
 - The warm-paper canvas is the canonical system for the site. Homepage layout stays square-edged and editorial.
 - Typography: **Noto Serif TC** for display and section headings; **Noto Sans TC** for body and specs. Always `tabular-nums` on prices and mileage.
 - Shape: square or 2–4px radius on cards and buttons. Touch targets stay at least 44px.
