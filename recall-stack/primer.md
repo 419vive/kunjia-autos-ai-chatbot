@@ -1,14 +1,18 @@
 # Primer
 
-**Active project:** Stock card grid on `cursor/stock-card-grid-3ab3`, rebasing onto main `6072d61`. Do not merge or deploy until the owner asks.
+**Active project:** Stock card grid on `cursor/stock-card-grid-3ab3`, rebased onto main `6072d61`. Do not merge or deploy until the owner asks.
 
 **Done this session:**
-- Rebase in progress onto main `6072d61` (vehicle gallery, cinematic chapters, desktop effects).
+- Rebased onto main `6072d61`. Kept the vehicle gallery, cinematic chapters, featured showcase, and desktop effects including stock-card tilt.
 - Homepage `#stock` and list-page `VehicleListCard` grids: 1 column on phones, 2 from 768px, 3 from 1024px.
-- Each in-stock card pre-renders its LINE message. Desktop hover or focus shows that bubble immediately.
-- The gliding phone stays removed. Stock-card tilt, cinematic chapters, and the vehicle gallery stay.
+- Each card shows a 4:3 photo, brand, model, bronze price, and `年式 · 里程 · 外裝 · 排氣量`.
+- Main action is 「LINE 詢問這台車」. Homepage also keeps 「看詳細」 and 「加入比較」.
+- Fine-pointer hover and `:focus-within` draw a 2px `--accent-pop` outline and a soft gold glow in 180ms. Touch layouts skip that hover.
+- Desktop hover or keyboard focus on an in-stock card shows that card's pre-rendered LINE bubble immediately.
+- The gliding phone stays removed.
+- Typecheck, focused tests, production build, and smoke 8/8 passed. Entry gzip +243 B versus `6072d61`.
 
-**Next step:** Check, build, smoke, and remeasure against `6072d61`. Do not merge or deploy unless asked. Do not merge PRs #115 or #120.
+**Next step:** Push, wait for CI, remeasure Lighthouse against `6072d61`, and save fresh 1440 and 390 screenshots. Do not merge or deploy unless asked. Do not merge PRs #115 or #120.
 
 **Blockers:** Full `npm test` still has pre-existing failures. This VM reports `hardwareConcurrency` 4, so decorative motion stays off unless that value is overridden. The LINE bubble does not depend on `data-motion`.
 

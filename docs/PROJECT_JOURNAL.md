@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Rebase the stock card grid onto 6072d61
+
+**Context:** Main moved to `6072d61` after the vehicle gallery (#160), cinematic homepage chapters (#159), and desktop effects (#149) merged.
+
+**Decision:** Rebased `cursor/stock-card-grid-3ab3` onto `6072d61`. Kept `VehiclePhotoGallery`, `CineRail`, chapter motion, hours pill, glass header, desktop arrivals, and stock-card tilt. Kept the 1/2/3 card grid, the precomputed per-card LINE bubble, and the gold `#FFC233` hover outline. The gliding phone stays removed.
+
+**Why:** Those merged homepage, gallery, and desktop features are current main. The card grid still has to sit on top of them without bringing the phone overlay back.
+
+**Outcome:** Typecheck, focused unit tests, production build, and Playwright smoke 8/8 passed. Entry JS gzip is 396987 on main and 397230 on this branch (+243 B). Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Gold stock-card hover and LINE 詢問這台車
 
 **Context:** After the card grid, the owner asked for a soft gold hover on the card under the pointer and on the keyboard-focused card. The main button label is 「LINE 詢問這台車」. The zero-delay LINE bubble stays.
