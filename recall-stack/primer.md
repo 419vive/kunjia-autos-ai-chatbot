@@ -8,6 +8,7 @@
 - Wheel, touch, key, pointer, or a divergent scroll cancels the auto-scroll. Scrolling back restores the old scrub.
 - sessionStorage plays it once. Reduced motion, phones, and a visit that already reached the stock list skip it.
 - Autoplay code is a desktop-only chunk. Mobile keeps the static picture and does not load that chunk.
+- Blocked session storage still allows autoplay and the skip button. A hidden tab cancels the pending scroll and leaves the finished assembly until the next scroll. The landing target is recalculated during the 800ms scroll.
 
 **Next step:** Owner reviews the autoplay PR. Do not merge or deploy unless asked.
 

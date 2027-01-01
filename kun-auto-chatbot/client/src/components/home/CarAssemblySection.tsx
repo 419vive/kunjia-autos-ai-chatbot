@@ -124,6 +124,7 @@ export default function CarAssemblySection() {
     let last = -1;
     let frame = 0;
     let driving = false;
+    let scrubFromScroll = true;
     let autoplay: AssemblyAutoplayBinding | null = null;
     const abort = new AbortController();
     let released = false;
@@ -157,7 +158,7 @@ export default function CarAssemblySection() {
 
     const paint = () => {
       frame = 0;
-      if (!handle || !visible || driving) return;
+      if (!handle || !visible || driving || !scrubFromScroll) return;
       const progress = progressNow();
       if (Math.abs(progress - last) < 0.00005) return;
       showProgress(progress);
@@ -178,10 +179,7 @@ export default function CarAssemblySection() {
         showProgress,
         setDriving: (next) => {
           driving = next;
-          if (!next) {
-            last = -1;
-            schedule();
-          }
+          if (next) scrubFromScroll = false;
         },
         arrivedPast: () => arrivalRef.current.past,
       });
@@ -245,6 +243,7 @@ export default function CarAssemblySection() {
 
     const onScroll = () => {
       autoplay?.onScroll();
+      if (!driving) scrubFromScroll = true;
       if (!visible) return;
       schedule();
     };

@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Assembly autoplay review fixes
+
+**Context:** Review on PR #152 found blocked `sessionStorage` could throw before the guard, a hidden tab could resume into the stock scroll, and a late listing layout could leave the heading short of the sticky bars.
+
+**Decision:** Resolve session storage inside the guard. Cancel autoplay and the stock scroll when the document hides. Recalculate the landing target on each scroll frame. The skip button uses the 48px homepage action height.
+
+**Why:** Autoplay must keep the skip control working, must not move the page when the visitor returns to the tab, and must land on the heading after the list layout settles.
+
+**Outcome:** Storage tests cover the throwing getter and the default session path. A cancel keeps the finished assembly until the next scroll, so a hidden tab does not snap the car back to the chassis. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Desktop assembly autoplay
 
 **Context:** After the scroll-scrub assembly shipped, the owner worried visitors would not know to scroll through the pinned section.
