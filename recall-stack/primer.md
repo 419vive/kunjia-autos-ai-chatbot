@@ -1,12 +1,13 @@
 # Primer
 
-**Active project:** Mobile homepage scroll effects on `cursor/mobile-scroll-effects-30fd`, merged with main `3f3fd7b` (includes #150 phone glide and #152 assembly autoplay). Do not merge or deploy until the owner asks.
+**Active project:** Mobile homepage scroll effects on `cursor/mobile-scroll-effects-30fd`, merged with main `d284f13` (includes #150 phone glide, #152 assembly autoplay, and #154 autoplay review fixes). Do not merge or deploy until the owner asks.
 
 **Done this session:**
 - Added a CTA band after featured stock: three safe lines, live unsold count, tap-to-`#stock`.
 - Line reveal runs one line at a time. Count-up goes 0→N in 800ms when visible. Photos scale 1.08→1.0 with fade. Sticky 「LINE 詢問」 shines once after the stock list, then at most once per 30s, max 3 per visit.
 - CSS `view()` handles photos when supported. One IntersectionObserver is the fallback. Motion chunk is lazy. Reduced motion and no-JS show the final state.
 - Kept desktop phone glide and assembly autoplay from main. Left HomeVehicleCard, StickyBookingBar, and main.tsx untouched by this PR.
+- Blocked session storage still allows autoplay and the skip button. A hidden tab cancels the pending scroll and leaves the finished assembly until the next scroll.
 
 **Next step:** Owner reviews the mobile-scroll-effects PR. Do not merge or deploy unless asked. Do not merge #115 or #120.
 
