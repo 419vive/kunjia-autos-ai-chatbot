@@ -31,6 +31,7 @@ const BLOG_LINKS = [
 ];
 
 const LOCAL_AREA_LINKS = [
+  { label: "高雄二手車／中古車", href: "/kaohsiung-used-cars" },
   { label: "高雄二手車", href: "/area/kaohsiung" },
   { label: "三民區二手車", href: "/area/kaohsiung-sanmin" },
   { label: "左營區二手車", href: "/area/kaohsiung-zuoying" },

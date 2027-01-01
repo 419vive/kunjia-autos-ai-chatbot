@@ -505,6 +505,7 @@ export default function Home() {
             <a href="tel:0936812818" className="tabular-nums underline">0936-812-818</a>
             <a href="https://page.line.me/825oftez" target="_blank" rel="noopener noreferrer" className="underline">LINE @825oftez</a>
             <a href="https://maps.google.com/?q=高雄市三民區大順二路269號" target="_blank" rel="noopener noreferrer" className="underline">Google 地圖</a>
+            <a href="/kaohsiung-used-cars" className="underline">高雄二手車／中古車</a>
           </div>
         </div>
       </section>

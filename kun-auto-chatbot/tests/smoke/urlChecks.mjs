@@ -10,6 +10,7 @@ export const INNER_PAGES = [
   "/tax-transfer-calculator",
   "/models",
   "/models/toyota-altis",
+  "/kaohsiung-used-cars",
 ];
 
 const LINE_HREF = /(?:https?:\/\/)?(?:page\.)?line\.me|href=["']\/line(?:["'/?#]|$)/i;
@@ -79,13 +80,25 @@ export async function runUrlChecks(baseUrl) {
   assert(sitemap.response.status === 200, `sitemap.xml expected 200, got ${sitemap.response.status}`);
   assertWellFormedXml(sitemap.text, "sitemap.xml");
   assert(/<urlset[\s>]/i.test(sitemap.text), "sitemap.xml is missing <urlset>");
+  assert(sitemap.text.includes("/kaohsiung-used-cars"), "sitemap.xml is missing /kaohsiung-used-cars");
   results.push("sitemap.xml valid XML with urlset");
 
   const robots = await fetchText(`${base}/robots.txt`);
   assert(robots.response.status === 200, `robots.txt expected 200, got ${robots.response.status}`);
   assert(robots.text.trim().length > 0, "robots.txt is empty");
   assert(/user-agent:/i.test(robots.text), "robots.txt is missing User-agent");
+  for (const bot of ["GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "OAI-SearchBot"]) {
+    assert(robots.text.includes(`User-agent: ${bot}`), `robots.txt is missing ${bot}`);
+    const block = robots.text.split(`User-agent: ${bot}`)[1] || "";
+    assert(/Allow:\s*\//.test(block.split("User-agent:")[0] || ""), `robots.txt does not allow ${bot}`);
+  }
   results.push("robots.txt present");
+
+  const llms = await fetchText(`${base}/llms.txt`);
+  assert(llms.response.status === 200, `llms.txt expected 200, got ${llms.response.status}`);
+  assert(llms.text.includes("崑家汽車"), "llms.txt does not mention 崑家汽車");
+  assert(llms.text.includes("/kaohsiung-used-cars"), "llms.txt is missing the Kaohsiung used-car page");
+  results.push("llms.txt present");
 
   return results;
 }
