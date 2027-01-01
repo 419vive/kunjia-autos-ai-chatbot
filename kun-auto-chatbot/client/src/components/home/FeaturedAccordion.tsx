@@ -69,7 +69,9 @@ export default function FeaturedAccordion({ cars }: { cars: FeaturedCar[] }) {
         <h2 ref={titleRef} id="featured-title" className="mask-heading font-display text-4xl sm:text-5xl">
           <span>先看這幾台</span>
         </h2>
-        <p className="mt-3 text-muted-foreground">8891 實拍，庫存裡最新的 {cars.length} 台</p>
+        <p className="mt-3 text-muted-foreground">
+          8891 實拍，<span className="accent-pop-label">庫存裡最新的 {cars.length} 台</span>
+        </p>
         <div className="accordion">
           {cars.map((car) => (
             <Panel

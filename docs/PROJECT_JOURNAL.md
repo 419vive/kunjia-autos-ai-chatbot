@@ -14,6 +14,16 @@
 
 ---
 
+## 2027-01-01 — Homepage gold accent on four approved marks
+
+**Context:** Owner approved accent option 1 金黃 `#FFC233` from `/cursor/stores/bot/kunjia-accent-mockup/`. The bright gold is only for a few homepage marks. Prices, mileage, car photos, LINE, and phone buttons stay unchanged. Paper texture from PR #142 and motion from PR #140 stay in place.
+
+**Decision:** Added homepage tokens `--accent-pop: #FFC233`, `--accent-pop-ink: #8A5300`, and `--accent-pop-on: #1A1917` in `home-premium.css`. Applied the bright gold only to the hero keyword 「實車」, the 「庫存裡最新的 N 台」 label, the hero-to-stock divider, and the outline of 「看全部 N 台在售車」. The darker ink shade is reserved for later paper-surface text and is unused in this pass. Not merged or deployed.
+
+**Outcome:** Typecheck, build, and smoke passed locally. 「實車」 stays WCAG AA as large text on the textured green wall. Walk-in photo clearance from PR #139 still holds at 390x560 and 390x844.
+
+---
+
 ## 2027-01-01 — Homepage paper texture on storefront wall and featured divider
 
 **Context:** Jerry asked the aesthetics pass to choose among the homepage background drafts. The approved mockup is option 1 紙紋 in `/cursor/stores/bot/kunjia-bg-mockup/`. Texture stays off car cards, photos, prices, mileage, and LINE/phone buttons. The 近看車輛 step stays unchanged.
