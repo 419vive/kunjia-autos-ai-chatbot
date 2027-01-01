@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Desktop scroll car-assembly section
+
+**Context:** Owner asked for a desktop-only homepage assembly scene after the walk-in hero. A later note asked to follow Scrolltide AI Studio pinned-scroll practices (progress mapping, beat holds, preload near the viewport, one scroll moment, reduced-motion fallback) without copying that library's assets or house style.
+
+**Decision:** Insert `#car-assembly` between `WalkInShowroom` and the stock list. Desktop interactive mode requires fine pointer, width >= 1024px, `data-motion=on`, WebGL, `hardwareConcurrency > 4`, and no saveData. The pinned stage is 250svh. Scroll progress maps through hold/travel beats onto 底盤 / 輪圈 / 車室 / 車身. Three.js and the CC0 `demo-sedan.glb` load only when the section nears the viewport. Phones, reduced motion, and weak devices keep a static assembled picture. The homepage entry lazy-loads the section chunk only after that same near-viewport gate.
+
+**Why:** Hero LCP stays untouched. Main entry JS stays inside +1 KB gzip. Scrolltide patterns informed timing and checkpoint QA; Kunjia paper, type, and gold tokens stayed in charge.
+
+**Outcome:** `npm run check`, production build, smoke, and assembly unit tests passed. Same-session Lighthouse medians on `/` stayed inside the mobile budget. Review follow-up: clone shared GLB materials per part, drop the 250svh pin on the static fallback, re-check reduced motion, fail closed on unknown core counts, and keep the homepage if the section chunk or IntersectionObserver is missing. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Carousel review fixes
 
 **Context:** Review of the newest-stock carousel found hover peeling the cover, card positions measured against the wrong ancestor, arrow keys firing twice, and desktop cards shrinking because percentage padding reduced the flex basis.
