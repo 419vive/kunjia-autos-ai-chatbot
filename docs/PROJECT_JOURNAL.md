@@ -26,6 +26,18 @@
 
 ---
 
+## 2027-01-01 — Kaohsiung used-car citation page
+
+**Context:** AI assistants answering 高雄二手車行 / 高雄二手車 / 高雄中古車 were not citing 崑家汽車. The live homepage title and H1 did not state those queries plainly, and there was no dedicated quotable landing page.
+
+**Decision:** Add `/kaohsiung-used-cars` with a factual direct answer, live inventory summary, FAQ, FAQPage JSON-LD, and server-rendered HTML. Point homepage title, meta, and H1 at the same queries. Put published NAP in `SHOP_NAP`. Keep 0936-812-818 and 09:30–20:00 until the owner confirms NAP. Leave 8891, carbesold, and Facebook `sameAs` URLs as TODO comments.
+
+**Why:** Models need one stable page they can quote, with NAP in one constant because other platforms currently list different phones and hours.
+
+**Outcome:** Local smoke, SEO tests, and typecheck pass. Draft PR only. Not merged.
+
+---
+
 ## 2027-01-01 — Assembly autoplay review fixes
 
 **Context:** Review on PR #152 found blocked `sessionStorage` could throw before the guard, a hidden tab could resume into the stock scroll, and a late listing layout could leave the heading short of the sticky bars.

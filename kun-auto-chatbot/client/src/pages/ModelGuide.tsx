@@ -138,6 +138,7 @@ export default function ModelGuide() {
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <a href="/tax-transfer-calculator" className="btn-detail min-h-12 px-5">試算這款車的稅金</a>
           <a href="/loan-calculator" className="btn-ghost min-h-12 px-5">貸款試算</a>
+          <a href="/kaohsiung-used-cars" className="btn-ghost min-h-12 px-5">高雄二手車／中古車</a>
         </div>
 
         <div className="inner-card mt-8 p-6 text-center">

@@ -16,8 +16,36 @@
  * sure Jerry confirms the change matches reality.
  */
 
+/**
+ * Canonical NAP for the public site, JSON-LD, llms.txt, and the
+ * /kaohsiung-used-cars landing page.
+ *
+ * Keep every published name / address / phone / hours / LINE value here.
+ * Other platforms currently list different phones and hours; the owner
+ * has not confirmed which set is correct. Until that confirmation, this
+ * object keeps the values the site already uses: 0936-812-818 and
+ * 09:30–20:00.
+ */
+export const SHOP_NAP = {
+  name: "崑家汽車",
+  addressPlain: "高雄市三民區大順二路269號",
+  address: "高雄市三民區大順二路269號（肯德基斜對面）",
+  city: "高雄",
+  district: "三民區",
+  phone: "0936-812-818",
+  phoneDigits: "0936812818",
+  hours: "週一至週日 9:30-20:00",
+  hoursPublic: "每日 09:30–20:00",
+  hoursSchema: "Mo-Su 09:30-20:00",
+  opens: "09:30",
+  closes: "20:00",
+  lineId: "@825oftez",
+  lineUrl: "https://page.line.me/825oftez",
+  mapUrl: "https://maps.google.com/?q=高雄市三民區大順二路269號",
+} as const;
+
 /** Shop display name (never shorten or abbreviate in customer-facing text) */
-export const SHOP_NAME = "崑家汽車";
+export const SHOP_NAME = SHOP_NAP.name;
 
 /**
  * Founding year — single source of truth for shop age calculations.
@@ -30,28 +58,28 @@ export const FOUNDING_YEAR = 1986;
 export const yearsInBusiness = (): number => new Date().getFullYear() - FOUNDING_YEAR;
 
 /** Shop city (used for location-sanity checks) */
-export const SHOP_CITY = "高雄";
+export const SHOP_CITY = SHOP_NAP.city;
 
 /** Shop district */
-export const SHOP_DISTRICT = "三民區";
+export const SHOP_DISTRICT = SHOP_NAP.district;
 
 /** Full shop address — MUST match Google Maps + business registration */
-export const SHOP_ADDRESS = "高雄市三民區大順二路269號（肯德基斜對面）";
+export const SHOP_ADDRESS = SHOP_NAP.address;
 
 /** Address without the landmark tail — for schema.org / machine-readable contexts */
-export const SHOP_ADDRESS_PLAIN = "高雄市三民區大順二路269號";
+export const SHOP_ADDRESS_PLAIN = SHOP_NAP.addressPlain;
 
 /** Google Maps URL */
-export const SHOP_MAP_URL = "https://maps.google.com/?q=高雄市三民區大順二路269號";
+export const SHOP_MAP_URL = SHOP_NAP.mapUrl;
 
 /** Primary contact number */
-export const SHOP_PHONE = "0936-812-818";
+export const SHOP_PHONE = SHOP_NAP.phone;
 
 /** Contact person for the phone number */
 export const SHOP_CONTACT_PERSON = "賴先生";
 
 /** Operating hours (human-readable, customer-facing in LINE replies) */
-export const SHOP_HOURS = "週一至週日 9:30-20:00";
+export const SHOP_HOURS = SHOP_NAP.hours;
 
 /**
  * Operating hours (schema.org format, for BusinessHours structured data
@@ -61,10 +89,10 @@ export const SHOP_HOURS = "週一至週日 9:30-20:00";
  * Format reference: https://schema.org/OpeningHoursSpecification
  *   Mo / Tu / We / Th / Fr / Sa / Su (no commas for ranges)
  */
-export const SHOP_HOURS_SCHEMA = "Mo-Su 09:30-20:00";
+export const SHOP_HOURS_SCHEMA = SHOP_NAP.hoursSchema;
 
 /** LINE Official Account ID */
-export const SHOP_LINE_ID = "@825oftez";
+export const SHOP_LINE_ID = SHOP_NAP.lineId;
 
 /**
  * Dealership type — used-car only.

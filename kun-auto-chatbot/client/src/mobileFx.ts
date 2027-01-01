@@ -126,7 +126,10 @@ export function mountMobileFx(): () => void {
     if (!button) return;
     const now = Date.now();
     if (!canShine(now, shineAt, shinePlayed)) return;
-    if (html.classList.contains("fx-busy")) return;
+    if (html.classList.contains("fx-busy")) {
+      window.setTimeout(maybeShine, 80);
+      return;
+    }
     shinePlayed += 1;
     shineAt = now;
     setBusy(true);

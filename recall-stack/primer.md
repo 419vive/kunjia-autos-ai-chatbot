@@ -1,20 +1,20 @@
 # Primer
 
-**Active project:** Mobile homepage scroll effects on `cursor/mobile-scroll-effects-30fd`, merged with main `d284f13` (includes #150 phone glide, #152 assembly autoplay, and #154 autoplay review fixes). Do not merge or deploy until the owner asks.
+**Active project:** Mobile homepage scroll effects on `cursor/mobile-scroll-effects-30fd`, merged with main `6bace69` (includes phone glide, assembly autoplay, and the Kaohsiung used-car page). Do not merge or deploy until the owner asks.
 
 **Done this session:**
 - Added a CTA band after featured stock: three safe lines, live unsold count, tap-to-`#stock`.
 - Line reveal runs one line at a time. Count-up goes 0→N in 800ms when visible. Photos scale 1.08→1.0 with fade. Sticky 「LINE 詢問」 shines once after the stock list, then at most once per 30s, max 3 per visit.
 - CSS `view()` handles photos when supported. One IntersectionObserver is the fallback. Motion chunk is lazy. Reduced motion and no-JS show the final state.
-- Kept desktop phone glide and assembly autoplay from main. Left HomeVehicleCard, StickyBookingBar, and main.tsx untouched by this PR.
-- Blocked session storage still allows autoplay and the skip button. A hidden tab cancels the pending scroll and leaves the finished assembly until the next scroll.
+- Kept desktop phone glide, assembly autoplay, and `/kaohsiung-used-cars` from main.
 
 **Next step:** Owner reviews the mobile-scroll-effects PR. Do not merge or deploy unless asked. Do not merge #115 or #120.
 
-**Blockers:** Full `npm test` still has pre-existing failures (LINE secrets, some DB/intent tests). Local preview uses dummy DB. This VM reports `hardwareConcurrency` 4, so older motion stays off unless that value is overridden. New homepage effects ignore that low-end gate and follow `prefers-reduced-motion` only.
+**Blockers:** NAP is unconfirmed across platforms. Full `npm test` still has pre-existing failures (LINE secrets, some DB/intent tests). Local preview uses dummy DB. This VM reports `hardwareConcurrency` 4, so older motion stays off unless that value is overridden. New homepage effects ignore that low-end gate and follow `prefers-reduced-motion` only.
 
 **Key knowledge:**
-- Address 高雄市三民區大順二路269號. Hours 每日 09:30–20:00. Phone 0936-812-818. LINE https://page.line.me/825oftez.
+- Canonical NAP: `kun-auto-chatbot/shared/shopConfig.ts` `SHOP_NAP`.
+- Landing copy: `kun-auto-chatbot/shared/kaohsiungUsedCars.ts`.
 - Production URL stays `https://claude-code-remote-production.up.railway.app`. Do not add a custom domain.
 - Homepage scroller on phones is `.home-stage`, not `window`.
 - `vehicle.list` returns available cars. Count-up uses that unsold count.
