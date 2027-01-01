@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Desktop stock hover index
+
+**Context:** A Charles Liu hover-index reel asked the stock list to fill charcoal on hover and let that car's listing photo follow the cursor. This folds into the earlier hover reveal, which had been skipped because the stock UI was photo cards.
+
+**Decision:** On desktop only, and only when `(pointer: fine) and (min-width: 1024px)` plus `data-motion=on`, homepage stock cards become rows. Hover fills the row with `--foreground` (`#1A1917`) and turns text, including the price, cream `--background` (`#F8F6F1`). Resting prices stay gold. LINE buttons stay LINE green. The listing photo follows the cursor horizontally inside the row, about 180ms, using transform and opacity. The follow script stays in the desktopEffects chunk. Mobile layout is unchanged. Phones do not download the chunk.
+
+**Why:** Bronze `#8A682E` on charcoal is 3.43:1, so the hover price switches to cream (16.27:1). Gold accent marks are untouched.
+
+**Outcome:** Main entry JS is +402 B gzip versus main. Lighthouse mobile medians stayed inside the budget. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Niche effects with phone-safe JS and curtain footer pen name
 
 **Context:** Owner asked for four used-car site effects, then required phones not to get slower. A later reel asked the curtain footer to write 「崑家汽車」 once when the footer comes into view.

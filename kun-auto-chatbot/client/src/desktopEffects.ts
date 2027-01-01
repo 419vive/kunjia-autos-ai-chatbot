@@ -2,11 +2,13 @@
 
 import { allowUiMotion } from "@/lib/motionPolicy";
 import { canRevealFooter } from "@/lib/footerReveal";
+import { HOVER_INDEX_MS, HOVER_PHOTO_WIDTH, hoverPhotoX } from "@/lib/hoverIndex";
 import { MAGNETIC_MS, magneticOffset } from "@/lib/magnetic";
 import { FOOTER_BRAND_PATHS, FOOTER_BRAND_VIEWBOX } from "@/lib/footerBrandPaths";
 
 const DESKTOP_MQ = "(pointer: fine) and (min-width: 1024px)";
 const ROOT_CLASS = "footer-reveal";
+const HOVER_CLASS = "hover-index";
 
 function desktopPointer(): boolean {
   return window.matchMedia(DESKTOP_MQ).matches;
@@ -114,13 +116,81 @@ function updateFooterPen() {
   if (!penStarted && footerUncovered()) startFooterPen();
 }
 
+function clearHoverIndex() {
+  document.documentElement.classList.remove(HOVER_CLASS);
+  document.querySelectorAll<HTMLImageElement>(".hover-index-photo").forEach((photo) => {
+    photo.style.opacity = "0";
+  });
+}
+
+function bindHoverRow(card: HTMLElement) {
+  const src = card.dataset.hoverPhoto?.trim();
+  if (!src) return;
+  if (card.dataset.hoverBound === "1") {
+    const existing = card.querySelector<HTMLImageElement>(".hover-index-photo");
+    if (existing && existing.getAttribute("src") !== src) existing.src = src;
+    return;
+  }
+  card.dataset.hoverBound = "1";
+
+  let photo = card.querySelector<HTMLImageElement>(".hover-index-photo");
+  if (!photo) {
+    photo = document.createElement("img");
+    photo.className = "hover-index-photo";
+    photo.alt = "";
+    photo.decoding = "async";
+    photo.setAttribute("aria-hidden", "true");
+    card.appendChild(photo);
+  }
+  if (photo.getAttribute("src") !== src) photo.src = src;
+
+  const place = (clientX: number, animate: boolean) => {
+    const box = card.getBoundingClientRect();
+    const specs = card.querySelector(".spec-rows")?.getBoundingClientRect();
+    const actions = card.querySelector(".stock-actions")?.getBoundingClientRect();
+    const minX = specs ? Math.max(0, specs.right - box.left + 8) : 0;
+    const laneMax = actions ? actions.left - box.left - HOVER_PHOTO_WIDTH - 8 : box.width - HOVER_PHOTO_WIDTH;
+    const maxX = Math.max(minX, laneMax);
+    const x = hoverPhotoX(clientX, box.left, box.width, HOVER_PHOTO_WIDTH, minX, maxX);
+    photo!.style.transition = animate
+      ? `transform ${HOVER_INDEX_MS}ms ease-out, opacity ${HOVER_INDEX_MS}ms ease-out`
+      : "none";
+    photo!.style.transform = `translate(${x}px, -50%)`;
+    photo!.style.opacity = "1";
+  };
+
+  card.addEventListener("pointerenter", (event) => {
+    if (!allowUiMotion() || !desktopPointer()) return;
+    place(event.clientX, true);
+  });
+  card.addEventListener("pointermove", (event) => {
+    if (!allowUiMotion() || !desktopPointer()) return;
+    place(event.clientX, true);
+  });
+  card.addEventListener("pointerleave", () => {
+    photo!.style.transition = `opacity ${HOVER_INDEX_MS}ms ease-out`;
+    photo!.style.opacity = "0";
+  });
+}
+
+function updateHoverIndex() {
+  if (!allowUiMotion() || !desktopPointer()) {
+    clearHoverIndex();
+    return;
+  }
+  document.documentElement.classList.add(HOVER_CLASS);
+  document.querySelectorAll<HTMLElement>(".stock-card[data-hover-photo]").forEach(bindHoverRow);
+}
+
 function scan() {
   if (!desktopPointer()) {
     clearFooterReveal();
+    clearHoverIndex();
     if (!penStarted) resetFooterPen();
     return;
   }
   document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach(bindMagnetic);
+  updateHoverIndex();
   updateFooterReveal();
   updateFooterPen();
 }
