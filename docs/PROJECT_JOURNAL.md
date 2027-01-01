@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Stock phone review fixes
+
+**Context:** Review on PR #150 found the overlay height omitted the 8px caption gap, listing updates in place did not repaint the phone, and the placement test used a narrower box than the runtime overlay.
+
+**Decision:** Placement uses the rendered 188×336 overlay. The stock observer also watches `data-stock-status`, LINE `href`, and text changes. The placement test uses a desktop row and the runtime box. The LINE bubble stays LINE green, as specified. A failed decorative chunk still leaves the card buttons in place.
+
+**Why:** The phone must not cover the inquiry buttons, and a sold or repriced card must not keep a stale inquiry.
+
+**Outcome:** Helper tests cover the runtime box. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Hide the stock phone when its car is offscreen
 
 **Context:** Review on PR #150 noted that scroll progress was mapped across the whole grid onto only the in-stock cards. After a car scrolled away, placement clamped the phone into the viewport, so a clickable inquiry could float over a different listing.

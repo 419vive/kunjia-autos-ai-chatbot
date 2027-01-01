@@ -5,6 +5,8 @@ import {
   PHONE_CAPTION_H,
   PHONE_FRAME_H,
   PHONE_FRAME_W,
+  PHONE_OVERLAY_H,
+  PHONE_OVERLAY_W,
   cardVisibleEnough,
   glideStopForCards,
   isInStockStatus,
@@ -129,7 +131,8 @@ function paint(root: HTMLElement) {
     photo: asRect(from.querySelector(".photo-frame")),
     price: asRect(from.querySelector(".text-gold")),
     actions: asRect(from.querySelector(".stock-actions")),
-    phoneW: 188,
+    phoneW: PHONE_OVERLAY_W,
+    phoneH: PHONE_OVERLAY_H,
     viewW: window.innerWidth,
     viewH: window.innerHeight,
   });
@@ -138,7 +141,8 @@ function paint(root: HTMLElement) {
     photo: asRect(to.querySelector(".photo-frame")),
     price: asRect(to.querySelector(".text-gold")),
     actions: asRect(to.querySelector(".stock-actions")),
-    phoneW: 188,
+    phoneW: PHONE_OVERLAY_W,
+    phoneH: PHONE_OVERLAY_H,
     viewW: window.innerWidth,
     viewH: window.innerHeight,
   });
@@ -147,10 +151,10 @@ function paint(root: HTMLElement) {
   const phoneBox = {
     left: x,
     top: y,
-    right: x + 188,
-    bottom: y + PHONE_FRAME_H + PHONE_CAPTION_H,
-    width: 188,
-    height: PHONE_FRAME_H + PHONE_CAPTION_H,
+    right: x + PHONE_OVERLAY_W,
+    bottom: y + PHONE_OVERLAY_H,
+    width: PHONE_OVERLAY_W,
+    height: PHONE_OVERLAY_H,
   };
   const fromRect = asRect(from)!;
   const toRect = asRect(to)!;
@@ -199,8 +203,15 @@ export function mountPhoneGlide(): () => void {
   reduceMq.addEventListener("change", schedule);
   const observer = new MutationObserver(schedule);
   const stock = document.getElementById("stock");
-  if (stock) observer.observe(stock, { childList: true, subtree: true });
-  else observer.observe(document.documentElement, { childList: true, subtree: true });
+  const watch = {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["data-stock-status", "href"],
+    characterData: true,
+  };
+  if (stock) observer.observe(stock, watch);
+  else observer.observe(document.documentElement, watch);
 
   return () => {
     observer.disconnect();

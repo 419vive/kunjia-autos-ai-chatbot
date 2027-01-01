@@ -4,6 +4,9 @@ export const PHONE_GLIDE_HOLD = 0.64;
 export const PHONE_FRAME_W = 148;
 export const PHONE_FRAME_H = 292;
 export const PHONE_CAPTION_H = 36;
+export const PHONE_GAP = 8;
+export const PHONE_OVERLAY_W = 188;
+export const PHONE_OVERLAY_H = PHONE_FRAME_H + PHONE_GAP + PHONE_CAPTION_H;
 
 export type GlideRect = {
   left: number;
@@ -147,8 +150,8 @@ export function placePhoneOverCard(input: {
   viewW: number;
   viewH: number;
 }): { x: number; y: number } {
-  const phoneW = input.phoneW ?? PHONE_FRAME_W;
-  const phoneH = input.phoneH ?? PHONE_FRAME_H + PHONE_CAPTION_H;
+  const phoneW = input.phoneW ?? PHONE_OVERLAY_W;
+  const phoneH = input.phoneH ?? PHONE_OVERLAY_H;
   const { card, photo, price, viewW, viewH } = input;
   const actions = input.actions ?? null;
   const forbidden: GlideRect[] = [];
