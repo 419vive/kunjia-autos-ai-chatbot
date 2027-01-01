@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Homepage night-drive hero
+
+**Context:** The owner asked for a Kaohsiung night-drive homepage hero, then a desktop scene change into `#stock` when the scroll-scrubbed video ends. Main is `912d902` after the assembly removal, design rules, and mobile scroll effects.
+
+**Decision:** Put `DriveHero` at the top of the homepage. Desktop fine-pointer visitors with motion scrub `/hero/hero-drive.webm` (mp4 fallback) over a 150vh sticky section. Phones, coarse pointers, reduced motion, and Save-Data keep a still image and never download the video. Overlay copy comes from `SHOP_NAP`. Near the end of the scrub the last frame scales, then fades as the sticky pin releases, and the `#stock` heading plus the first row of cards rise with scroll. Transform and opacity only, rAF-throttled, no scroll-jacking. Reduced motion skips the transition. The scrub code stays in a lazy chunk.
+
+**Why:** The night drive is the new first scene. The stock list is the destination of 「看在售車輛」. Walk-in, welcome, featured, and filters still sit between the hero and `#stock`, so the stock rise runs when that list enters the viewport.
+
+**Outcome:** Typecheck, hero/SEO/mobileFx tests, production build, and Playwright smoke passed. Main entry JS is +966 B gzip versus `912d902`. Lighthouse mobile performance 44 → 52, LCP 16313 → 15826 ms, CLS 0.0006, TBT 535 → 243. Draft PR. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Merge assembly removal into mobile scroll effects
 
 **Context:** PR #156 removed the homepage 3D car assembly and merged to main as `4f3cd1e`. PR #151 conflicted again.
