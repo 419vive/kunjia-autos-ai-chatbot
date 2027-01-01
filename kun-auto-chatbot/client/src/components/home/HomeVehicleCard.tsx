@@ -191,7 +191,7 @@ export default function HomeVehicleCard({
               onClick={(e) => e.stopPropagation()}
               className="btn-line"
             >
-              LINE 詢問這台
+              LINE 詢問這台車
             </a>
             <div className="stock-secondary">
               <a

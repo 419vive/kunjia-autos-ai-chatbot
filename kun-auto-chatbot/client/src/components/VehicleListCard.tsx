@@ -109,7 +109,7 @@ export function VehicleListCard({
             rel="noopener noreferrer"
             className="btn-line min-h-12"
           >
-            LINE 詢問這台
+            LINE 詢問這台車
           </a>
           <a href={`/vehicle/${vehicle.id}`} className="btn-detail min-h-12">
             看詳細

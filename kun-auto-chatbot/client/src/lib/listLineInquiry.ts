@@ -1,4 +1,4 @@
-/** Brand and list-page LINE prefill. Same text the 「LINE 詢問這台」 button sends. */
+/** Brand and list-page LINE prefill. Same text the 「LINE 詢問這台車」 button sends. */
 
 import { SHOP_LINE_PAGE, homePriceOf, type HomeLineVehicle } from "./homeLineInquiry";
 

@@ -52,6 +52,7 @@
   --radius: 3px;
   /* Warm-paper showroom. Hex references live in docs/DESIGN.md. */
   --gold: oklch(0.540 0.087 78.4);
+  --accent-pop: #FFC233;
   --gold-foreground: oklch(1 0 0);
   --line: oklch(0.724 0.205 148.6);
   --line-foreground: oklch(1 0 0);
@@ -275,9 +276,14 @@ html.runway-clear-floats .home-chat-label {
   line-height: 1.55;
 }
 
+.stock-card {
+  outline: 2px solid transparent;
+  outline-offset: 0;
+}
+
 .public-stage .stock-card {
   overflow: visible;
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out, outline-color 180ms ease-out;
 }
 
 .public-stage .stock-card .photo-frame {
@@ -292,9 +298,17 @@ html.runway-clear-floats .home-chat-label {
 
 @media (hover: hover) and (pointer: fine) {
   .public-stage .stock-card:hover,
-  .public-stage .stock-card:focus-within {
+  .public-stage .stock-card:focus-within,
+  .home-stage .stock-card:hover,
+  .home-stage .stock-card:focus-within,
+  html.js-reveal .home-stage .stock-card.is-in:hover,
+  html.js-reveal .home-stage .stock-card.is-in:focus-within {
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgb(26 25 23 / 0.10);
+    outline-color: var(--accent-pop);
+    box-shadow:
+      0 0 16px color-mix(in oklab, var(--accent-pop) 55%, transparent),
+      0 10px 24px rgb(26 25 23 / 0.10);
+    transition: transform 180ms ease-out, box-shadow 180ms ease-out, outline-color 180ms ease-out;
   }
 }
 
@@ -362,5 +376,6 @@ html.runway-clear-floats .home-chat-label {
   .stock-card:hover,
   .stock-card:focus-within {
     transform: none;
+    transition: none;
   }
 }

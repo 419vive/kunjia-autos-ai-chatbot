@@ -34,17 +34,18 @@ Hex values below are the published references. CSS stores most of them as oklch.
 | Text | `--foreground` | `#1A1917` | `oklch(0.214 0.004 84.6)` | Body and headings |
 | Muted text | `--muted-foreground` | `#5A564F` | `oklch(0.455 0.012 81.8)` | Captions, spec labels |
 | Bronze | `--gold` | `#8A682E` | `oklch(0.540 0.087 78.4)` | Prices, eyebrows, focus rings |
-| Gold accent | `--accent-pop` | `#FFC233` | homepage only, raw hex | Four homepage marks (see below) |
+| Gold accent | `--accent-pop` | `#FFC233` | raw hex | Homepage marks, plus the stock-card hover and focus glow |
 | LINE green | `--line` | `#06C755` | `oklch(0.724 0.205 148.6)` | LINE controls only |
 | LINE label | `--line-foreground` | `#FFFFFF` | `oklch(1 0 0)` | Default LINE button text |
 | Primary fill | `--primary` | `#171717` | `oklch(0.205 0 0)` | Non-LINE charcoal buttons |
 | Showroom green | `--showroom-green` | fallback `#1d4438` | `oklch(0.32 0.04 160)` | Homepage walk-in header and stage |
 
-`--accent-pop` (`#FFC233`) is limited in `home-premium.css` to:
+`--accent-pop` (`#FFC233`) is used for:
 
 1. The keyword 「實車」
 2. The featured-stock label
-3. The 4px rule above `#featured`  
+3. The 4px rule above `#featured`
+4. The 2px outline and soft glow on a hovered or keyboard-focused stock card  
    The outline on the entrance secondary button also uses it. Prices, mileage, photos, LINE, and phone stay off this gold.
 
 `--accent-pop-ink` (`#8A5300`) is defined and unused. `--accent-pop-on` is `#1A1917`.
@@ -123,7 +124,7 @@ There is no custom spacing theme. Use the Tailwind default scale already in the 
 | Public cards and `.btn-*` | `var(--radius)` (3px) |
 | Homepage logo / phone chip | 2px |
 | Container | full width; padding 1rem, 1.5rem from 640px, 2rem from 1024px; max-width 1280px from 1024px |
-| Stock grid | 1 column; 2 from 768px; 3 from 1100px. Gap `2.5rem 1.5rem`; cleanup uses 48px |
+| Stock grid | 1 column; 2 from 768px; 3 from 1024px. Gap `2.5rem 1.5rem`; cleanup uses 48px |
 | Stock card padding | `p-4 md:p-5`; cleanup 20px / 24px |
 | Inner section | `.inner-section` `2.5rem 0` |
 | Featured block | `5rem 0 3.5rem`; phone cleanup 72px |
@@ -136,12 +137,12 @@ Shadows:
 | Surface | Live shadow |
 |---|---|
 | Stock cards, shadcn `Card` | `none` / `shadow-none` |
+| Stock card hover / focus | 2px `--accent-pop` outline plus `0 0 16px` gold glow. Fine pointer only. |
 | Hairline | `1px solid var(--border)` |
-| Phone-glide device | `0 10px 24px rgb(26 25 23 / 0.12)` |
 | Shop board | `0 4px 8px rgba(0, 0, 0, 0.12)` |
 | Runway loupe | `0 8px 24px rgba(0, 0, 0, 0.18)` |
 
-**Current inconsistency:** `--radius-sm` computes to a negative value. Walk-in buttons use 8px radius. Phone-glide chrome uses 12–22px. shadcn dialogs, badges, and some inputs use `rounded-lg` / `rounded-md`. New public cards and CTAs stay on `var(--radius)`.
+**Current inconsistency:** `--radius-sm` computes to a negative value. Walk-in buttons use 8px radius. The desktop LINE hover bubble uses a LINE-style rounded shape. shadcn dialogs, badges, and some inputs use `rounded-lg` / `rounded-md`. New public cards and CTAs stay on `var(--radius)`.
 
 **Current inconsistency:** depth on public cards is the hairline, not a drop shadow. Overlay chrome already has the shadows listed above.
 
@@ -156,7 +157,8 @@ Shared easing on the homepage: `--ease-enter` and `--ease-hover` = `cubic-bezier
 | Motion | Duration | Easing | Where |
 |---|---|---|---|
 | Booking tile color | 180ms | `cubic-bezier(0.22, 1, 0.36, 1)` | `booking-picker.css`, only when `data-motion=on` |
-| Hover index photo | 180ms | — | `hoverIndex.ts` |
+| Stock card gold hover | 180ms | `ease-out` | outline and glow, fine pointer only |
+| LINE hover bubble | 0ms | — | pre-rendered text, shown on pointerenter and focus |
 | Magnetic return | 250ms | same cubic | `magnetic.ts`; follow uses 80ms linear |
 | Favorite fly / pulse | 280ms | same cubic | `favoriteFly.ts`, `motion.css` |
 | Masthead settle | 280ms | `--ease-enter` | `home-premium.css` |
@@ -177,9 +179,9 @@ Shared easing on the homepage: `--ease-enter` and `--ease-hover` = `cubic-bezier
 |---|---|
 | Prefer transform and opacity | Homepage comment and most reveals. |
 | One moving effect at a time | Not enforced in code. New work should not start a second decorative motion while another is running. |
-| `prefers-reduced-motion` | Show the final state. Reveals add `is-in` immediately. Runway and phone glide stop or hide. |
+| `prefers-reduced-motion` | Show the final state. Reveals add `is-in` immediately. Runway and the LINE hover bubble stop or hide. |
 | Low-end / save-data | `allowUiMotion()` is false when `hardwareConcurrency <= 4` or `saveData`. `html[data-motion=off]`. |
-| Lazy-load motion code | `desktopEffects` loads only for `(pointer: fine) and (min-width: 1024px)`. `phoneGlide`, featured cover, booking picker, gallery, and vehicle video use dynamic `import()`. |
+| Lazy-load motion code | `desktopEffects` loads only for `(pointer: fine) and (min-width: 1024px)`. Featured cover, booking picker, gallery, and vehicle video use dynamic `import()`. |
 | Grain / parallax | Optional, not the default for a new page. |
 | Phones | No heavy 3D. |
 
@@ -213,13 +215,13 @@ Keep the live labels. Do not rename them.
 
 | Card | Labels and actions | Source |
 |---|---|---|
-| Homepage stock `HomeVehicleCard` | Status badge **已售出** or **已預訂** when not available. Actions **LINE 詢問這台** and **看詳細**. Photo 4:3. Price `text-gold tabular-nums`. Specs 年式 / 里程 / 外裝 / 排氣量. | `HomeVehicleCard.tsx` |
-| List `VehicleListCard` | Badge **在售** / **已預訂** / **已售出**. Same two actions. | `VehicleListCard.tsx` |
+| Homepage stock `HomeVehicleCard` | Status badge **已售出** or **已預訂** when not available. Actions **LINE 詢問這台車**, **看詳細**, and **加入比較**. Photo 4:3. Price `text-gold tabular-nums`. Specs `年式 · 里程 · 外裝 · 排氣量`. Desktop hover or focus shows the prefilled LINE bubble and the gold card glow. | `HomeVehicleCard.tsx` |
+| List `VehicleListCard` | Badge **在售** / **已預訂** / **已售出**. Actions **LINE 詢問這台車** and **看詳細**. Same photo, price, specs, gold hover, and desktop LINE bubble. | `VehicleListCard.tsx` |
 | Featured row | Badge **新到車** on the newest car. Link **看這台車**. Cover copy **新到車 · 拉開車罩**. | `FeaturedAccordion.tsx`, `featuredStock.ts` |
 | Runway | **LINE 詢問這台車** | `CarRunway.tsx` |
 | Vehicle page | **LINE 詢問這台**, or **LINE 詢問類似車款** when sold. **預約看車**. | `VehicleLanding.tsx` |
 
-**Current inconsistency:** the inquiry label is **LINE 詢問這台** on stock and list cards, and **LINE 詢問這台車** on the runway. Keep the label that the surface already uses. Do not invent a fourth wording.
+Stock cards, list cards, and the runway use **LINE 詢問這台車**. The vehicle page keeps **LINE 詢問這台**, or **LINE 詢問類似車款** when sold.
 
 Missing photo: Lucide car silhouette on `--muted`. Missing price: **售價未提供**.
 
@@ -227,9 +229,9 @@ Homepage LINE prefill lives in `client/src/lib/homeLineInquiry.ts`.
 
 ### Primary LINE CTA
 
-Homepage stock LINE button: `.btn-line`, label **LINE 詢問這台**, min-height 48px, cleanup 56px / 19px.
+Homepage stock LINE button: `.btn-line`, label **LINE 詢問這台車**, min-height 48px, cleanup 56px / 19px.
 
-Vehicle and list cards use the same **LINE 詢問這台** wording.
+List cards use the same **LINE 詢問這台車** wording. The vehicle page keeps **LINE 詢問這台**.
 
 ### Book a viewing
 

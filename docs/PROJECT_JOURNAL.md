@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Gold stock-card hover and LINE 詢問這台車
+
+**Context:** After the card grid, the owner asked for a soft gold hover on the card under the pointer and on the keyboard-focused card. The main button label is 「LINE 詢問這台車」. The zero-delay LINE bubble stays.
+
+**Decision:** On a fine pointer, `:hover` and `:focus-within` draw a 2px `--accent-pop` outline and a soft gold glow over 180ms ease-out. The outline does not change border width. Touch layouts get no hover glow. Rebased onto main `4f3cd1e`.
+
+**Why:** The gold edge marks the active card without moving the grid. The owner named `#FFC233`, which is the `--accent-pop` token.
+
+**Outcome:** Pending verification. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Stock card grid and instant LINE bubble
 
 **Context:** The owner replaced the one-row stock list and the gliding phone with a card grid. Jerry then required the per-card LINE bubble to show the correct prefilled message with no perceived hover delay.

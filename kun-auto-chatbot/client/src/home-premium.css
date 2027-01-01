@@ -894,7 +894,9 @@ html[data-motion="off"] .home-stage .featured-card-lift {
   background: var(--card);
   box-shadow: none;
   overflow: visible;
-  transition: border-color 240ms var(--ease-hover), transform 180ms var(--ease-hover), box-shadow 180ms var(--ease-hover);
+  outline: 2px solid transparent;
+  outline-offset: 0;
+  transition: outline-color 180ms ease-out, transform 180ms ease-out, box-shadow 180ms ease-out;
 }
 
 .home-stage .stock-card:hover,
@@ -906,7 +908,10 @@ html[data-motion="off"] .home-stage .featured-card-lift {
   .home-stage .stock-card:hover,
   .home-stage .stock-card:focus-within {
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgb(26 25 23 / 0.10);
+    outline-color: var(--accent-pop);
+    box-shadow:
+      0 0 16px color-mix(in oklab, var(--accent-pop) 55%, transparent),
+      0 10px 24px rgb(26 25 23 / 0.10);
   }
 }
 
@@ -928,15 +933,18 @@ html.js-reveal .home-stage .stock-card.is-in {
     opacity 420ms var(--ease-enter),
     transform 420ms var(--ease-enter),
     clip-path 420ms var(--ease-enter),
-    border-color 240ms var(--ease-hover),
-    box-shadow 180ms var(--ease-hover);
+    outline-color 180ms ease-out,
+    box-shadow 180ms ease-out;
 }
 
 @media (hover: hover) and (pointer: fine) {
   html.js-reveal .home-stage .stock-card.is-in:hover,
   html.js-reveal .home-stage .stock-card.is-in:focus-within {
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgb(26 25 23 / 0.10);
+    outline-color: var(--accent-pop);
+    box-shadow:
+      0 0 16px color-mix(in oklab, var(--accent-pop) 55%, transparent),
+      0 10px 24px rgb(26 25 23 / 0.10);
   }
 }
 
