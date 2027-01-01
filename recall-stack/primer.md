@@ -8,7 +8,7 @@
 - Each in-stock card pre-renders its LINE message. Desktop hover or focus shows that bubble immediately.
 - The gliding phone stays removed. Stock-card tilt, cinematic chapters, and the vehicle gallery stay.
 
-**Next step:** Finish the rebase, then check, build, smoke, and remeasure against `6072d61`. Do not merge or deploy unless asked. Do not merge PRs #115 or #120.
+**Next step:** Check, build, smoke, and remeasure against `6072d61`. Do not merge or deploy unless asked. Do not merge PRs #115 or #120.
 
 **Blockers:** Full `npm test` still has pre-existing failures. This VM reports `hardwareConcurrency` 4, so decorative motion stays off unless that value is overridden. The LINE bubble does not depend on `data-motion`.
 

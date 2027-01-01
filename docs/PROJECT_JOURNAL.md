@@ -22,7 +22,7 @@
 
 **Why:** The gold edge marks the active card without moving the grid. The owner named `#FFC233`, which is the `--accent-pop` token.
 
-**Outcome:** Desktop hover and keyboard focus show the gold outline. Pointerenter-to-bubble text measured at 0ms. Not merged or deployed.
+**Outcome:** Desktop hover and keyboard focus show the gold outline. Pointerenter-to-bubble text measured at 0ms. Rebased onto `2441969`. Entry gzip +188 B. Homepage and brand mobile medians stayed inside the budget. Not merged or deployed.
 
 ---
 
