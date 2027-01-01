@@ -14,6 +14,42 @@
 
 ---
 
+## 2027-01-01 — Cancel assembly mounts that lose the canvas
+
+**Context:** Sourcery noted that a cancelled assembly mount could finish loading, build a renderer on the shared canvas, and then dispose that context after a newer mount had started.
+
+**Decision:** Load the GLB and HDRI before creating the renderer. Abort a cancelled mount before it touches the canvas. Queue mounts so a later interactive pass waits until the previous mount has released the canvas.
+
+**Why:** Desktop capability can flip while the lazy scene is still loading. A stale dispose on the shared canvas left the assembly blank.
+
+**Outcome:** Cancelled loads no longer construct a scene. A stalled same-origin HDRI still leaves the static fallback on screen. Old tabs that request the removed demo model also fall back to that picture. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Assembly ground shadow without ghost reflection
+
+**Context:** Review of PR #148 found the ground reflection under the car rendered as a pale wireframe of interior edges. That read as broken, not as a reflection.
+
+**Decision:** Remove the inverted mirror clone and keep only the soft contact shadow on the cream canvas. Re-render the mobile fallback from the fixed 100% frame. Confirm the assembled roof sits fully inside the canvas.
+
+**Why:** A faint inverted clone leaked chassis, glass, and cabin edges. A contact shadow grounds the car without those lines.
+
+**Outcome:** Desktop 0/50/100, mobile fallback, and the assembly GIF show a solid car over a soft shadow. Fallback WebP is 7,600 bytes and AVIF is 6,946 bytes. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Realistic car-assembly model and lighting
+
+**Context:** After PR #147 landed on main, the owner said the homepage assembly car looked fake. The brief asked for a higher-fidelity unbranded CC0 sedan, physical paint and glass, studio HDRI reflections, and the same four assembly stages.
+
+**Decision:** Replace `demo-sedan.glb` with tevy Family Sedan LOD0 (`family-sedan.glb`, CC0) and light it with Poly Haven Studio Small 01 1k (CC0). Keep Meshopt compression. Paint is deep green-black `#2c463c` with clearcoat. Glass uses transmission. Tyres, alloy rims, brake discs, chrome, and dark leather are separate physical materials. The renderer stays transparent over the cream paper canvas, with a soft contact shadow and a faint body reflection. CSP allows `wasm-unsafe-eval` for the Meshopt decoder and `blob:` connects for embedded GLB textures. Headlines, the note line, buttons, and Scrolltide beats stay unchanged.
+
+**Why:** The previous white mesh read as plastic. A named-part sedan can still split into 底盤 / 輪圈 / 車室 / 車身, and the GLB plus HDRI stay under 3 MB. Desktop-only lazy loading keeps the mobile homepage off the 3D path.
+
+**Outcome:** Assembly unit tests, `npm run check`, production build, and smoke passed. Main entry gzip grew by 769 bytes versus main. Five-run mobile Lighthouse medians stayed inside the budget. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Desktop scroll car-assembly section
 
 **Context:** Owner asked for a desktop-only homepage assembly scene after the walk-in hero. A later note asked to follow Scrolltide AI Studio pinned-scroll practices (progress mapping, beat holds, preload near the viewport, one scroll moment, reduced-motion fallback) without copying that library's assets or house style.

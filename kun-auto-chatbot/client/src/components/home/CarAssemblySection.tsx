@@ -10,7 +10,8 @@ import { getHomeScroller } from "./homeScroller";
 import { CarAssemblyFallbackFigure } from "./CarAssemblyStatic";
 
 const LINE_HREF = "https://page.line.me/825oftez";
-const MODEL_URL = "/models/demo-sedan.glb";
+const MODEL_URL = "/models/family-sedan.glb";
+let assemblyMountGate = Promise.resolve();
 
 class AssemblyErrorBoundary extends Component<{ children: ReactNode; onFail: () => void }, { failed: boolean }> {
   state = { failed: false };
@@ -85,6 +86,17 @@ export default function CarAssemblySection() {
     let loaded = false;
     let last = -1;
     let frame = 0;
+    const abort = new AbortController();
+    let released = false;
+    let releaseGate = () => {};
+    const previousGate = assemblyMountGate;
+    assemblyMountGate = new Promise<void>((resolve) => {
+      releaseGate = () => {
+        if (released) return;
+        released = true;
+        resolve();
+      };
+    });
     const scroller = getHomeScroller();
 
     const progressNow = () => {
@@ -116,19 +128,28 @@ export default function CarAssemblySection() {
       if (loaded || cancelled) return;
       loaded = true;
       preloadModel();
+      await previousGate;
+      if (cancelled) {
+        releaseGate();
+        return;
+      }
       try {
         const mod = await import("@/carAssemblyScene");
         if (cancelled) return;
-        handle = await mod.mountCarAssembly(canvas, host);
+        handle = await mod.mountCarAssembly(canvas, host, abort.signal);
         if (cancelled) {
           handle.dispose();
+          handle = null;
           return;
         }
         setReady3d(true);
         last = -1;
         schedule();
-      } catch {
-        if (!cancelled) setFailed(true);
+      } catch (error) {
+        const aborted = abort.signal.aborted || (error instanceof DOMException && error.name === "AbortError");
+        if (!cancelled && !aborted) setFailed(true);
+      } finally {
+        releaseGate();
       }
     };
 
@@ -167,11 +188,13 @@ export default function CarAssemblySection() {
     window.addEventListener("resize", onResize);
     return () => {
       cancelled = true;
+      abort.abort();
       io?.disconnect();
       scroller.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       if (frame) cancelAnimationFrame(frame);
       handle?.dispose();
+      if (!loaded) releaseGate();
     };
   }, [interactive, failed]);
 
