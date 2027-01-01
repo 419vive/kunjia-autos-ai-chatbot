@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Vehicle page listing-photo gallery
+
+**Context:** The single-vehicle page needed a large cinematic view of that car's real 8891 listing photos. `/vehicle/15` Lighthouse mobile LCP was already about 15s on latest main.
+
+**Decision:** Replace the old lazy gallery with `VehiclePhotoGallery` on `/vehicle/:id`. Photos stay on the listing `photoUrls`. First photo is eager with `fetchpriority=high` and explicit dimensions. Other gallery images stay lazy. Thumbnails wait until the first photo loads and the main thread is idle. Vehicle HTML drops homepage hero image preloads and preloads that car's first listing photo. LINE inquiry uses `homeLineInquiryUrl`. Sold and newest labels stay. Gallery CSS and JS stay in the vehicle route chunk.
+
+**Why:** A larger photo view must not make the already slow vehicle LCP worse, and homepage hero preloads were competing with the car photo.
+
+**Outcome:** Rebased onto main `2441969`. Typecheck, build, SEO/gallery tests, and Playwright smoke passed. Main entry JS is +24 B gzip. Lighthouse mobile medians versus latest main: `/vehicle/15` performance 56 → 60, LCP 15127 → 12383 ms, CLS 0, TBT 430 → 394; `/` performance 51 → 53, LCP 12120 → 12119 ms, CLS 0.001, TBT 655 → 593. Draft PR only. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Homepage night-drive hero
 
 **Context:** The owner asked for a Kaohsiung night-drive homepage hero, then a desktop scene change into `#stock` when the scroll-scrubbed video ends. Main later moved to `059725a` with the GSC long-question answers.

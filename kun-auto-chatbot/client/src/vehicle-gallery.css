@@ -1,0 +1,201 @@
+/* Single-vehicle photo gallery. Lives in the vehicle route chunk. */
+
+.vehicle-showroom-photo {
+  width: 100%;
+}
+
+.vehicle-showroom-photo .vehicle-gallery {
+  overflow: visible;
+  border-left: 0;
+  border-right: 0;
+}
+
+.vehicle-photo-gallery {
+  background: var(--card);
+}
+
+.vpg-stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--muted);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+@media (min-width: 960px) {
+  .vpg-stage {
+    aspect-ratio: auto;
+    height: min(62vh, 640px);
+  }
+}
+
+.vpg-stage:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.vpg-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--muted);
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 400ms ease-out, transform 400ms ease-out;
+  pointer-events: none;
+}
+
+.vpg-slide.is-under,
+.vpg-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.vpg-slide.is-active {
+  pointer-events: auto;
+}
+
+.vpg-slide.is-entering {
+  animation: vpg-in 400ms ease-out;
+}
+
+@keyframes vpg-in {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.vpg-empty {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-foreground);
+}
+
+.vpg-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: none;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-50%);
+  background: color-mix(in oklch, var(--foreground) 62%, transparent);
+  color: var(--card);
+}
+
+.vpg-nav-prev { left: 0.5rem; }
+.vpg-nav-next { right: 0.5rem; }
+
+@media (min-width: 768px) {
+  .vpg-nav { display: flex; }
+}
+
+.vpg-counter {
+  position: absolute;
+  left: 50%;
+  bottom: 0.75rem;
+  z-index: 2;
+  transform: translateX(-50%);
+  min-height: 2.75rem;
+  padding: 0 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  background: var(--foreground);
+  color: var(--primary-foreground);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.vpg-badge {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 2;
+  background: var(--foreground);
+  color: var(--primary-foreground);
+  padding: 0.35rem 0.65rem;
+  font-size: 0.75rem;
+}
+
+.vpg-expand {
+  position: absolute;
+  right: 0.75rem;
+  top: 0.75rem;
+  z-index: 2;
+  display: flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in oklch, var(--foreground) 62%, transparent);
+  color: var(--card);
+}
+
+.vpg-wish {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2;
+}
+
+.vpg-thumbs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  min-height: calc(3.375rem + 1.5rem);
+  padding: 0.75rem;
+  border-top: 1px solid var(--border);
+  scrollbar-width: thin;
+}
+
+.vpg-thumb {
+  flex: 0 0 auto;
+  width: 4.5rem;
+  height: 3.375rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  background: var(--muted);
+  overflow: hidden;
+}
+
+.vpg-thumb[aria-current="true"] {
+  border-color: var(--foreground);
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.vpg-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vpg-slide,
+  .vpg-slide.is-entering {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}
+
+html[data-motion="off"] .vpg-slide,
+html[data-motion="off"] .vpg-slide.is-entering {
+  animation: none;
+  transition: none;
+  transform: none;
+}
