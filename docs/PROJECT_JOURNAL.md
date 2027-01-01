@@ -20,7 +20,7 @@
 
 **Decision:** FLIP on homepage sort/filter uses transform only and loads its math on demand. Magnetic LINE buttons and the curtain footer load only after `(pointer: fine) and (min-width: 1024px)`. Hover image reveal skipped: there is no text-only vehicle list. Inner-page curtain footer keeps address, phone, and LINE visible; the shop name is drawn from Noto Serif TC outlines with stroke-dashoffset, about 900ms, once. Mobile and gated motion keep the name static. Homepage and vehicle pages keep the footer static so each of those pages has one decorative effect.
 
-**Outcome:** Main entry JS +384 B gzip. Desktop-only chunk stays off phones. Lighthouse mobile medians stayed inside the budget. Not merged or deployed.
+**Outcome:** After rebase onto the gold-accent main, main entry JS is +370 B gzip. Desktop-only chunk stays off phones. Lighthouse mobile medians stayed inside the budget. Not merged or deployed.
 
 ---
 
