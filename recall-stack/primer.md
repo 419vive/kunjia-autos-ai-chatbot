@@ -5,12 +5,13 @@
 **Done this session:**
 - Replaced the plastic demo sedan with CC0 tevy Family Sedan LOD0 and Poly Haven Studio Small 01.
 - Physical materials: deep green-black clearcoat paint, transmission glass, rubber tyres, alloy rims, brake discs, chrome, dark leather.
-- Transparent renderer over `#F8F6F1`, ACES tone mapping, sRGB, soft contact shadow, faint body reflection.
-- Re-rendered mobile/reduced-motion fallback WebP/AVIF from the new model.
+- Transparent renderer over `#F8F6F1`, ACES tone mapping, sRGB, soft contact shadow.
+- Removed the inverted mirror reflection after review: it drew a pale wireframe under the car.
+- Re-rendered mobile/reduced-motion fallback WebP/AVIF from the fixed 100% frame.
 - Kept headlines, 「展示動畫，實際車輛請看下方庫存」, buttons, and Scrolltide beats unchanged.
 - CSP: `wasm-unsafe-eval` for Meshopt, `blob:` for embedded GLB textures.
 
-**Next step:** Owner reviews the realistic-car PR. Do not merge or deploy unless asked.
+**Next step:** Owner reviews PR #148 after the shadow fix. Do not merge or deploy unless asked.
 
 **Blockers:** Full `npm test` still has pre-existing failures (LINE secrets, some DB/intent tests). Local preview uses dummy DB. This VM reports `hardwareConcurrency` 4, so motion stays off unless that value is overridden.
 
@@ -20,7 +21,7 @@
 - Assembly gate: `(pointer: fine) and (min-width: 1024px)` plus `html[data-motion=on]`, WebGL, `hardwareConcurrency>4`, no saveData.
 - Pin progress uses nav height from `.masthead`. Beats live in `client/src/lib/carAssembly.ts`.
 - Demo model: tevy Family Sedan LOD0, CC0, plus Poly Haven `studio_small_01_1k.hdr`, documented in `client/public/models/LICENSE.txt`.
-- GLB + HDRI = 2,739,640 bytes. Fallback WebP 8,394 bytes, AVIF 8,189 bytes.
+- GLB + HDRI = 2,739,640 bytes. Fallback WebP 7,600 bytes, AVIF 6,946 bytes.
 - Desktop effects gate: `matchMedia('(pointer: fine) and (min-width: 1024px)')` then `import('./desktopEffects')`.
 - Featured stock chunk: `import('./featuredStock')` when `#featured` nears the viewport.
 - Motion stays off when `html[data-motion=off]`, reduced motion, `hardwareConcurrency<=4`, or saveData.

@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Assembly ground shadow without ghost reflection
+
+**Context:** Review of PR #148 found the ground reflection under the car rendered as a pale wireframe of interior edges. That read as broken, not as a reflection.
+
+**Decision:** Remove the inverted mirror clone and keep only the soft contact shadow on the cream canvas. Re-render the mobile fallback from the fixed 100% frame. Confirm the assembled roof sits fully inside the canvas.
+
+**Why:** A faint inverted clone leaked chassis, glass, and cabin edges. A contact shadow grounds the car without those lines.
+
+**Outcome:** Desktop 0/50/100, mobile fallback, and the assembly GIF show a solid car over a soft shadow. Fallback WebP is 7,600 bytes and AVIF is 6,946 bytes. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Realistic car-assembly model and lighting
 
 **Context:** After PR #147 landed on main, the owner said the homepage assembly car looked fake. The brief asked for a higher-fidelity unbranded CC0 sedan, physical paint and glass, studio HDRI reflections, and the same four assembly stages.

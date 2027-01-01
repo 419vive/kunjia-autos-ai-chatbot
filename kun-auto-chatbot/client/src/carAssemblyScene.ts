@@ -6,7 +6,6 @@ import {
   CircleGeometry,
   Color,
   DirectionalLight,
-  DoubleSide,
   EquirectangularReflectionMapping,
   Group,
   HemisphereLight,
@@ -15,7 +14,6 @@ import {
   MeshStandardMaterial,
   Object3D,
   PerspectiveCamera,
-  Plane,
   PMREMGenerator,
   Scene,
   ShadowMaterial,
@@ -31,7 +29,6 @@ import { ASSEMBLY_BEATS, beatProgress, clamp01 } from "@/lib/carAssembly";
 const MODEL_URL = "/models/family-sedan.glb";
 const HDR_URL = "/models/studio_small_01_1k.hdr";
 const PAINT = new Color("#2c463c");
-const FLOOR_CLIP = new Plane(new Vector3(0, -1, 0), 0.012);
 const WHEEL_NAME = /^wheel_(FL|FR|RL|RR)$/;
 const CHASSIS_NAMES = new Set(["bays", "underbody", "exhaust"]);
 const CABIN_NAMES = new Set(["interior", "belts_headrests", "headliner", "pillar_lining", "steering_wheel", "steering_wheel_mesh"]);
@@ -266,59 +263,6 @@ function clonePartMaterials(parts: Part[]) {
     });
   }
 }
-function reflectionFade(mesh: Object3D, materialName: string): number {
-  if (ancestorName(mesh, (name) => name === "chassis" || name === "cabin")) return 0;
-  if (/glass|leather|interior|belt|screen|fabric|chassis|spring|exhaust/.test(materialName)) return 0;
-  return 0.012;
-}
-
-function copyPose(from: Object3D, to: Object3D) {
-  to.position.copy(from.position);
-  to.quaternion.copy(from.quaternion);
-  to.scale.copy(from.scale);
-  to.visible = from.visible;
-  const fromMesh = from as Mesh;
-  const toMesh = to as Mesh;
-  if (fromMesh.isMesh && toMesh.isMesh) {
-    const source = Array.isArray(fromMesh.material) ? fromMesh.material : [fromMesh.material];
-    const target = Array.isArray(toMesh.material) ? toMesh.material : [toMesh.material];
-    source.forEach((material, index) => {
-      const mirrored = target[index];
-      if (!material || !mirrored) return;
-      mirrored.opacity = material.opacity * reflectionFade(fromMesh, mirrored.name);
-      mirrored.transparent = true;
-    });
-  }
-  for (let i = 0; i < from.children.length; i += 1) {
-    copyPose(from.children[i], to.children[i]);
-  }
-}
-
-function makeReflection(car: Object3D): Object3D {
-  const reflection = car.clone(true);
-  reflection.scale.y = -1;
-  reflection.traverse((node) => {
-    const mesh = node as Mesh;
-    if (!mesh.isMesh) return;
-    mesh.castShadow = false;
-    mesh.receiveShadow = false;
-    const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-    mesh.material = materials.map((material) => {
-      const cloned = material.clone();
-      cloned.transparent = true;
-      cloned.opacity = reflectionFade(mesh, cloned.name);
-      cloned.depthWrite = false;
-      cloned.depthTest = true;
-      cloned.side = DoubleSide;
-      cloned.clippingPlanes = [FLOOR_CLIP];
-      if ("transmission" in cloned) cloned.transmission = 0;
-      return cloned;
-    });
-    mesh.material = materials.length === 1 ? mesh.material[0] : mesh.material;
-    mesh.renderOrder = 1;
-  });
-  return reflection;
-}
 
 function applyParts(parts: Part[], progress: number) {
   const p = clamp01(progress);
@@ -360,7 +304,6 @@ export async function mountCarAssembly(
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.04;
   renderer.shadowMap.enabled = true;
-  renderer.localClippingEnabled = true;
   renderer.setClearColor(0x000000, 0);
 
   const scene = new Scene();
@@ -417,8 +360,6 @@ export async function mountCarAssembly(
   }
 
   let parts: Part[];
-  let carRoot: Object3D;
-  let reflection: Object3D;
   try {
     hdr.mapping = EquirectangularReflectionMapping;
     env = pmrem.fromEquirectangular(hdr).texture;
@@ -438,11 +379,6 @@ export async function mountCarAssembly(
     parts = collectParts(car);
     clonePartMaterials(parts);
     applyParts(parts, 0);
-    carRoot = car;
-    reflection = makeReflection(car);
-    scene.add(reflection);
-    copyPose(carRoot, reflection);
-    reflection.scale.y = -1;
   } catch (error) {
     disposeGpu();
     throw error;
@@ -477,8 +413,6 @@ export async function mountCarAssembly(
     setProgress(next: number) {
       progress = clamp01(next);
       applyParts(parts, progress);
-      copyPose(carRoot, reflection);
-      reflection.scale.y = -1;
       render();
     },
     resize() {
