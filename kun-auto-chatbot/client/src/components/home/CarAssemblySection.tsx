@@ -7,9 +7,9 @@ import {
   stageFromProgress,
 } from "@/lib/carAssembly";
 import { getHomeScroller } from "./homeScroller";
+import { CarAssemblyFallbackFigure } from "./CarAssemblyStatic";
 
 const LINE_HREF = "https://page.line.me/825oftez";
-const FALLBACK_SRC = "/images/car-assembly-fallback.webp";
 const MODEL_URL = "/models/demo-sedan.glb";
 
 class AssemblyErrorBoundary extends Component<{ children: ReactNode; onFail: () => void }, { failed: boolean }> {
@@ -23,22 +23,6 @@ class AssemblyErrorBoundary extends Component<{ children: ReactNode; onFail: () 
   render() {
     return this.state.failed ? null : this.props.children;
   }
-}
-
-function FallbackFigure() {
-  return (
-    <picture>
-      <source srcSet="/images/car-assembly-fallback.avif" type="image/avif" />
-      <img
-        src={FALLBACK_SRC}
-        width={780}
-        height={520}
-        loading="lazy"
-        decoding="async"
-        alt="展示用轎車，組裝完成的示意，不是在售車輛"
-      />
-    </picture>
-  );
 }
 
 function preloadModel() {
@@ -93,7 +77,7 @@ export default function CarAssemblySection() {
 
     const progressNow = () => {
       const rect = section.getBoundingClientRect();
-      const nav = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 56;
+      const nav = document.querySelector(".masthead")?.getBoundingClientRect().height || 56;
       return pinProgress(rect.top, section.offsetHeight, window.innerHeight, nav);
     };
 
@@ -190,7 +174,7 @@ export default function CarAssemblySection() {
         </div>
 
         <div className="car-assembly-stage">
-          {!ready3d || !show3d ? <FallbackFigure /> : null}
+          {!ready3d || !show3d ? <CarAssemblyFallbackFigure /> : null}
           {show3d ? (
             <AssemblyErrorBoundary onFail={() => setFailed(true)}>
               <div ref={canvasHostRef} className={`car-assembly-canvas${ready3d ? " is-ready" : ""}`}>

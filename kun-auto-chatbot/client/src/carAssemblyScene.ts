@@ -72,6 +72,15 @@ function prepareMaterials(root: Object3D) {
   });
 }
 
+function underWheel(node: Object3D): boolean {
+  let current: Object3D | null = node;
+  while (current) {
+    if (WHEEL_NAME.test(current.name)) return true;
+    current = current.parent;
+  }
+  return false;
+}
+
 function collectParts(root: Object3D): Part[] {
   const parts: Part[] = [];
   const chassis = new Group();
@@ -80,23 +89,22 @@ function collectParts(root: Object3D): Part[] {
   chassis.name = "chassis";
   cabin.name = "cabin";
   body.name = "body";
+  root.add(chassis, cabin, body);
+  root.updateMatrixWorld(true);
 
   const bodyMeshes: Mesh[] = [];
   root.traverse((node) => {
     const mesh = node as Mesh;
-    if (mesh.isMesh && !WHEEL_NAME.test(mesh.parent?.name ?? "") && !WHEEL_NAME.test(mesh.name)) {
-      bodyMeshes.push(mesh);
-    }
+    if (mesh.isMesh && !underWheel(mesh)) bodyMeshes.push(mesh);
   });
 
+  // attach() keeps the model's parent scale (2.45) and offset; add() would drop them.
   for (const mesh of bodyMeshes) {
     const name = materialName(mesh);
-    if (CHASSIS.has(name)) chassis.add(mesh);
-    else if (CABIN.has(name)) cabin.add(mesh);
-    else body.add(mesh);
+    if (CHASSIS.has(name)) chassis.attach(mesh);
+    else if (CABIN.has(name)) cabin.attach(mesh);
+    else body.attach(mesh);
   }
-
-  root.add(chassis, cabin, body);
 
   const wheels: Object3D[] = [];
   root.traverse((node) => {
@@ -112,7 +120,7 @@ function collectParts(root: Object3D): Part[] {
 
   wheels.forEach((wheel) => {
     const side = wheel.position.x >= 0 ? 1 : -1;
-    const front = wheel.position.z >= 0 || wheel.position.y >= 0 ? 1 : -1;
+    const front = wheel.position.z < 0 ? -1 : 1;
     parts.push({
       object: wheel,
       rest: wheel.position.clone(),
@@ -233,9 +241,9 @@ export async function mountCarAssembly(
   const render = () => {
     if (disposed) return;
     const orbit = progress * Math.PI * 0.55;
-    const radius = 6.4;
-    camera.position.set(Math.sin(orbit) * radius, 1.55 + progress * 0.25, Math.cos(orbit) * radius);
-    camera.lookAt(0, 0.62, 0);
+    const radius = 7.4;
+    camera.position.set(Math.sin(orbit) * radius, 1.48 + progress * 0.22, Math.cos(orbit) * radius);
+    camera.lookAt(0, 0.58, 0);
     renderer.render(scene, camera);
   };
 

@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Desktop scroll car-assembly section
+
+**Context:** Owner asked for a desktop-only homepage assembly scene after the walk-in hero. A later note asked to follow Scrolltide AI Studio pinned-scroll practices (progress mapping, beat holds, preload near the viewport, one scroll moment, reduced-motion fallback) without copying that library's assets or house style.
+
+**Decision:** Insert `#car-assembly` between `WalkInShowroom` and the stock list. Desktop interactive mode requires fine pointer, width >= 1024px, `data-motion=on`, WebGL, `hardwareConcurrency > 4`, and no saveData. The pinned stage is 250svh. Scroll progress maps through hold/travel beats onto 底盤 / 輪圈 / 車室 / 車身. Three.js and the CC0 `demo-sedan.glb` load only when the section nears the viewport. Phones, reduced motion, and weak devices keep a static assembled picture. The homepage entry lazy-loads the section chunk only after that same near-viewport gate.
+
+**Why:** Hero LCP stays untouched. Main entry JS stays inside +1 KB gzip. Scrolltide patterns informed timing and checkpoint QA; Kunjia paper, type, and gold tokens stayed in charge.
+
+**Outcome:** `npm run check`, production build, smoke, and assembly unit tests passed. Same-session Lighthouse medians on `/` stayed inside the mobile budget. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Desktop stock hover index
 
 **Context:** A Charles Liu hover-index reel asked the stock list to fill charcoal on hover and let that car's listing photo follow the cursor. This folds into the earlier hover reveal, which had been skipped because the stock UI was photo cards.
