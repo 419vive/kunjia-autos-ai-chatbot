@@ -22,7 +22,7 @@
 
 **Why:** Those merged homepage, gallery, and desktop features are current main. The card grid still has to sit on top of them without bringing the phone overlay back.
 
-**Outcome:** Typecheck, focused unit tests, production build, and Playwright smoke 8/8 passed. Entry JS gzip is 396987 on main and 397230 on this branch (+243 B). Not merged or deployed.
+**Outcome:** Typecheck, focused unit tests, production build, and Playwright smoke 8/8 passed. Entry JS gzip is 396987 on main and 397230 on this branch (+243 B). Mobile Lighthouse medians versus `6072d61`: `/` performance 45→48, LCP 15840→15832, CLS 0→0.0006, TBT 568→566. `/brand/Toyota` performance 53→53, LCP 18554→18590, CLS 0→0, TBT 377→345. Both pages stayed inside the limits. GitHub `Build, typecheck, and smoke` passed on `ba9eaae`. Not merged or deployed.
 
 ---
 
