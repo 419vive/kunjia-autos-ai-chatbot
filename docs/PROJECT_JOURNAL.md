@@ -18,11 +18,11 @@
 
 **Context:** After the card grid, the owner asked for a soft gold hover on the card under the pointer and on the keyboard-focused card. The main button label is 「LINE 詢問這台車」. The zero-delay LINE bubble stays.
 
-**Decision:** On a fine pointer, `:hover` and `:focus-within` draw a 2px `--accent-pop` outline and a soft gold glow over 180ms ease-out. The outline does not change border width. Touch layouts get no hover glow. Rebased onto main `4f3cd1e`.
+**Decision:** On a fine pointer, `:hover` and `:focus-within` draw a 2px `--accent-pop` outline and a soft gold glow over 180ms ease-out. The outline does not change border width. Touch layouts get no hover glow. Rebased onto main `2441969`.
 
 **Why:** The gold edge marks the active card without moving the grid. The owner named `#FFC233`, which is the `--accent-pop` token.
 
-**Outcome:** Pending verification. Not merged or deployed.
+**Outcome:** Desktop hover and keyboard focus show the gold outline. Pointerenter-to-bubble text measured at 0ms. Not merged or deployed.
 
 ---
 
