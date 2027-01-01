@@ -1,0 +1,16 @@
+demo-sedan.glb
+==============
+
+Source: Open Cars, midsize sedan `sedan18`
+URL: https://github.com/qfennessy/open-cars
+File: https://github.com/qfennessy/open-cars/raw/main/cars/sedan18.glb
+Author: qfennessy / Open Cars
+License: CC0 1.0 Universal (public domain)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The model is a generic, unbranded mid-size sedan. It has no manufacturer
+name, badge, or traced production car. Wheels are separate nodes. The body
+is split at runtime by material groups (chassis, cabin, shell).
+
+This file is a demonstration model for the homepage assembly animation.
+It is not a 崑家汽車 inventory listing.
