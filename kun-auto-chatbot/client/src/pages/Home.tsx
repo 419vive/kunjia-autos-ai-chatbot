@@ -23,6 +23,7 @@ import { useHomeReveal } from "@/components/home/useHomeReveal";
 import WalkInShowroom from "@/components/home/WalkInShowroom";
 import CarAssemblyGate from "@/components/home/CarAssemblyGate";
 import { useFlipGrid } from "@/hooks/useFlipGrid";
+import BookingPickerLazy from "@/components/BookingPickerLazy";
 import "../home-premium.css";
 
 const FullscreenGallery = lazy(() => import("@/components/FullscreenGallery"));
@@ -471,6 +472,10 @@ export default function Home() {
           </div>
         )}
       </main>
+
+      <div className="container">
+        <BookingPickerLazy allowCarField />
+      </div>
 
       <section className="shop-sign" aria-labelledby="shop-sign-title">
         <div className="container">

@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — LINE visit booking picker
+
+**Context:** The shop asked for a 「預約看車」 picker on each unsold car page and on the homepage between the stock list and the contact block. There is no booking backend. The visitor picks a Taipei day and 30-minute slot, then opens LINE @825oftez with a prefilled message.
+
+**Decision:** Days and slots are computed with `Intl.DateTimeFormat` in `Asia/Taipei`. Today hides slots earlier than now + 1 hour; if none remain, today is disabled with 「今天已滿，選明天」. The LINE URL uses the official oaMessage form `https://line.me/R/oaMessage/%40825oftez/?{urlencoded message}`. A `?text=` query is wrong: LINE treats that as the draft text `text=...`. Fallback chat URL is `https://line.me/R/ti/p/%40825oftez`. The picker lazy-loads near the viewport. GA4 `booking_line_click` fires when `window.gtag` exists. Store NAP is unchanged.
+
+**Why:** Older phone visitors need large day tiles and time buttons, and the owner confirms the time in LINE. Instant confirmation is not promised.
+
+**Outcome:** Rebased onto main, which now includes the desktop car-assembly section from PR #147. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Desktop scroll car-assembly section
 
 **Context:** Owner asked for a desktop-only homepage assembly scene after the walk-in hero. A later note asked to follow Scrolltide AI Studio pinned-scroll practices (progress mapping, beat holds, preload near the viewport, one scroll moment, reduced-motion fallback) without copying that library's assets or house style.
