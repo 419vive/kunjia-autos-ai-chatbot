@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useListingCover } from "@/lib/useListingCover";
+import { homeLineInquiryUrl, homePriceOf } from "@/lib/homeLineInquiry";
 import { useHomeReveal } from "./useHomeReveal";
 
 type FeaturedCar = {
@@ -10,15 +11,26 @@ type FeaturedCar = {
   modelYear?: string | null;
   price?: string | number | null;
   priceDisplay?: string | null;
+  mileage?: string | null;
   photoUrls?: string | null;
+  status?: string | null;
 };
 
 function priceOf(car: FeaturedCar): string {
-  const display = (car.priceDisplay ?? "").trim();
-  if (display) return display;
-  const amount = Number(car.price);
-  if (!Number.isFinite(amount) || amount <= 0) return "售價未提供";
-  return `${amount}萬`;
+  return homePriceOf(car);
+}
+
+function mileageOf(car: FeaturedCar): string {
+  const raw = (car.mileage ?? "").trim();
+  return raw || "里程未提供";
+}
+
+function statusLabel(car: FeaturedCar, newest: boolean): string | null {
+  const status = car.status ?? "available";
+  if (status === "sold") return "已售出";
+  if (status === "reserved") return "已預訂";
+  if (newest) return "新到車";
+  return null;
 }
 
 function Card({ car, newest }: { car: FeaturedCar; newest: boolean }) {
@@ -60,6 +72,54 @@ function Card({ car, newest }: { car: FeaturedCar; newest: boolean }) {
         </div>
       </div>
     </article>
+  );
+}
+
+function SplitSlide({ car, newest, active }: { car: FeaturedCar; newest: boolean; active: boolean }) {
+  const name = `${car.brand} ${car.model}`.trim();
+  const year = car.modelYear ? `${car.modelYear}年` : "年份未提供";
+  const price = priceOf(car);
+  const label = statusLabel(car, newest);
+  return (
+    <div className={`featured-split-slide${active ? " is-on" : ""}`} data-split-slide>
+      <div className="featured-split-name-mask">
+        <p className="featured-split-name font-display">{name}</p>
+      </div>
+      {label ? <p className="featured-split-label">{label}</p> : null}
+      <p className="featured-split-facts tabular-nums">
+        {year} · {price} · {mileageOf(car)}
+      </p>
+      <div className="featured-split-actions">
+        <a href={homeLineInquiryUrl(car)} target="_blank" rel="noopener noreferrer" className="btn-line">
+          LINE 詢問這台車
+        </a>
+        <a href={`/vehicle/${car.id}`} className="featured-split-detail">
+          看這台車
+        </a>
+      </div>
+    </div>
+  );
+}
+
+function SplitPhoto({ car, newest }: { car: FeaturedCar; newest: boolean }) {
+  const photos = useMemo(
+    () => (car.photoUrls || "").split("|").map((url) => url.trim()).filter(Boolean),
+    [car.photoUrls],
+  );
+  const cover = useListingCover(photos, [String(car.id), String(car.externalId ?? "")].filter(Boolean));
+  const name = `${car.brand} ${car.model}`.trim();
+  return (
+    <div className="featured-split-photo" data-split-photo>
+      {cover.src ? (
+        <img
+          src={cover.src}
+          alt={`${name} 實車照`}
+          loading={newest ? "eager" : "lazy"}
+          decoding="async"
+          onLoad={(event) => cover.onLoad(event.currentTarget)}
+        />
+      ) : null}
+    </div>
   );
 }
 
@@ -112,7 +172,14 @@ export default function FeaturedAccordion({ cars, totalCount = 0 }: { cars: Feat
   if (cars.length === 0) return null;
 
   return (
-    <section ref={sectionRef} id="featured" className="featured" aria-labelledby="featured-title">
+    <section
+      ref={sectionRef}
+      id="featured"
+      className="featured"
+      aria-labelledby="featured-title"
+      data-featured-split
+      style={{ ["--featured-n" as string]: String(cars.length) }}
+    >
       <div className="container">
         <h2 ref={titleRef} id="featured-title" className="mask-heading font-display text-4xl sm:text-5xl">
           <span>先看這幾台</span>
@@ -144,6 +211,29 @@ export default function FeaturedAccordion({ cars, totalCount = 0 }: { cars: Feat
             <button type="button" data-featured-next aria-label="下一台">
               下一台
             </button>
+          </div>
+        </div>
+        <div className="featured-split">
+          <div className="featured-split-pin">
+            <div className="featured-split-copy">
+              <p className="featured-split-kicker">先看這幾台</p>
+              {cars.map((car, index) => (
+                <SplitSlide key={car.id} car={car} newest={index === 0} active={index === 0} />
+              ))}
+              <div className="featured-split-nav">
+                <button type="button" data-split-prev>
+                  上一台
+                </button>
+                <button type="button" data-split-next>
+                  下一台
+                </button>
+              </div>
+            </div>
+            <div className="featured-split-stage">
+              {cars.map((car, index) => (
+                <SplitPhoto key={car.id} car={car} newest={index === 0} />
+              ))}
+            </div>
           </div>
         </div>
         {totalCount > 0 ? (

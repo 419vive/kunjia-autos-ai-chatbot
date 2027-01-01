@@ -17,7 +17,7 @@ import WelcomeBack from "@/components/WelcomeBack";
 import WishlistDrawer from "@/components/WishlistDrawer";
 import { nanoid } from "nanoid";
 import HomeNav from "@/components/home/HomeNav";
-import FeaturedAccordion from "@/components/home/FeaturedAccordion";
+const FeaturedAccordion = lazy(() => import("@/components/home/FeaturedAccordion"));
 import HomeVehicleCard from "@/components/home/HomeVehicleCard";
 import ScrollProgress from "@/components/home/ScrollProgress";
 import { useHomeReveal } from "@/components/home/useHomeReveal";
@@ -25,6 +25,7 @@ import WalkInShowroom from "@/components/home/WalkInShowroom";
 import MobileCtaBand from "@/components/home/MobileCtaBand";
 import { unsoldCount } from "@/lib/mobileFx";
 import DriveHero from "@/components/home/DriveHero";
+import CineRail from "@/components/home/CineRail";
 import { useFlipGrid } from "@/hooks/useFlipGrid";
 import BookingPickerLazy from "@/components/BookingPickerLazy";
 import "../home-premium.css";
@@ -274,10 +275,35 @@ export default function Home() {
     };
   }, []);
 
+  useEffect(() => {
+    let stop = false;
+    let dispose: (() => void) | undefined;
+    const boot = () => {
+      const fine = window.matchMedia("(pointer: fine)").matches;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const saveData = Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
+      if (window.innerWidth < 768 || !fine || reduce || saveData) return;
+      void import("@/cineMotion")
+        .then((mod) => {
+          if (!stop && !dispose) dispose = mod.mountCineMotion();
+        })
+        .catch(() => {});
+    };
+    const first = requestAnimationFrame(() => {
+      requestAnimationFrame(boot);
+    });
+    return () => {
+      stop = true;
+      cancelAnimationFrame(first);
+      dispose?.();
+    };
+  }, [featured.length]);
+
   return (
     <div ref={stageRef} className="home-stage home-stage-showroom min-h-0 lg:min-h-screen">
       <ScrollProgress />
       <HomeNav />
+      <CineRail />
 
       <DriveHero />
 
@@ -293,10 +319,12 @@ export default function Home() {
       {/* Smart Welcome Back Banner */}
       <WelcomeBack />
 
-      <FeaturedAccordion
-        cars={featured}
-        totalCount={availableCount}
-      />
+      <Suspense fallback={null}>
+        <FeaturedAccordion
+          cars={featured}
+          totalCount={availableCount}
+        />
+      </Suspense>
 
       <MobileCtaBand count={availableCount} />
 

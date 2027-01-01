@@ -1,6 +1,12 @@
 import { useEffect, useRef } from "react";
 import { SHOP_NAP } from "@shared/shopConfig";
 import {
+  HERO_CHAPTER_PHOTOS,
+  HERO_CHAPTER_SEE,
+  heroChapterVisit,
+  heroChapterVisitDetail,
+} from "@/lib/cineChapters";
+import {
   canScrubHeroDrive,
   HERO_MOBILE_SIZE,
   HERO_MOBILE_SRC,
@@ -74,6 +80,16 @@ export default function DriveHero() {
             {heroDriveHeadline()}
           </h1>
           <p className="drive-hero-sub">{heroDriveSubline()}</p>
+          <p className="drive-hero-chapter font-display" data-hero-beat="see">
+            {HERO_CHAPTER_SEE}
+          </p>
+          <p className="drive-hero-chapter font-display" data-hero-beat="photos">
+            {HERO_CHAPTER_PHOTOS}
+          </p>
+          <div className="drive-hero-chapter drive-hero-visit" data-hero-beat="visit">
+            <p className="font-display">{heroChapterVisit()}</p>
+            <p className="drive-hero-sub">{heroChapterVisitDetail()}</p>
+          </div>
           <div className="drive-hero-actions">
             <a href={SHOP_NAP.lineUrl} target="_blank" rel="noopener noreferrer" className="btn-line">
               LINE 詢問這台車

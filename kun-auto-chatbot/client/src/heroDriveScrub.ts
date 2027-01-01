@@ -2,6 +2,11 @@
 
 import { getHomeScroller } from "./components/home/homeScroller";
 import {
+  beatOpacity,
+  HERO_BEAT,
+  titleFly,
+} from "./lib/cineChapters";
+import {
   canScrubHeroDrive,
   HERO_MP4_SRC,
   HERO_POSTER_SRC,
@@ -93,8 +98,13 @@ export function mountHeroDriveScrub(section: HTMLElement, video: HTMLVideoElemen
 
   const pin = section.querySelector<HTMLElement>(".drive-hero-pin");
   const copy = section.querySelector<HTMLElement>(".drive-hero-copy");
+  const title = section.querySelector<HTMLElement>(".drive-hero-title");
+  const sub = section.querySelector<HTMLElement>(".drive-hero-copy > .drive-hero-sub");
+  const chapters = Array.from(section.querySelectorAll<HTMLElement>("[data-hero-beat]"));
+  const actions = section.querySelector<HTMLElement>(".drive-hero-actions");
   const stage = section.closest<HTMLElement>(".home-stage");
   stage?.classList.add("is-hero-drive");
+  section.classList.add("is-cine-hero");
 
   const scroller = getHomeScroller();
   let frame = 0;
@@ -135,6 +145,27 @@ export function mountHeroDriveScrub(section: HTMLElement, video: HTMLVideoElemen
     if (copy) {
       copy.style.opacity = String(1 - handoff);
       copy.style.transform = `translate3d(0, ${handoff * -16}px, 0)`;
+    }
+    const fly = titleFly(progress);
+    if (title) {
+      title.style.opacity = String(fly.opacity * (1 - handoff));
+      title.style.transform = `translate3d(0, ${fly.y}vh, 0) scale(${fly.scale})`;
+    }
+    if (sub) {
+      sub.style.opacity = String(fly.opacity * (1 - handoff));
+    }
+    for (const chapter of chapters) {
+      const beat = chapter.dataset.heroBeat as keyof typeof HERO_BEAT | undefined;
+      const range = beat ? HERO_BEAT[beat] : undefined;
+      const opacity = range ? beatOpacity(progress, range.start, range.end, 0.025) * (1 - handoff) : 0;
+      chapter.style.opacity = String(opacity);
+      chapter.style.transform = `translate3d(0, ${(1 - opacity) * 18}px, 0)`;
+    }
+    if (actions) {
+      const cta = beatOpacity(progress, HERO_BEAT.cta.start, 1) * (1 - handoff * 0.15);
+      actions.style.opacity = String(cta);
+      actions.style.transform = `translate3d(0, ${(1 - cta) * 16}px, 0)`;
+      actions.style.pointerEvents = cta > 0.55 ? "auto" : "none";
     }
 
     const next = section.nextElementSibling as HTMLElement | null;
@@ -190,6 +221,21 @@ export function mountHeroDriveScrub(section: HTMLElement, video: HTMLVideoElemen
       copy.style.opacity = "";
       copy.style.transform = "";
     }
+    if (title) {
+      title.style.opacity = "";
+      title.style.transform = "";
+    }
+    if (sub) sub.style.opacity = "";
+    for (const chapter of chapters) {
+      chapter.style.opacity = "";
+      chapter.style.transform = "";
+    }
+    if (actions) {
+      actions.style.opacity = "";
+      actions.style.transform = "";
+      actions.style.pointerEvents = "";
+    }
+    section.classList.remove("is-cine-hero");
     stage?.classList.remove("is-hero-drive");
     const next = section.nextElementSibling as HTMLElement | null;
     if (next) {
