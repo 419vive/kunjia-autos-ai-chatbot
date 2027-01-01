@@ -24,6 +24,7 @@ import { useHomeReveal } from "@/components/home/useHomeReveal";
 import WalkInShowroom from "@/components/home/WalkInShowroom";
 import MobileCtaBand from "@/components/home/MobileCtaBand";
 import { unsoldCount } from "@/lib/mobileFx";
+import DriveHero from "@/components/home/DriveHero";
 import { useFlipGrid } from "@/hooks/useFlipGrid";
 import BookingPickerLazy from "@/components/BookingPickerLazy";
 import "../home-premium.css";
@@ -277,6 +278,8 @@ export default function Home() {
     <div ref={stageRef} className="home-stage home-stage-showroom min-h-0 lg:min-h-screen">
       <ScrollProgress />
       <HomeNav />
+
+      <DriveHero />
 
       <WalkInShowroom car={heroCar} count={vehicles?.length ?? 0} />
 

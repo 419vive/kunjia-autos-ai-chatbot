@@ -274,7 +274,9 @@ describe("injectSeoTags", () => {
     expect(result.html).toContain('"streetAddress":"高雄市三民區大順二路269號"');
     expect(result.html).toContain("page.line.me/825oftez");
     expect(result.html).toContain("/kaohsiung-used-cars");
-    expect(result.html).toContain("<h1 class=\"font-display\">高雄二手車／中古車<br>來大順二路看實車</h1>");
+    expect(result.html).toContain("<h1 id=\"drive-hero-title\" class=\"font-display\">高雄二手車｜崑家汽車</h1>");
+    expect(result.html).toContain("/hero/hero-poster.webp");
+    expect(result.html).toContain("/hero/hero-mobile.webp");
     expect(result.html).not.toContain("facebook.com/hong0961");
     expect(result.html).not.toContain("8891.com.tw/findBuz-info-1726");
     expect(result.html).not.toContain("carbesold.com/store/807-0956-607-498");

@@ -1499,7 +1499,7 @@ export async function injectSeoTags(html: string, url: string): Promise<SeoInjec
     // Keep the query H1 in the first HTML so mobile LCP does not wait on the JS bundle.
     result = result.replace(
       '<div id="root"></div>',
-      '<div id="root"><h1 class="font-display">高雄二手車／中古車<br>來大順二路看實車</h1></div>',
+      `<div id="root"><section class="drive-hero" aria-labelledby="drive-hero-title"><picture><source media="(max-width: 767px), (prefers-reduced-motion: reduce), (pointer: coarse)" srcset="/hero/hero-mobile.webp" width="900" height="1600"><img src="/hero/hero-poster.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="sync"></picture><h1 id="drive-hero-title" class="font-display">高雄二手車｜崑家汽車</h1></section></div>`,
     );
     result = result.replace(
       '<h1 itemprop="name">崑家汽車 KUN MOTORS</h1>',

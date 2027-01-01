@@ -87,8 +87,9 @@
     <link rel="dns-prefetch" href="https://files.manuscdn.com" />
     <link rel="preconnect" href="https://files.manuscdn.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <!-- Preload LCP hero image -->
-    <link rel="preload" href="https://files.manuscdn.com/user_upload_by_module/session_file/310419663029682479/HUwsVqzcZmQPFDJR.jpg" as="image" fetchpriority="high" />
+    <!-- Preload LCP hero stills. Phone / reduced-motion get the portrait file; desktop gets the poster. -->
+    <link rel="preload" href="/hero/hero-mobile.webp" as="image" type="image/webp" media="(max-width: 767px), (prefers-reduced-motion: reduce)" fetchpriority="high" />
+    <link rel="preload" href="/hero/hero-poster.webp" as="image" type="image/webp" media="(min-width: 768px) and (prefers-reduced-motion: no-preference)" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- Critical: Noto Serif TC + Noto Sans TC for showroom headings and body -->
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" as="style" />
