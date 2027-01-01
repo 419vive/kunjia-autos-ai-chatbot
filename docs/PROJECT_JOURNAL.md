@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Mobile homepage scroll effects
+
+**Context:** Phone visitors should feel the homepage is designed while they scroll, with motion that carries LINE and stock CTAs, without slowing the page.
+
+**Decision:** Add four homepage effects: sequential CTA line reveal, unsold-count count-up, stock photo zoom-settle, and a capped LINE-bar shine. Prefer CSS `animation-timeline: view()` with `@supports`, and fall back to one shared IntersectionObserver. Lazy-load the motion chunk. Keep copy to hours, address, photos, and LINE. Gate motion on `prefers-reduced-motion` only. Show the final state when JS is off.
+
+**Why:** Transform and opacity keep layout stable. One moving effect at a time keeps the page calm for older readers. Isolating the work from HomeVehicleCard, StickyBookingBar, and main.tsx avoids open PR conflicts.
+
+**Outcome:** Main JS +602 B gzip, CSS +450 B gzip. Local Lighthouse mobile medians stayed inside the budget. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Cancel assembly mounts that lose the canvas
 
 **Context:** Sourcery noted that a cancelled assembly mount could finish loading, build a renderer on the shared canvas, and then dispose that context after a newer mount had started.

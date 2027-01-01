@@ -1,30 +1,23 @@
 # Primer
 
-**Active project:** Realistic homepage car-assembly on `cursor/realistic-car-assembly-9bf6`, branched from main `46785e8`. Do not merge or deploy until the owner asks.
+**Active project:** Mobile homepage scroll effects on `cursor/mobile-scroll-effects-30fd`, branched from main `df4df64`. Do not merge or deploy until the owner asks.
 
 **Done this session:**
-- Replaced the plastic demo sedan with CC0 tevy Family Sedan LOD0 and Poly Haven Studio Small 01.
-- Physical materials: deep green-black clearcoat paint, transmission glass, rubber tyres, alloy rims, brake discs, chrome, dark leather.
-- Transparent renderer over `#F8F6F1`, ACES tone mapping, sRGB, soft contact shadow.
-- Removed the inverted mirror reflection after review: it drew a pale wireframe under the car.
-- Re-rendered mobile/reduced-motion fallback WebP/AVIF from the fixed 100% frame.
-- Cancelled assembly mounts abort before creating a renderer, and later mounts wait for the previous canvas owner to finish.
-- Kept headlines, 「展示動畫，實際車輛請看下方庫存」, buttons, and Scrolltide beats unchanged.
-- CSP: `wasm-unsafe-eval` for Meshopt, `blob:` for embedded GLB textures.
+- Added a CTA band after featured stock: three safe lines, live unsold count, tap-to-`#stock`.
+- Line reveal runs one line at a time. Count-up goes 0→N in 800ms when visible. Photos scale 1.08→1.0 with fade. Sticky 「LINE 詢問」 shines once after the stock list, then at most once per 30s, max 3 per visit.
+- CSS `view()` handles photos when supported. One IntersectionObserver is the fallback. Motion chunk is lazy. Reduced motion and no-JS show the final state.
+- Left HomeVehicleCard, StickyBookingBar, and main.tsx untouched.
 
-**Next step:** Owner reviews PR #148 after the shadow fix. Do not merge or deploy unless asked.
+**Next step:** Owner reviews the mobile-scroll-effects PR. Do not merge or deploy unless asked. Do not merge #115 or #120.
 
-**Blockers:** Full `npm test` still has pre-existing failures (LINE secrets, some DB/intent tests). Local preview uses dummy DB. This VM reports `hardwareConcurrency` 4, so motion stays off unless that value is overridden.
+**Blockers:** Full `npm test` still has pre-existing failures (LINE secrets, some DB/intent tests). Local preview uses dummy DB. This VM reports `hardwareConcurrency` 4, so older motion stays off unless that value is overridden. New homepage effects ignore that low-end gate and follow `prefers-reduced-motion` only.
 
 **Key knowledge:**
 - Address 高雄市三民區大順二路269號. Hours 每日 09:30–20:00. Phone 0936-812-818. LINE https://page.line.me/825oftez.
 - Production URL stays `https://claude-code-remote-production.up.railway.app`. Do not add a custom domain.
+- Homepage scroller on phones is `.home-stage`, not `window`.
+- `vehicle.list` returns available cars. Count-up uses that unsold count.
+- CTA copy stays factual: LINE, hours, address, real photos. No inspection, certification, fee, or founding claims in the new band.
+- LINE green stays on LINE CTAs. Count number uses `--gold`.
 - Assembly gate: `(pointer: fine) and (min-width: 1024px)` plus `html[data-motion=on]`, WebGL, `hardwareConcurrency>4`, no saveData.
-- Pin progress uses nav height from `.masthead`. Beats live in `client/src/lib/carAssembly.ts`.
-- Demo model: tevy Family Sedan LOD0, CC0, plus Poly Haven `studio_small_01_1k.hdr`, documented in `client/public/models/LICENSE.txt`.
-- GLB + HDRI = 2,739,640 bytes. Fallback WebP 7,600 bytes, AVIF 6,946 bytes.
-- Desktop effects gate: `matchMedia('(pointer: fine) and (min-width: 1024px)')` then `import('./desktopEffects')`.
-- Featured stock chunk: `import('./featuredStock')` when `#featured` nears the viewport.
-- Motion stays off when `html[data-motion=off]`, reduced motion, `hardwareConcurrency<=4`, or saveData.
 - Cover monogram uses bronze `--gold` (`#8A682E`), not `#FFC233`.
-- LINE green is reserved for LINE CTAs. Warm-paper tokens stay in `index.css`. Active assembly step uses `--accent-pop`.

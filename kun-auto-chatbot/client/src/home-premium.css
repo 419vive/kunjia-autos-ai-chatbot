@@ -2555,3 +2555,103 @@ html[data-motion="off"] .home-stage .car-assembly-pin {
     height: min(42vh, 18rem);
   }
 }
+
+/* Mobile scroll effects. Final state is the default; motion is opt-in. */
+.home-stage .fx-cta { padding: 2.25rem 0 1.25rem; }
+@media (max-width: 899px) {
+  .home-stage .fx-cta .container { padding-right: 1.15rem; }
+}
+.home-stage .fx-line {
+  margin: 0 0 0.7rem;
+  overflow: hidden;
+  color: var(--foreground);
+  font-size: clamp(1rem, 4.15vw, 1.55rem);
+  line-height: 1.35;
+}
+.home-stage .fx-line > span { display: block; }
+.home-stage .fx-count {
+  display: inline-flex;
+  align-items: baseline;
+  min-height: 44px;
+  margin-top: 0.35rem;
+  color: var(--foreground);
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+.home-stage .fx-count-n {
+  display: inline-block;
+  min-width: 1.4em;
+  margin: 0 0.15em;
+  color: var(--gold);
+  font-size: 1.85rem;
+  font-weight: 700;
+  text-align: right;
+}
+.booking-bar-line { position: relative; overflow: hidden; }
+.booking-bar-line::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 42%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.42), transparent);
+  opacity: 0;
+  transform: translate3d(-140%, 0, 0);
+}
+.booking-bar-line.is-shine::after {
+  animation: fx-shine 600ms ease-out;
+}
+@keyframes fx-line-in {
+  from { opacity: 0; transform: translate3d(0, 110%, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fx-photo-in {
+  from { opacity: 0.28; transform: scale(1.08); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes fx-shine {
+  0% { opacity: 0; transform: translate3d(-140%, 0, 0); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(280%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html.fx-view .home-stage .stock-card .photo-frame img {
+      animation: fx-photo-in ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    html.fx-busy .home-stage .stock-card .photo-frame img { animation-play-state: paused; }
+  }
+  html.fx-seq .home-stage .fx-line > span {
+    opacity: 0;
+    transform: translate3d(0, 110%, 0);
+  }
+  html.fx-seq .home-stage .fx-line.is-in > span {
+    opacity: 1;
+    transform: none;
+    transition: opacity 480ms ease-out, transform 480ms ease-out;
+  }
+  html.fx-io .home-stage .fx-photo img {
+    opacity: 0.28;
+    transform: scale(1.08);
+  }
+  html.fx-io .home-stage .fx-photo.is-in img {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 520ms ease-out, transform 520ms ease-out;
+  }
+  html.fx-io .home-stage .fx-photo.is-settled img { transition: transform 480ms var(--ease-hover); }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .home-stage .fx-line > span,
+  .home-stage .stock-card .photo-frame img,
+  .booking-bar-line::after {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
