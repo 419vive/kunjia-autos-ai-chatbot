@@ -1,4 +1,4 @@
-/** Homepage stock-card LINE prefill. Same text the 「LINE 詢問這台」 button sends. */
+/** Homepage stock-card LINE prefill. Same text the 「LINE 詢問這台車」 button sends. */
 
 export const SHOP_LINE_PAGE = "https://page.line.me/825oftez";
 

@@ -90,7 +90,7 @@ export default function PricePage() {
         </div>
 
         {isLoading ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 3 }).map((_, i) => (
               <div key={i} className="inner-card overflow-hidden">
                 <Skeleton className="aspect-[4/3]" />
@@ -115,9 +115,9 @@ export default function PricePage() {
             </div>
           </div>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((v) => (
-              <VehicleListCard key={v.id} vehicle={v} />
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((v, index) => (
+              <VehicleListCard key={v.id} vehicle={v} priority={index === 0} />
             ))}
           </div>
         )}

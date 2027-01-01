@@ -14,6 +14,42 @@
 
 ---
 
+## 2027-01-01 — Rebase the stock card grid onto 6072d61
+
+**Context:** Main moved to `6072d61` after the vehicle gallery (#160), cinematic homepage chapters (#159), and desktop effects (#149) merged.
+
+**Decision:** Rebased `cursor/stock-card-grid-3ab3` onto `6072d61`. Kept `VehiclePhotoGallery`, `CineRail`, chapter motion, hours pill, glass header, desktop arrivals, and stock-card tilt. Kept the 1/2/3 card grid, the precomputed per-card LINE bubble, and the gold `#FFC233` hover outline. The gliding phone stays removed.
+
+**Why:** Those merged homepage, gallery, and desktop features are current main. The card grid still has to sit on top of them without bringing the phone overlay back.
+
+**Outcome:** Typecheck, focused unit tests, production build, and Playwright smoke 8/8 passed. Entry JS gzip is 396987 on main and 397230 on this branch (+243 B). Mobile Lighthouse medians versus `6072d61`: `/` performance 45→48, LCP 15840→15832, CLS 0→0.0006, TBT 568→566. `/brand/Toyota` performance 53→53, LCP 18554→18590, CLS 0→0, TBT 377→345. Both pages stayed inside the limits. GitHub `Build, typecheck, and smoke` passed on `ba9eaae`. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Gold stock-card hover and LINE 詢問這台車
+
+**Context:** After the card grid, the owner asked for a soft gold hover on the card under the pointer and on the keyboard-focused card. The main button label is 「LINE 詢問這台車」. The zero-delay LINE bubble stays.
+
+**Decision:** On a fine pointer, `:hover` and `:focus-within` draw a 2px `--accent-pop` outline and a soft gold glow over 180ms ease-out. The outline does not change border width. Touch layouts get no hover glow. Rebased onto main `2441969`.
+
+**Why:** The gold edge marks the active card without moving the grid. The owner named `#FFC233`, which is the `--accent-pop` token.
+
+**Outcome:** Desktop hover and keyboard focus show the gold outline. Pointerenter-to-bubble text measured at 0ms. Rebased onto `2441969`. Entry gzip +188 B. Homepage and brand mobile medians stayed inside the budget. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Stock card grid and instant LINE bubble
+
+**Context:** The owner replaced the one-row stock list and the gliding phone with a card grid. Jerry then required the per-card LINE bubble to show the correct prefilled message with no perceived hover delay.
+
+**Decision:** Homepage and list-page stock cards use a 1/2/3 column grid. Each in-stock card renders its LINE message and URL up front. Desktop pointerenter and focusin open that card's bubble immediately. The bubble has no fade, debounce, or exit animation. The gliding phone, dark hover-index rows, and floating cursor photo are removed from this list. Desktop stock-card tilt stays.
+
+**Why:** The previous phone waited on its travel animation before the inquiry text changed. A pre-rendered bubble can swap in the same frame.
+
+**Outcome:** Measured pointerenter-to-text time was 0.1ms or less. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Rebase niche effects onto cinematic homepage chapters
 
 **Context:** Main moved to `d62fcca` when the cinematic homepage chapters landed. The effects branch had just been rebased onto the vehicle gallery at `6199e69`.
@@ -35,7 +71,9 @@
 **Why:** The owner wants one headline per beat and real inventory, without new long sections, AI images, or fake speed numbers.
 
 **Outcome:** Rebased onto main `6199e69` and kept the vehicle gallery. Typecheck, gallery/cine tests, production build, and Playwright smoke passed. Main entry JS is 399.03 kB gzip. Lighthouse mobile medians versus main `6199e69` on `/`: performance 62 → 62, LCP 8602 → 8672 ms, CLS 0 → 0.001, TBT 492 → 513 ms. Draft PR. Not merged or deployed.
-=======
+
+---
+
 ## 2027-01-01 — Rebase niche effects onto the vehicle gallery
 
 **Context:** Main moved to `6199e69` when the listing-photo gallery landed on `/vehicle/:id`. The effects branch still targeted the old swipe gallery.

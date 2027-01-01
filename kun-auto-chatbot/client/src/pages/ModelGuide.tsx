@@ -127,7 +127,7 @@ export default function ModelGuide() {
           ) : isError || inventory.length === 0 ? (
             <p className="text-sm text-muted-foreground">目前沒有可顯示的在售車輛，歡迎來電 0936-812-818 或 LINE @825oftez 詢問。</p>
           ) : (
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {inventory.map((vehicle) => (
                 <VehicleListCard key={vehicle.id} vehicle={vehicle} />
               ))}

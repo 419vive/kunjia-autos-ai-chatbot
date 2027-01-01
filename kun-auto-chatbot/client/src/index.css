@@ -52,6 +52,7 @@
   --radius: 3px;
   /* Warm-paper showroom. Hex references live in docs/DESIGN.md. */
   --gold: oklch(0.540 0.087 78.4);
+  --accent-pop: #FFC233;
   --gold-foreground: oklch(1 0 0);
   --line: oklch(0.724 0.205 148.6);
   --line-foreground: oklch(1 0 0);
@@ -266,5 +267,115 @@ html.runway-clear-floats .home-chat-label {
   .runway-disc,
   .runway-camera {
     animation: none;
+  }
+}
+
+.stock-specs {
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.stock-card {
+  outline: 2px solid transparent;
+  outline-offset: 0;
+}
+
+.public-stage .stock-card {
+  overflow: visible;
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out, outline-color 180ms ease-out;
+}
+
+.public-stage .stock-card .photo-frame {
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.public-stage .stock-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .public-stage .stock-card:hover,
+  .public-stage .stock-card:focus-within,
+  .home-stage .stock-card:hover,
+  .home-stage .stock-card:focus-within,
+  html.js-reveal .home-stage .stock-card.is-in:hover,
+  html.js-reveal .home-stage .stock-card.is-in:focus-within {
+    transform: translateY(-2px);
+    outline-color: var(--accent-pop);
+    box-shadow:
+      0 0 16px color-mix(in oklab, var(--accent-pop) 55%, transparent),
+      0 10px 24px rgb(26 25 23 / 0.10);
+    transition: transform 180ms ease-out, box-shadow 180ms ease-out, outline-color 180ms ease-out;
+  }
+}
+
+.stock-line-cue {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .stock-line-cue {
+    position: absolute;
+    left: 10px;
+    right: auto;
+    bottom: 10px;
+    width: fit-content;
+    max-width: calc(100% - 20px);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    color: inherit;
+    text-decoration: none;
+    opacity: 0;
+    pointer-events: none;
+    transition: none;
+  }
+
+  .stock-card:hover .stock-line-cue,
+  .stock-card:focus-within .stock-line-cue,
+  .stock-card.is-line-cue .stock-line-cue {
+    opacity: 1;
+    pointer-events: auto;
+    transition: none;
+  }
+
+  .stock-line-cue-bubble {
+    display: block;
+    max-width: 100%;
+    padding: 8px 10px;
+    border-radius: 12px 12px 12px 4px;
+    background: var(--line);
+    color: var(--line-foreground);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 1.45;
+    word-break: break-word;
+  }
+
+  .stock-line-cue-caption {
+    display: block;
+    padding: 2px 6px;
+    background: color-mix(in oklab, var(--background) 92%, transparent);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stock-line-cue {
+    display: none !important;
+  }
+
+  .stock-card:hover,
+  .stock-card:focus-within {
+    transform: none;
+    transition: none;
   }
 }

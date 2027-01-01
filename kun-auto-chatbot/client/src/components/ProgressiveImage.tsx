@@ -15,6 +15,7 @@ export function ProgressiveImage({
   fallback,
   onLoad,
   reveal = true,
+  priority = false,
 }: {
   src: string;
   alt: string;
@@ -25,6 +26,8 @@ export function ProgressiveImage({
   onLoad?: (img: HTMLImageElement) => void;
   /** Keep the gray placeholder up while a later listing photo is still being chosen. */
   reveal?: boolean;
+  /** First visible photo when it is the LCP candidate. */
+  priority?: boolean;
 }) {
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState(false);
@@ -64,7 +67,8 @@ export function ProgressiveImage({
         ref={imgRef}
         src={src}
         alt={alt}
-        loading="lazy"
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
         decoding="async"
         onLoad={(event) => {
           setLoaded(true);
