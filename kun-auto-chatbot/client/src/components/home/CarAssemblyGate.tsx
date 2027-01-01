@@ -17,6 +17,24 @@ class AssemblyChunkBoundary extends Component<{ children: ReactNode }, { failed:
 export default function CarAssemblyGate() {
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
+  const [desktop, setDesktop] = useState(false);
+
+  useEffect(() => {
+    const sync = () => {
+      const fine = window.matchMedia("(pointer: fine) and (min-width: 1024px)").matches;
+      const motion = document.documentElement.dataset.motion === "on";
+      setDesktop(fine && motion);
+    };
+    sync();
+    const media = window.matchMedia("(pointer: fine) and (min-width: 1024px)");
+    const motion = new MutationObserver(sync);
+    media.addEventListener("change", sync);
+    motion.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
+    return () => {
+      media.removeEventListener("change", sync);
+      motion.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     const el = ref.current;
@@ -33,7 +51,7 @@ export default function CarAssemblyGate() {
 
   return (
     <div ref={ref}>
-      {near ? (
+      {near && desktop ? (
         <AssemblyChunkBoundary>
           <Suspense fallback={<CarAssemblyStatic />}>
             <CarAssemblySection />
