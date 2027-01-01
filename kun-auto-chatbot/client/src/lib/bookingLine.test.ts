@@ -55,7 +55,9 @@ describe("buildOaMessageUrl", () => {
     const url = buildOaMessageUrl(message);
     expect(url.startsWith("https://line.me/R/oaMessage/%40825oftez/?")).toBe(true);
     expect(url).not.toContain("?text=");
-    expect(decodeURIComponent(url.split("/?")[1] ?? "")).toBe(message);
+    expect(url.split("/?")[1]).toBe(encodeURIComponent(message));
+    expect(url).toContain("%0A");
+    expect(url).not.toContain(" ");
   });
 
   it("builds a sample booking URL and keeps the ti/p fallback", () => {

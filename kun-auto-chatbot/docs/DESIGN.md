@@ -153,6 +153,13 @@ Rules:
 - Submit feedback uses `SubmitStatusButton`: the label morphs through the sending and sent text, and a ring closes into a check on success. Booking and loan submits stay disabled after success. Reduced motion and low-end devices skip the morph and show the finished label immediately.
 - Focused `.inner-field` controls keep the existing focus ring and draw a gold underline.
 
+### Visit booking picker
+
+- Homepage, between the stock list and the shop sign, and each unsold car page near the LINE and phone buttons.
+- 「選日期」 tiles and 「選時間」 pills, 48px taps, square 3px radius, charcoal selected state.
+- Primary action 「用 LINE 送出預約」 uses LINE green. It stays disabled until a day and a time are chosen.
+- Optional fields: 「想看哪台車（可不填）」 on the homepage, 「怎麼稱呼您」, 「電話（可不填）」.
+
 ### Navigation / Header
 
 - Thin sticky bar, about 56px, overlaying the full-bleed hero

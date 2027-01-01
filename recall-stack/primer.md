@@ -9,8 +9,10 @@
 - LINE send uses `https://line.me/R/oaMessage/%40825oftez/?{message}`. Fallback: `https://line.me/R/ti/p/%40825oftez`.
 - Phone link 0936-812-818. Note says LINE opens and the owner replies to confirm the time.
 - Rebased onto main, which has the newest-stock carousel (#145) and the desktop car-assembly section (#147).
+- Review fixes: keep the chosen Taipei date across midnight, count seconds in the one-hour lead time, refresh expired slots, and keep the page up if the picker chunk fails.
+- Main entry JS is +749 B gzip versus main. Picker JS and CSS stay off the first load.
 
-**Next step:** Finish review fixes, remeasure Lighthouse against current main, then update the booking-picker PR. Do not merge or deploy unless asked.
+**Next step:** Owner reviews the booking-picker PR. Do not merge or deploy unless asked.
 
 **Blockers:** Full `npm test` still has pre-existing failures (LINE secrets, some DB/intent tests). Local preview uses dummy DB; screenshots proxied live `vehicle.list`. Local `/vehicle/:id` HTML is 404 without DB, so Lighthouse used a status rewrite for the SPA shell. This VM reports `hardwareConcurrency` 4, so homepage motion stays off unless that value is overridden.
 

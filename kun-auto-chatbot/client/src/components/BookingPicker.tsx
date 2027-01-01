@@ -1,11 +1,12 @@
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { SHOP_PHONE } from "@shared/shopConfig";
 import {
+  bookingDateKey,
   buildBookingDays,
   formatBookingWhen,
   type BookingDay,
 } from "@/lib/bookingSlots";
-import { buildBookingLineUrl } from "@/lib/bookingLine";
+import { buildBookingLineUrl, LINE_OA_FALLBACK_URL } from "@/lib/bookingLine";
 import { trackBookingLineClick } from "@/lib/pixels";
 import "@/booking-picker.css";
 
@@ -55,32 +56,49 @@ export default function BookingPicker({ vehicleLine, listingUrl, allowCarField =
   const timeLabelId = useId();
   const [now, setNow] = useState(() => new Date());
   const days = useMemo(() => buildBookingDays(now), [now]);
-  const [dayOffset, setDayOffset] = useState<number | null>(null);
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [slot, setSlot] = useState<string | null>(null);
   const [guestName, setGuestName] = useState("");
   const [phone, setPhone] = useState("");
   const [wantedCar, setWantedCar] = useState("");
   const dayRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const slotRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const timeLabelRef = useRef<HTMLParagraphElement | null>(null);
 
   useEffect(() => {
-    const timer = window.setInterval(() => setNow(new Date()), 60_000);
-    return () => window.clearInterval(timer);
+    const refresh = () => setNow(new Date());
+    const timer = window.setInterval(refresh, 30_000);
+    const onVisible = () => {
+      if (document.visibilityState === "visible") refresh();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("focus", refresh);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("focus", refresh);
+    };
   }, []);
 
-  const selectedDay = days.find((day) => day.offset === dayOffset) ?? null;
+  const selectedDay = days.find((day) => bookingDateKey(day) === selectedDate) ?? null;
   const availableSlots = selectedDay?.slots ?? [];
 
   useEffect(() => {
-    if (dayOffset === 0 && days[0]?.disabled) {
-      setDayOffset(null);
+    if (selectedDate && !selectedDay) {
+      setSelectedDate(null);
+      setSlot(null);
+      return;
+    }
+    if (selectedDay?.disabled) {
+      setSelectedDate(null);
       setSlot(null);
       return;
     }
     if (slot && selectedDay && !selectedDay.slots.includes(slot)) {
       setSlot(null);
+      timeLabelRef.current?.focus();
     }
-  }, [dayOffset, days, selectedDay, slot]);
+  }, [selectedDate, selectedDay, slot]);
 
   const ready = Boolean(selectedDay && slot);
   const when = selectedDay && slot ? formatBookingWhen(selectedDay, slot) : "";
@@ -98,7 +116,7 @@ export default function BookingPicker({ vehicleLine, listingUrl, allowCarField =
 
   const selectDay = (day: BookingDay, index: number) => {
     if (day.disabled) return;
-    setDayOffset(day.offset);
+    setSelectedDate(bookingDateKey(day));
     if (slot && !day.slots.includes(slot)) setSlot(null);
     dayRefs.current[index]?.focus();
   };
@@ -106,6 +124,19 @@ export default function BookingPicker({ vehicleLine, listingUrl, allowCarField =
   const selectSlot = (nextSlot: string, index: number) => {
     setSlot(nextSlot);
     slotRefs.current[index]?.focus();
+  };
+
+  const onLineClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    const freshDays = buildBookingDays(new Date());
+    const freshDay = freshDays.find((day) => bookingDateKey(day) === selectedDate);
+    if (!freshDay || !slot || freshDay.disabled || !freshDay.slots.includes(slot)) {
+      event.preventDefault();
+      setNow(new Date());
+      setSlot(null);
+      timeLabelRef.current?.focus();
+      return;
+    }
+    trackBookingLineClick(freshDay.offset, slot);
   };
 
   return (
@@ -117,10 +148,10 @@ export default function BookingPicker({ vehicleLine, listingUrl, allowCarField =
         <p id={dayLabelId} className="booking-picker-label">選日期</p>
         <div className="booking-day-grid" role="radiogroup" aria-labelledby={dayLabelId}>
           {days.map((day, index) => {
-            const selected = day.offset === dayOffset;
+            const selected = bookingDateKey(day) === selectedDate;
             return (
               <button
-                key={day.dateLabel + day.offset}
+                key={bookingDateKey(day)}
                 ref={(node) => {
                   dayRefs.current[index] = node;
                 }}
@@ -130,7 +161,7 @@ export default function BookingPicker({ vehicleLine, listingUrl, allowCarField =
                 aria-checked={selected}
                 aria-disabled={day.disabled}
                 disabled={day.disabled}
-                tabIndex={selected || (dayOffset === null && index === days.findIndex((item) => !item.disabled)) ? 0 : -1}
+                tabIndex={selected || (selectedDate === null && index === days.findIndex((item) => !item.disabled)) ? 0 : -1}
                 onClick={() => selectDay(day, index)}
                 onKeyDown={(event) =>
                   moveRadio(event, days, index, (item) => item.disabled, (item, nextIndex) => selectDay(item, nextIndex))
@@ -151,7 +182,7 @@ export default function BookingPicker({ vehicleLine, listingUrl, allowCarField =
       </div>
 
       <div className="booking-picker-block">
-        <p id={timeLabelId} className="booking-picker-label">選時間</p>
+        <p id={timeLabelId} ref={timeLabelRef} tabIndex={-1} className="booking-picker-label">選時間</p>
         {selectedDay ? (
           <div className="booking-slot-grid" role="radiogroup" aria-labelledby={timeLabelId}>
             {availableSlots.map((item, index) => {
@@ -238,9 +269,7 @@ export default function BookingPicker({ vehicleLine, listingUrl, allowCarField =
           href={lineUrl}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => {
-            if (dayOffset !== null && slot) trackBookingLineClick(dayOffset, slot);
-          }}
+          onClick={onLineClick}
         >
           <LineIcon className="booking-line-icon" />
           用 LINE 送出預約
@@ -254,6 +283,9 @@ export default function BookingPicker({ vehicleLine, listingUrl, allowCarField =
 
       <a className="booking-phone-link tabular-nums" href={`tel:${SHOP_PHONE.replace(/-/g, "")}`}>
         或直接打電話 {SHOP_PHONE}
+      </a>
+      <a className="booking-phone-link" href={LINE_OA_FALLBACK_URL} target="_blank" rel="noopener noreferrer">
+        打不開預約訊息時，改開 LINE 聊天
       </a>
       <p className="booking-note">送出後會打開 LINE，按送出就完成。老闆會回覆確認時間。</p>
     </section>

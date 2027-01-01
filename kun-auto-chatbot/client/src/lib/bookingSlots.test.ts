@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   allBookingSlots,
+  bookingDateKey,
   buildBookingDays,
   formatBookingWhen,
   readTaipeiClock,
@@ -24,7 +25,7 @@ describe("readTaipeiClock", () => {
     // 2026-12-31 19:00 in New York (EST, UTC-5) is 2027-01-01 08:00 in Taipei.
     const instant = new Date("2027-01-01T00:00:00.000Z");
     const clock = readTaipeiClock(instant);
-    expect(clock).toMatchObject({ year: 2027, month: 1, day: 1, hour: 8, minute: 0 });
+    expect(clock).toMatchObject({ year: 2027, month: 1, day: 1, hour: 8, minute: 0, second: 0 });
   });
 });
 
@@ -49,6 +50,21 @@ describe("buildBookingDays", () => {
   it("keeps a slot that starts exactly one hour from now", () => {
     const now = new Date("2027-01-01T02:00:00.000Z"); // 10:00 Taipei → 11:00 stays
     expect(slotsForDay(0, now)).toContain("11:00");
+  });
+
+  it("hides a slot when leftover seconds make the lead time short of one hour", () => {
+    const now = new Date("2027-01-01T02:00:01.000Z"); // 10:00:01 Taipei → 11:00 is only 59m59s away
+    expect(slotsForDay(0, now)).not.toContain("11:00");
+    expect(slotsForDay(0, now)[0]).toBe("11:30");
+  });
+
+  it("keeps the chosen calendar date after Taipei midnight", () => {
+    const before = buildBookingDays(new Date("2027-01-01T15:30:00.000Z")); // 23:30 Taipei on 1/1
+    const chosen = bookingDateKey(before[1]);
+    expect(before[1].dateLabel).toBe("1/2");
+    const after = buildBookingDays(new Date("2027-01-01T16:10:00.000Z")); // 00:10 Taipei on 1/2
+    expect(after.find((day) => bookingDateKey(day) === chosen)?.dateLabel).toBe("1/2");
+    expect(after[1].dateLabel).toBe("1/3");
   });
 
   it("marks today full in the late evening when no slot is left", () => {

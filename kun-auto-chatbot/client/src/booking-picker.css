@@ -18,7 +18,7 @@
 .public-stage .booking-picker {
   max-width: none;
   margin-top: 1.5rem;
-  padding: 1.25rem 0 0;
+  padding: 1.5rem 0 0;
   border-top: 1px solid var(--border);
 }
 
@@ -29,7 +29,7 @@
 .home-stage .booking-picker-reserve {
   border-top: 1px solid var(--border);
   background: var(--background);
-  padding-bottom: 5.5rem;
+  padding-bottom: 6rem;
 }
 
 .booking-picker-title {
@@ -41,14 +41,14 @@
 .booking-picker-lead,
 .booking-picker-hint,
 .booking-note {
-  margin: 0.6rem 0 0;
+  margin: 0.5rem 0 0;
   color: var(--muted-foreground);
   font-size: 1rem;
   line-height: 1.6;
 }
 
 .booking-picker-block {
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
 }
 
 .booking-picker-label,
@@ -78,9 +78,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.15rem;
+  gap: 0.25rem;
   min-height: 4.5rem;
-  padding: 0.4rem 0.25rem;
+  padding: 0.5rem 0.25rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--card);
@@ -139,7 +139,7 @@
 
 .booking-input {
   width: 100%;
-  padding: 0.65rem 0.85rem;
+  padding: 0.75rem 1rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--card);
@@ -149,7 +149,7 @@
 }
 
 .booking-summary {
-  margin: 1.1rem 0 0.75rem;
+  margin: 1rem 0 0.75rem;
   font-size: 1.1rem;
   font-weight: 600;
 }
@@ -160,7 +160,7 @@
   justify-content: center;
   gap: 0.5rem;
   width: 100%;
-  padding: 0.7rem 1rem;
+  padding: 0.75rem 1rem;
   border: 0;
   border-radius: var(--radius);
   background: var(--line);
@@ -181,9 +181,11 @@
 }
 
 .booking-phone-link {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  margin-top: 0.85rem;
+  width: fit-content;
+  min-height: 48px;
+  margin-top: 0.5rem;
   color: var(--foreground);
   font-size: 1.05rem;
   text-underline-offset: 4px;

@@ -24,6 +24,7 @@ export type TaipeiClock = {
   day: number;
   hour: number;
   minute: number;
+  second: number;
   weekday: number;
 };
 
@@ -52,6 +53,7 @@ export function readTaipeiClock(now: Date): TaipeiClock {
     day: "numeric",
     hour: "numeric",
     minute: "numeric",
+    second: "numeric",
     weekday: "short",
     hourCycle: "h23",
   }).formatToParts(now);
@@ -62,8 +64,13 @@ export function readTaipeiClock(now: Date): TaipeiClock {
     day: Number(partValue(parts, "day")),
     hour: Number(partValue(parts, "hour")),
     minute: Number(partValue(parts, "minute")),
+    second: Number(partValue(parts, "second")),
     weekday: WEEKDAY_INDEX[partValue(parts, "weekday")] ?? 0,
   };
+}
+
+export function bookingDateKey(day: { year: number; month: number; day: number }): string {
+  return `${day.year}-${String(day.month).padStart(2, "0")}-${String(day.day).padStart(2, "0")}`;
 }
 
 export function addCalendarDays(
@@ -105,8 +112,8 @@ export function slotsForDay(offset: number, now: Date): string[] {
   const slots = allBookingSlots();
   if (offset !== 0) return slots;
   const clock = readTaipeiClock(now);
-  const cutoff = clock.hour * 60 + clock.minute + SLOT_LEAD_MINUTES;
-  return slots.filter((slot) => slotMinutes(slot) >= cutoff);
+  const cutoffSeconds = clock.hour * 3600 + clock.minute * 60 + clock.second + SLOT_LEAD_MINUTES * 60;
+  return slots.filter((slot) => slotMinutes(slot) * 60 >= cutoffSeconds);
 }
 
 export function weekdayLabel(weekday: number): string {

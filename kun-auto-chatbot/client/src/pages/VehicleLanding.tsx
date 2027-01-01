@@ -20,7 +20,6 @@ import WishlistButton from "@/components/WishlistButton";
 import WishlistDrawer from "@/components/WishlistDrawer";
 import SeoFooter from "@/components/SeoFooter";
 import BookingPickerLazy from "@/components/BookingPickerLazy";
-import { formatVehicleLine } from "@/lib/bookingLine";
 
 const FullscreenGallery = lazy(() => import("@/components/FullscreenGallery"));
 const Vehicle360Viewer = lazy(() => import("@/components/Vehicle360Viewer"));
@@ -350,7 +349,7 @@ export default function VehicleLanding() {
             )}
             {!isSold && (
               <BookingPickerLazy
-                vehicleLine={formatVehicleLine({ name, year, price })}
+                vehicleLine={[name, year, price].filter(Boolean).join(" ")}
                 listingUrl={`${window.location.origin}/vehicle/${vehicle.id}`}
               />
             )}

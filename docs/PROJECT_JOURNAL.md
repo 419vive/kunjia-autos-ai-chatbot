@@ -18,11 +18,11 @@
 
 **Context:** The shop asked for a 「預約看車」 picker on each unsold car page and on the homepage between the stock list and the contact block. There is no booking backend. The visitor picks a Taipei day and 30-minute slot, then opens LINE @825oftez with a prefilled message.
 
-**Decision:** Days and slots are computed with `Intl.DateTimeFormat` in `Asia/Taipei`. Today hides slots earlier than now + 1 hour; if none remain, today is disabled with 「今天已滿，選明天」. The LINE URL uses the official oaMessage form `https://line.me/R/oaMessage/%40825oftez/?{urlencoded message}`. A `?text=` query is wrong: LINE treats that as the draft text `text=...`. Fallback chat URL is `https://line.me/R/ti/p/%40825oftez`. The picker lazy-loads near the viewport. GA4 `booking_line_click` fires when `window.gtag` exists. Store NAP is unchanged.
+**Decision:** Days and slots are computed with `Intl.DateTimeFormat` in `Asia/Taipei`. Today hides slots earlier than now + 1 hour, including leftover seconds; if none remain, today is disabled with 「今天已滿，選明天」. The selected day is stored as a Taipei calendar date so a page left open past midnight keeps the same date. The LINE URL uses the official oaMessage form `https://line.me/R/oaMessage/%40825oftez/?{urlencoded message}`. A `?text=` query is wrong: LINE treats that as the draft text `text=...`. Fallback chat URL is `https://line.me/R/ti/p/%40825oftez`. The picker JS and CSS load only when the reserved block enters the viewport. GA4 `booking_line_click` fires when `window.gtag` exists. Store NAP is unchanged.
 
 **Why:** Older phone visitors need large day tiles and time buttons, and the owner confirms the time in LINE. Instant confirmation is not promised.
 
-**Outcome:** Rebased onto main, which now includes the desktop car-assembly section from PR #147. Not merged or deployed.
+**Outcome:** Rebased onto main at PR #147. Main entry JS is +749 B gzip versus that main. Lighthouse mobile medians stayed inside the budget. Not merged or deployed.
 
 ---
 
