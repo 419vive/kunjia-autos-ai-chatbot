@@ -3,7 +3,18 @@
  * Server meta, JSON-LD, crawler HTML, and client titles/FAQ all read from here.
  */
 
-import { SHOP_LINE_ID } from "./shopConfig";
+import { SHOP_NAP } from "./shopConfig";
+import {
+  SOUTHERN_DEALER_QUESTION,
+  southernDealerAnswer,
+  southernDealerFaq,
+} from "./southernDealerSeo";
+
+export {
+  SOUTHERN_DEALER_QUESTION,
+  southernDealerAnswer,
+  southernDealerFaq,
+};
 
 export const INSPECTION_COST_SLUG = "used-car-inspection-cost";
 
@@ -16,7 +27,7 @@ export const INSPECTION_REPORT_LINE_TEXT = "我想看這台的認證報告";
  * The codebase does not use `https://line.me/R/oaMessage/...`.
  */
 export function inspectionReportLineUrl(): string {
-  const linePage = `https://page.line.me/${SHOP_LINE_ID.replace(/^@/, "")}`;
+  const linePage = `https://page.line.me/${SHOP_NAP.lineId.replace(/^@/, "")}`;
   return `${linePage}?openQrCodeReader=false&msg=${encodeURIComponent(INSPECTION_REPORT_LINE_TEXT)}`;
 }
 
@@ -35,7 +46,24 @@ export const INSPECTION_COST_H1 =
 export const INSPECTION_COST_DESCRIPTION =
   "中古車第三方認證與鑑定費用：監理所定檢約 200 元、第三方認證常見 1,500–3,000 元、原廠認證 5,000 元起。比較 Goo、SAVE、YES、SGS 與巨鎧差別、誰出認證費，以及高雄認證中古車怎麼當場看報告。崑家汽車在售車附第三方認證、實車實價。";
 
+/** GSC long questions that already rank on /blog/used-car-inspection-cost. */
+export const INSPECTION_COST_GSC_FAQS: Array<{ q: string; a: string }> = [
+  {
+    q: "汽車鑑定費用",
+    a: `汽車鑑定要看做哪一種。本文整理：監理所定檢約 200 元，第三方認證常見 1,500–3,000 元，原廠認證約 5,000 元起。${SHOP_NAP.name}在售車附第三方認證報告，這筆費用不另外向買家收。`,
+  },
+  {
+    q: "第三方鑑定費用",
+    a: `第三方認證或鑑定，本文整理常見約 1,500–3,000 元。巨鎧約 1,800–2,800 元，SGS 約 2,500–3,500 元。正規車行多由賣家吸收；${SHOP_NAP.name}這筆費用不另外收。`,
+  },
+  {
+    q: "goo認證費用",
+    a: "本文沒有寫 Goo 鑑定的固定價錢。Goo 是源自日本的鑑定體系，費用依機構與車款而異，以當次報價為準。本文有寫的是第三方認證常見 1,500–3,000 元，以及巨鎧約 1,800–2,800 元、SGS 約 2,500–3,500 元。",
+  },
+];
+
 export const INSPECTION_COST_FAQS: Array<{ q: string; a: string }> = [
+  ...INSPECTION_COST_GSC_FAQS,
   {
     q: "中古車第三方認證或鑑定費用大概多少？誰出錢？",
     a: "依本文已整理的台灣常見區間：監理所定檢約 200 元，第三方認證約 1,500–3,000 元，原廠認證中古車約 5,000 元起。巨鎧／SuperCAR 約 1,800–2,800 元，SGS 約 2,500–3,500 元。正規車行通常由賣家吸收、報告隨車提供；個人交易多由想認證的一方支付，或雙方分攤。崑家汽車認證費用不另外向買家收取。",
@@ -70,7 +98,16 @@ export const LOAN_CALCULATOR_H1 = "二手車貸款試算｜中古車可以貸幾
 export const LOAN_CALCULATOR_DESCRIPTION =
   "二手車可以貸幾期？常見 12–60 期，依車齡、車價與個人信用條件調整。本頁可立即試算貸款成數與月付金額，並提供高雄免費貸款評估。實際條件以銀行審核為準。";
 
+export const LOAN_GSC_QUESTION = "2019年二手車 27萬 可以貸幾期";
+
+export const LOAN_GSC_ANSWER =
+  `2019 年、車價大約 27 萬的二手車，通常還可以申貸，但可貸期數往往比新近車款短。本頁常見試算是 12～60 期，實際能貸幾期要一起看車齡、車價和信用，以銀行審核為準。你可以先在下面的貸款金額、分期期數和年利率試算月付，或到貸款諮詢頁、加 LINE ${SHOP_NAP.lineId} 請我們幫你看。`;
+
 export const LOAN_CALCULATOR_FAQS: Array<{ q: string; a: string }> = [
+  {
+    q: LOAN_GSC_QUESTION,
+    a: LOAN_GSC_ANSWER,
+  },
   {
     q: "二手車最多可以貸幾期？",
     a: "一般常見 12～60 期，視車齡、車價與個人信用條件而定。本頁試算也可選 72、84 期作為參考，但實際最高可貸期數以銀行審核為準。崑家汽車提供高雄免費貸款評估，電話 0936-812-818 或 LINE @825oftez。",
@@ -105,4 +142,17 @@ export function faqHtml(faqs: Array<{ q: string; a: string }>): string {
   return faqs
     .map((item) => `<h3>Q：${item.q}</h3><p>A：${item.a}</p>`)
     .join("");
+}
+
+/** Compact top-of-article answers for the inspection-cost GSC questions. */
+export function inspectionCostGscAnswerHtml(): string {
+  const items = INSPECTION_COST_GSC_FAQS.map(
+    (item) =>
+      `<h3>${item.q}</h3><p>${item.a}</p>`,
+  ).join("");
+  return `<section class="gsc-answer inner-card" id="gsc-inspection-answers" data-speakable aria-labelledby="gsc-inspection-answers-title"><h2 id="gsc-inspection-answers-title">這頁常被問的費用</h2>${items}</section>`;
+}
+
+export function loanGscAnswerHtml(): string {
+  return `<section class="gsc-answer inner-card" id="gsc-loan-2019" data-speakable aria-labelledby="gsc-loan-2019-title"><h2 id="gsc-loan-2019-title">${LOAN_GSC_QUESTION}</h2><p>2019 年、車價大約 27 萬的二手車，通常還可以申貸，但可貸期數往往比新近車款短。本頁常見試算是 12～60 期，實際能貸幾期要一起看車齡、車價和信用，以銀行審核為準。</p><p>你可以先在下面的<a href="#loan-amount">貸款金額</a>、<a href="#loan-months">分期期數</a>和<a href="#loan-rate">年利率</a>試算月付，或到<a href="/loan-inquiry">貸款諮詢</a>、加 <a href="${SHOP_NAP.lineUrl}" target="_blank" rel="noopener noreferrer">LINE ${SHOP_NAP.lineId}</a> 請我們幫你看。</p></section>`;
 }

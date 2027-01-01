@@ -362,6 +362,35 @@
   color: var(--gold);
 }
 
+.public-stage .gsc-answer {
+  margin: 0 0 1.5rem;
+  padding: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.public-stage .gsc-answer h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+  line-height: 1.35;
+}
+
+.public-stage .gsc-answer h3 {
+  margin: 1rem 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.public-stage .gsc-answer p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.public-stage .gsc-answer a {
+  color: var(--foreground);
+  text-underline-offset: 0.2em;
+}
+
 @media (max-width: 899px) {
   .public-stage {
     padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));

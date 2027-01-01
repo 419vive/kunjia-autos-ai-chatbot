@@ -12,6 +12,7 @@ import { getRecentlyViewed, type RecentlyViewedItem } from "@/lib/recentlyViewed
 import SeoFooter from "@/components/SeoFooter";
 import StickyBookingBar from "@/components/StickyBookingBar";
 import { yearsInBusiness } from "../../../shared/shopConfig";
+import { SOUTHERN_DEALER_QUESTION, southernDealerAnswer } from "../../../shared/southernDealerSeo";
 import WelcomeBack from "@/components/WelcomeBack";
 import WishlistDrawer from "@/components/WishlistDrawer";
 import { nanoid } from "nanoid";
@@ -278,6 +279,13 @@ export default function Home() {
       <HomeNav />
 
       <WalkInShowroom car={heroCar} count={vehicles?.length ?? 0} />
+
+      <section className="gsc-answer" id="gsc-southern-dealer" data-speakable aria-labelledby="gsc-southern-dealer-title">
+        <div className="container">
+          <h2 id="gsc-southern-dealer-title">{SOUTHERN_DEALER_QUESTION}</h2>
+          <p>{southernDealerAnswer()}</p>
+        </div>
+      </section>
 
       {/* Smart Welcome Back Banner */}
       <WelcomeBack />

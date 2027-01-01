@@ -1,31 +1,26 @@
 # Primer
 
-**Active project:** Mobile homepage scroll effects on `cursor/mobile-scroll-effects-30fd`, merged with main `4f3cd1e` (booking picker, design rules, and the 3D assembly removal). Do not merge or deploy from this agent unless the owner asks.
+**Active project:** GSC long-question answers on `cursor/gsc-long-question-answers-8748`. Latest main is merged in. Do not merge or deploy unless the owner asks.
 
 **Done this session:**
-- Added a CTA band after featured stock: three safe lines, live unsold count, tap-to-`#stock`.
-- Line reveal runs one line at a time. Count-up goes 0→N in 800ms when visible. Photos scale 1.08→1.0 with fade. Sticky 「LINE 詢問」 shines once after the stock list, then at most once per 30s, max 3 per visit.
-- CSS `view()` handles photos when supported. One IntersectionObserver is the fallback. Motion chunk is lazy. Reduced motion and no-JS show the final state.
-- Kept the booking picker, phone glide, `/kaohsiung-used-cars`, and `kun-auto-chatbot/DESIGN.md` from main.
-- Kept main's removal of the homepage 3D assembly, autoplay, Three.js scene, model, HDRI, and `three` dependency.
-- CTA hours and address read `SHOP_NAP`.
+- Merged main through `912d902` (#156 assembly removal, #151 mobile scroll effects) into the GSC answers branch.
+- Kept booking picker, Kaohsiung GEO page, `SHOP_NAP`, `DESIGN.md`, and the mobile CTA band.
+- Kept the five Search Console answers, FAQs, and FAQPage JSON-LD.
+- Southern-dealer copy reads store name, address, hours, and phone from `SHOP_NAP`.
+- Homepage answer sits after the walk-in showroom. The 3D assembly stays removed.
+- Typecheck, build, and smoke passed. Entry JS is +364 B gzip versus main `912d902`.
 
-**Next step:** Push the merged branch and wait for CI. Do not merge or deploy from this agent. Do not merge #115 or #120.
+**Next step:** Push the resolved branch, wait for GitHub CI `Build, typecheck, and smoke`. Do not merge unless asked.
 
-**Blockers:** NAP is unconfirmed across platforms. Full `npm test` still has pre-existing failures (LINE secrets, some DB/intent tests). Local preview uses a local MariaDB. This VM reports `hardwareConcurrency` 4, so older motion stays off unless that value is overridden. New homepage effects ignore that low-end gate and follow `prefers-reduced-motion` only.
+**Blockers:** Full `npm test` still has pre-existing failures (LINE secrets, some DB/intent tests).
 
 **Key knowledge:**
 - Canonical design rules: `kun-auto-chatbot/DESIGN.md`. Tokens: `kun-auto-chatbot/client/src/index.css`.
-- Canonical NAP: `kun-auto-chatbot/shared/shopConfig.ts` `SHOP_NAP`. Published values stay 0936-812-818 and 每日 09:30–20:00 until the owner confirms.
+- Canonical NAP: `kun-auto-chatbot/shared/shopConfig.ts` `SHOP_NAP`. Published values stay 0936-812-818 and 每日 09:30–20:00.
+- Founding year 1986, years in business, and third-party certification on existing copy are confirmed and may stay.
 - Production URL stays `https://claude-code-remote-production.up.railway.app`. Do not add a custom domain.
-- Homepage scroller on phones is `.home-stage`, not `window`.
-- `vehicle.list` returns available cars. Count-up uses that unsold count.
-- CTA copy stays factual: LINE, hours, address, real photos. No inspection, certification, fee, or founding claims in the new band.
-- Homepage LINE prefill: `我想了解這台 ${brand} ${model} ${modelYear}年款 ${price}` in `client/src/lib/homeLineInquiry.ts`.
-- oaMessage must percent-encode `@` as `%40`. The message is the query string, not `?text=`.
-- Phone glide gate: `(pointer: fine) and (min-width: 1024px)`, not reduced motion, `html[data-motion=on]`.
-- Desktop effects gate: `matchMedia('(pointer: fine) and (min-width: 1024px)')` then `import('./desktopEffects')`.
-- Motion stays off when `html[data-motion=off]`, reduced motion, `hardwareConcurrency<=4`, or saveData.
-- LINE green stays on LINE CTAs. Count number uses `--gold`. Cover monogram uses bronze `--gold` (`#8A682E`). Homepage gold accent is `#FFC233`.
-- Landing copy: `kun-auto-chatbot/shared/kaohsiungUsedCars.ts`.
+- Shared GSC copy lives in `kun-auto-chatbot/shared/rankingAttackSeo.ts`. Homepage answer lives in `shared/southernDealerSeo.ts`.
 - The homepage 3D car assembly is removed. Do not re-add `CarAssemblySection`, `assemblyAutoplay`, or Three.js assets.
+- Homepage scroller on phones is `.home-stage`, not `window`.
+- LINE green is reserved for LINE elements. Warm-paper tokens stay in `index.css`. Homepage gold accent is `#FFC233`.
+- Main entry JS budget is + ≤ 1 KB gzip versus main.

@@ -6,9 +6,11 @@ import {
   LOAN_CALCULATOR_FAQS,
   LOAN_CALCULATOR_H1,
   LOAN_CALCULATOR_TITLE,
+  LOAN_GSC_QUESTION,
 } from "../../../shared/rankingAttackSeo";
+import { SHOP_NAP } from "../../../shared/shopConfig";
 
-const LINE_OA_URL = "https://page.line.me/825oftez";
+const LINE_OA_URL = SHOP_NAP.lineUrl;
 
 interface LoanResult {
   monthlyPayment: number;
@@ -59,6 +61,28 @@ export default function LoanCalculator() {
       crumbs={[{ label: "首頁", href: "/" }, { label: "貸款試算" }]}
     >
       <main className="container max-w-4xl py-10">
+        <section className="gsc-answer inner-card mb-8 p-6" id="gsc-loan-2019" data-speakable aria-labelledby="gsc-loan-2019-title">
+          <h2 id="gsc-loan-2019-title" className="mb-3 text-2xl">{LOAN_GSC_QUESTION}</h2>
+          <p className="text-base leading-relaxed text-muted-foreground">
+            2019 年、車價大約 27 萬的二手車，通常還可以申貸，但可貸期數往往比新近車款短。本頁常見試算是 12～60 期，實際能貸幾期要一起看車齡、車價和信用，以銀行審核為準。
+          </p>
+          <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+            你可以先在下面的
+            <a href="#loan-amount" className="underline underline-offset-4">貸款金額</a>
+            、
+            <a href="#loan-months" className="underline underline-offset-4">分期期數</a>
+            和
+            <a href="#loan-rate" className="underline underline-offset-4">年利率</a>
+            試算月付，或到
+            <a href="/loan-inquiry" className="underline underline-offset-4">貸款諮詢</a>
+            、加
+            {" "}
+            <a href={LINE_OA_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">LINE {SHOP_NAP.lineId}</a>
+            {" "}
+            請我們幫你看。
+          </p>
+        </section>
+
         <section className="inner-card mb-8 p-6">
           <h2 className="mb-3 text-2xl">二手車可以貸幾期？</h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -66,12 +90,13 @@ export default function LoanCalculator() {
           </p>
         </section>
 
-        <div className="inner-card p-6 md:p-8">
+        <div className="inner-card p-6 md:p-8" id="loan-inputs">
           <h2 className="mb-6 text-2xl">貸款條件</h2>
           <div className="grid gap-6 md:grid-cols-3">
             <div>
-              <label className="mb-2 block text-sm font-medium">貸款金額 (元)</label>
+              <label className="mb-2 block text-sm font-medium" htmlFor="loan-amount">貸款金額 (元)</label>
               <input
+                id="loan-amount"
                 type="number"
                 value={principal}
                 onChange={(e) => setPrincipal(parseInt(e.target.value) || 0)}
@@ -82,8 +107,9 @@ export default function LoanCalculator() {
               <p className="mt-1 text-xs text-muted-foreground">建議輸入車價 × 貸款成數</p>
             </div>
             <div>
-              <label className="mb-2 block text-sm font-medium">分期期數 (月)</label>
+              <label className="mb-2 block text-sm font-medium" htmlFor="loan-months">分期期數 (月)</label>
               <select
+                id="loan-months"
                 value={months}
                 onChange={(e) => setMonths(parseInt(e.target.value))}
                 className="inner-field"
@@ -98,8 +124,9 @@ export default function LoanCalculator() {
               </select>
             </div>
             <div>
-              <label className="mb-2 block text-sm font-medium">年利率 (%)</label>
+              <label className="mb-2 block text-sm font-medium" htmlFor="loan-rate">年利率 (%)</label>
               <input
+                id="loan-rate"
                 type="number"
                 value={rate}
                 onChange={(e) => setRate(parseFloat(e.target.value) || 0)}
