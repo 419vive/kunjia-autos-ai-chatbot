@@ -10,7 +10,7 @@
 - Motion stays in lazy `heroDriveScrub` and `cineMotion`. `FeaturedAccordion` is lazy so entry JS stays within +1 KB gzip.
 - Rebased onto main `6199e69` and kept the vehicle listing-photo gallery from #160.
 
-**Next step:** Finish rebase checks, push, and wait for CI. Owner reviews the draft PR. Do not merge or deploy unless asked.
+**Next step:** Owner reviews the draft PR. Do not merge, mark ready, or deploy unless asked.
 
 **Blockers:** NAP is unconfirmed across platforms. Full `npm test` still has pre-existing failures. Local preview has no database, so `vehicle.list` returns 0 cars unless a capture mocks inventory. Local dummy DB cannot render `/vehicle/:id`. 8891 photos have no smaller srcset variants. This VM reports `hardwareConcurrency` 4.
 

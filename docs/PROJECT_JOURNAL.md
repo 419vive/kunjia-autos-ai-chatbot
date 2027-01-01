@@ -22,7 +22,7 @@
 
 **Why:** The owner wants one headline per beat and real inventory, without new long sections, AI images, or fake speed numbers.
 
-**Outcome:** Typecheck, client lib tests, production build, and Playwright smoke passed. Main entry JS is 399.01 kB gzip versus main 399.49 kB. Lighthouse versus main `2441969`: mobile performance 57 → 60, LCP 8620 → 8686 ms, CLS 0.001, TBT 753 → 596 ms; desktop performance 94 → 94, LCP 1556 → 1563 ms, CLS 0.001 → 0.008, TBT 38 → 51 ms. Draft PR. Not merged or deployed.
+**Outcome:** Rebased onto main `6199e69` and kept the vehicle gallery. Typecheck, gallery/cine tests, production build, and Playwright smoke passed. Main entry JS is 399.03 kB gzip. Lighthouse mobile medians versus main `6199e69` on `/`: performance 62 → 62, LCP 8602 → 8672 ms, CLS 0 → 0.001, TBT 492 → 513 ms. Draft PR. Not merged or deployed.
 
 ---
 
