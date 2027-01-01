@@ -1,5 +1,13 @@
 /* Approved UI motion. Keep durations inside 150–300ms and ease-out. */
 
+/* Phone pages keep the effect sheet off the critical path. Arrivals stay desktop-only. */
+@media (max-width: 1023px), (pointer: coarse) {
+  .fx-trail, .fx-cover-stage, div.fx-seq { display: none; }
+  .fx-pin { position: sticky; top: 5rem; border: 1px solid var(--border); background: var(--card); padding: 1rem; }
+  .fx-pin li { padding: 0.35rem 0; color: var(--muted-foreground); }
+  .fx-pin li.is-on { color: var(--foreground); }
+}
+
 .favorite-flyer {
   position: fixed;
   z-index: 80;

@@ -23,6 +23,7 @@ const FullscreenGallery = lazy(() => import("@/components/FullscreenGallery"));
 const Vehicle360Viewer = lazy(() => import("@/components/Vehicle360Viewer"));
 const VehicleVideoPlayer = lazy(() => import("@/components/VehicleVideoPlayer"));
 const VideoShowcaseNudge = lazy(() => import("@/components/VideoShowcaseNudge"));
+const VehicleDesktopFx = lazy(() => import("@/effects/VehicleDesktopFx"));
 
 function priceOf(vehicle: { priceDisplay?: string | null; price?: string | number | null }): string {
   const display = (vehicle.priceDisplay ?? "").trim();
@@ -82,6 +83,7 @@ export default function VehicleLanding() {
   }, []);
   const [activeMediaTab, setActiveMediaTab] = useState<MediaTab>(initialTab);
   const [currentPhoto, setCurrentPhoto] = useState(0);
+  const deskFx = typeof window !== "undefined" && window.matchMedia("(pointer:fine) and (min-width:1024px)").matches;
   const [galleryOpen, setGalleryOpen] = useState(false);
 
   const similarVehicles = useMemo(() => {
@@ -247,6 +249,11 @@ export default function VehicleLanding() {
           {activeMediaTab === "showcase" && photos.length >= 1 && (
             <Suspense fallback={<div className="vehicle-gallery-frame flex items-center justify-center text-sm text-muted-foreground">載入精選影片...</div>}>
               <VehicleVideoPlayer vehicle={vehicle} />
+            </Suspense>
+          )}
+          {deskFx && photos.length > 1 && (
+            <Suspense fallback={null}>
+              <VehicleDesktopFx photos={photos} currentPhoto={currentPhoto} onIndex={setCurrentPhoto} />
             </Suspense>
           )}
         </div>

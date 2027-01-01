@@ -56,7 +56,7 @@ export default function HomeNav() {
       <header className={`masthead masthead-showroom${scrolled || open ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
         <div className="masthead-bar">
           <a href="/" className="masthead-brand">
-            <span className="masthead-logo-icon" aria-hidden="true">崑</span>
+            <span className="masthead-logo-icon fx-metal" aria-hidden="true">崑</span>
             <span className="masthead-logo-text">
               <span className="font-display">崑家汽車</span>
               <span className="masthead-subtitle">KUN MOTORS</span>

@@ -15,10 +15,10 @@ export default function AboutUs() {
         <div className="mx-auto max-w-4xl space-y-12">
           <section>
             <h2 className="mb-4 text-2xl">崑家汽車的故事</h2>
-            <p className="mb-4 text-base leading-relaxed text-muted-foreground">
+            <p className="fx-reveal mb-4 text-base leading-relaxed">
               崑家汽車成立於1986年，至今已在高雄扎根{years}年。我們從最初的小規模二手車買賣，逐步成長為高雄三民區大順二路上的知名車行。
             </p>
-            <p className="text-base leading-relaxed text-muted-foreground">
+            <p className="fx-reveal text-base leading-relaxed">
               {years}年的經營中，我們見證了台灣汽車市場的演變，也承諾始終如一地提供正派、透明的服務。崑家汽車以實在價格和誠心待客闖出口碑，成為許多高雄人、甚至台南、屏東、嘉義、台中客人的信任選擇。
             </p>
           </section>
@@ -170,6 +170,12 @@ export default function AboutUs() {
                 直接撥電：0936-812-818
               </a>
             </div>
+            <nav className="fx-dock mt-6" aria-label="快速聯絡">
+              <a href="https://page.line.me/825oftez" target="_blank" rel="noopener noreferrer" className="btn-line"><span>LINE</span></a>
+              <a href="tel:0936812818" className="btn-detail tabular-nums"><span>打電話</span></a>
+              <a href="/car-valuation" className="btn-detail"><span>估價</span></a>
+              <a href="/loan-calculator" className="btn-detail"><span>貸款</span></a>
+            </nav>
           </section>
 
           <div className="inner-card p-6">

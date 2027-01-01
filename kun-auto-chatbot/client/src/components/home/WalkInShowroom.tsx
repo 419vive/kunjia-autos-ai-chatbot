@@ -1,6 +1,51 @@
-import { useEffect, useMemo, useRef, useState, useCallback } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, useCallback } from "react";
 import { useListingCover } from "@/lib/useListingCover";
 import { ChevronDown } from "lucide-react";
+const HOURS_PILL_FALLBACK = "每天 09:30–20:00";
+const HOURS_PILL_CLOSED = "現在休息 · 明天 09:30 開";
+
+const HoursPill = lazy(() => import("./HoursPill"));
+
+function HoursFallback() {
+  return (
+    <p className="hours-pill is-fallback">
+      <span className="hours-pill-dot" aria-hidden="true" />
+      <span className="hours-pill-copy">
+        <span className="hours-pill-sizer" aria-hidden="true">{HOURS_PILL_CLOSED}</span>
+        <span>{HOURS_PILL_FALLBACK}</span>
+      </span>
+    </p>
+  );
+}
+
+function DeferredHoursPill() {
+  const [desk, setDesk] = useState(false);
+  const [live, setLive] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(pointer: fine) and (min-width: 1024px)");
+    const sync = () => setDesk(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  useEffect(() => {
+    if (!desk) return;
+    const start = () => setLive(true);
+    window.addEventListener("pointerdown", start, { once: true, passive: true });
+    window.addEventListener("keydown", start, { once: true });
+    return () => {
+      window.removeEventListener("pointerdown", start);
+      window.removeEventListener("keydown", start);
+    };
+  }, [desk]);
+  if (!desk) return null;
+  if (!live) return <HoursFallback />;
+  return (
+    <Suspense fallback={<HoursFallback />}>
+      <HoursPill />
+    </Suspense>
+  );
+}
 
 type FeaturedCar = {
   id: number;
@@ -304,6 +349,7 @@ export default function WalkInShowroom({ car, count, onSkipToInventory }: WalkIn
             </svg>
             高雄市三民區大順二路 269 號
           </p>
+          <DeferredHoursPill />
           <h2 className="font-display">
             高雄二手車／中古車<br />
             來大順二路看<span className="accent-pop-keyword">實車</span>

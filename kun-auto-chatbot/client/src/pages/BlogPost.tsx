@@ -63,6 +63,18 @@ export default function BlogPost() {
 
         <div className="md:grid md:grid-cols-[1fr_260px] md:gap-6 lg:grid-cols-[1fr_300px] lg:gap-10">
           <article>
+            {slug === INSPECTION_COST_SLUG && (
+              <aside className="fx-pin mb-6" data-effect="pin" aria-label="驗車步驟">
+                <p className="mb-2 text-sm font-medium">讀這篇時對照</p>
+                <ol>
+                  <li data-step="0">3 種驗車比一比</li>
+                  <li data-step="1">常見認證機構</li>
+                  <li data-step="2">誰付認證費</li>
+                  <li data-step="3">怎麼讀認證報告</li>
+                  <li data-step="4">崑家汽車的做法</li>
+                </ol>
+              </aside>
+            )}
             {slug !== INSPECTION_COST_SLUG && (
               <p className="answer-summary mb-6 border-l-2 border-gold bg-card p-4 text-sm leading-relaxed text-muted-foreground" data-speakable>
                 {post.description}
@@ -82,7 +94,7 @@ export default function BlogPost() {
             />
 
             {slug === INSPECTION_COST_SLUG && (
-              <div className="inner-card mt-8 p-6">
+              <div className="inner-card fx-holo mt-8 p-6" data-effect="holo">
                 <p className="text-xs tracking-[0.18em] text-gold">高雄認證車</p>
                 <h2 className="mt-2 text-2xl">看過費用表，直接核對實車報告</h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">

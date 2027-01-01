@@ -53,9 +53,9 @@ export default function SellCarKaohsiung() {
 
         <section className="mb-12">
           <h2 className="mb-6 text-2xl">賣車流程</h2>
-          <ol className="divide-y divide-border border-y border-border">
+          <ol className="fx-stack divide-y divide-border border-y border-border">
             {SELLING_STEPS.map((step) => (
-              <li key={step.step} className="flex gap-4 py-4">
+              <li key={step.step} className="fx-stack-card flex gap-4 py-4">
                 <span className="font-display text-2xl tabular-nums text-gold">{step.step}</span>
                 <div>
                   <h3 className="text-base">{step.title}</h3>

@@ -56,6 +56,12 @@ const trpcClient = trpc.createClient({
 });
 
 applyMotionDataset();
+const finePointer = window.matchMedia("(pointer:fine) and (min-width:1024px)").matches;
+if (finePointer) {
+  const loadBoot = () => { void import("./effects/boot").then((mod) => mod.bootEffects()); };
+  if ("requestIdleCallback" in window) window.requestIdleCallback(loadBoot, { timeout: 1200 });
+  else loadBoot();
+}
 if (typeof window !== "undefined") {
   window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => applyMotionDataset());
   const desktopMq = window.matchMedia("(pointer: fine) and (min-width: 1024px)");

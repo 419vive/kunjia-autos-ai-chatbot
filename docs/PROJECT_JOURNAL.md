@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Rebase niche effects onto cinematic homepage chapters
+
+**Context:** Main moved to `d62fcca` when the cinematic homepage chapters landed. The effects branch had just been rebased onto the vehicle gallery at `6199e69`.
+
+**Decision:** Rebased onto `d62fcca`. Kept `CineRail`, the chapter headlines, `cineMotion`, and `VehiclePhotoGallery`. Desktop arrivals stay after the mobile CTA band and still load only on a fine pointer at 1024px or wider. Phones still do not import `effects/boot` or `VehicleDesktopFx`. Desktop cover-flow stays off the new gallery.
+
+**Why:** The chapters and the gallery are the current main homepage and vehicle page. This branch only adds its own desktop effects on top of them.
+
+**Outcome:** Pending check, build, smoke, and the phone budget remeasure against `d62fcca`.
+
+---
+
 ## 2027-01-01 — Homepage cinematic chapters
 
 **Context:** The owner asked for the homepage to follow the Gilt Foundry night-drive chapter pattern, adapted to 崑家汽車, reusing the existing hero, walk-in, statement, and featured sections. Main later moved to `6199e69` with the vehicle listing-photo gallery (#160).
@@ -23,6 +35,16 @@
 **Why:** The owner wants one headline per beat and real inventory, without new long sections, AI images, or fake speed numbers.
 
 **Outcome:** Rebased onto main `6199e69` and kept the vehicle gallery. Typecheck, gallery/cine tests, production build, and Playwright smoke passed. Main entry JS is 399.03 kB gzip. Lighthouse mobile medians versus main `6199e69` on `/`: performance 62 → 62, LCP 8602 → 8672 ms, CLS 0 → 0.001, TBT 492 → 513 ms. Draft PR. Not merged or deployed.
+=======
+## 2027-01-01 — Rebase niche effects onto the vehicle gallery
+
+**Context:** Main moved to `6199e69` when the listing-photo gallery landed on `/vehicle/:id`. The effects branch still targeted the old swipe gallery.
+
+**Decision:** Rebased the branch onto `6199e69` and kept `VehiclePhotoGallery` as the vehicle photo viewer. Desktop cover-flow is not mounted on that gallery, because it would replace the new slides. The desktop photo sequence stays behind `(pointer: fine) and (min-width: 1024px)` and phones still do not import `VehicleDesktopFx` or `effects/boot`.
+
+**Why:** The gallery is the new vehicle photo UI. Cover-flow looked for the old `.vehicle-gallery-photo` frame and would have hidden the new gallery if those selectors were retargeted.
+
+**Outcome:** Rebased onto `6199e69`. `npm run check`, production build, and smoke 8/8 passed. Entry JS was +599 bytes gzip and the CSS file was +322 bytes gzip versus that main. The phone budget remeasure against `6199e69` was stopped when main moved to `d62fcca`. Not merged or deployed.
 
 ---
 
@@ -35,6 +57,60 @@
 **Why:** A larger photo view must not make the already slow vehicle LCP worse, and homepage hero preloads were competing with the car photo.
 
 **Outcome:** Rebased onto main `2441969`. Typecheck, build, SEO/gallery tests, and Playwright smoke passed. Main entry JS is +24 B gzip. Lighthouse mobile medians versus latest main: `/vehicle/15` performance 56 → 60, LCP 15127 → 12383 ms, CLS 0, TBT 430 → 394; `/` performance 51 → 53, LCP 12120 → 12119 ms, CLS 0.001, TBT 655 → 593. Draft PR only. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Keep the phone homepage inside the current main budget
+
+**Context:** After merging `912d902`, main moved to `2441969` with the night-drive hero and the GSC answers. The homepage then missed the TBT limit against that main.
+
+**Decision:** Merged `2441969`. Phones no longer render the hours pill or the duplicate nav-roll labels. The night-drive hero already shows 「每日 09:30–20:00」. Desktop still gets the hours pill, and desktop boot adds the nav roll. Arrivals, tilt, trail, cover, sequence, and the frosted header stay desktop-only.
+
+**Why:** A no-pill diagnostic still missed TBT, so the phone homepage also had to drop the extra nav markup. The hero already publishes the hours, so phones do not lose the opening time.
+
+**Outcome:** `npm run check`, production build, and smoke 8/8 passed. Entry JS is +608 bytes gzip and the CSS file is +323 bytes gzip versus the `2441969` build. Nine-run mobile Lighthouse medians, main then branch: homepage performance 41→41, LCP 21979→21977, CLS 0.0006→0.0006, TBT 575→582 (+7ms). `/vehicle/43` performance 50→51, LCP 25871→25942 (+72ms), CLS 0→0, TBT 280→255. Both pages stayed inside the limits. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Fit niche effects to current main phone budget
+
+**Context:** Main moved to `912d902` with the booking picker, mobile homepage effects, design rules, and the 3D assembly removal. The homepage still had to stay inside the phone budget against that new main.
+
+**Decision:** Merged `912d902`. Phones keep the static hours label 「每天 09:30–20:00」 until the first tap or key press, then load the live pill. Arrivals, tilt, trail, cover, sequence, and the frosted header stay on desktop. Phone CSS no longer hides `.fx-seq` on the `html` element, because main's mobile effects add that class to `html`.
+
+**Why:** Decorative motion stays off the phone critical path, and one moving effect at a time is easier when phones do not start a second arrivals animation beside main's mobile effects.
+
+**Outcome:** `npm run check`, production build, and smoke 8/8 passed. Entry JS is +714 bytes gzip and the CSS file is +308 bytes gzip versus the `912d902` build. Nine-run mobile Lighthouse medians, main then branch: homepage performance 49→48, LCP 22433→22450 (+16ms), CLS 0.0010→0.0010, TBT 300→316 (+16ms). `/vehicle/43` performance 46→51, LCP 26397→26395, CLS 0→0, TBT 431→259. Both pages stayed inside the limits. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Keep phone vehicle pages off desktop effect work
+
+**Context:** PR #149 still had to meet the phone budget before the owner review. The earlier median had `/vehicle/43` slower than main, and the homepage hours copy used 烊, which pulled an extra Noto Sans TC slice onto phones.
+
+**Decision:** Desktop cover sync and the photo sequence now live in `VehicleDesktopFx`, which phones never import. The homepage trail is inserted only by the desktop boot chunk. Arrivals stay behind an intersection gate. The closed-hours labels now say 「現在休息」 so phones do not download the extra font slice. Glass header CSS stays in the desktop effect sheet.
+
+**Outcome:** `npm run check`, production build, and smoke 8/8 passed. Entry JS is +1018 bytes gzip and the CSS file is +501 bytes gzip versus the `df4df64` build. Nine-run mobile Lighthouse medians, main then branch: `/vehicle/43` performance 44→47, LCP 26401→26424 (+23ms), CLS 0.0000→0.0000, TBT 454→388. Homepage performance 47→42, LCP 14903→14788, CLS 0.0007→0.0007, TBT 340→528. Vehicle stayed inside the phone limits. Homepage TBT and performance did not. Full `npm test` still has the pre-existing failures. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Merge realistic assembly sedan into niche effects
+
+**Context:** Main moved again when PR #148 replaced the plastic assembly car with the CC0 family sedan, studio HDRI, and contact shadow.
+
+**Decision:** Merged `origin/main` into `cursor/niche-landing-effects-b170`. Kept the new assembly model and lighting from main, and kept the hours pill, glass header, stock-card tilt, and other niche effects from this branch.
+
+**Outcome:** `npm run check`, production build, and smoke 8/8 passed. Entry JS is +997 bytes gzip and new CSS is +2795 bytes gzip versus `df4df64`. Mobile Lighthouse median of 5: home performance 40→47 and inspection 53→53; vehicle performance 47→43. Simulated LCP missed 100ms on `/` (+3465ms) and `/vehicle/43` (+101ms). Observed LCP stayed within 100ms on `/` and the inspection article, and improved on the vehicle page. Review follow-up: tilt now moves the listing image while photo controls stay flat, nearby gallery photos load on demand, and motion-off pages hide the empty trail band. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Merge main carousel and car-assembly into niche effects
+
+**Context:** PR #149 conflicted with main after the newest-stock carousel (#145) and the desktop car-assembly section (#147) landed.
+
+**Decision:** Merged `origin/main` into `cursor/niche-landing-effects-b170`. Kept the carousel, cover reveal, and assembly scene from main, and kept the hours pill, glass header, stock-card tilt, and other niche effects from this branch.
+
+**Outcome:** `npm run check`, production build, smoke 8/8, and the hours/assembly/cover/carousel unit tests passed. Entry JS is +986 bytes gzip and new CSS is +2777 bytes gzip versus `46785e8`. Mobile Lighthouse median of 5: performance, TBT, and CLS stayed inside the limits; simulated LCP missed 100ms on `/` (+164ms) and the inspection article (+647ms). Observed LCP stayed within 100ms. Review follow-up: the vehicle cover remounts when the photos tab returns, the empty photo sequence hides when motion is off, and the hours pill says 「今天 09:30 開」 before opening. Not merged or deployed.
 
 ---
 
@@ -295,6 +371,16 @@
 **Why:** Elderly phone users need a visible 「直接看車」 escape, vertical scroll must keep working, and the listing photo still loads under the cover.
 
 **Outcome:** Main entry JS +465 B gzip versus this machine's main build. Lighthouse mobile medians stayed inside the budget. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Niche landing effects, hours pill, glass header, and stock-card tilt
+
+**Context:** The owner asked for a restrained set of landing-page effects, then added a desktop frosted header, a Taipei hours pill, and a 3D tilt on real stock-card photos. Phones must not get slower. Motion still follows `html[data-motion]`. Main already has the gold accent, FLIP, magnetic LINE buttons, curtain footer, and desktop stock hover index.
+
+**Decision:** Desktop-only effect JS loads only when `(pointer:fine) and (min-width:1024px)`, from a lazy `boot` chunk. The hours pill sits under the hero address on every screen and reads Asia/Taipei hours 09:30–20:00. Public inner headers frost only on desktop with motion on. Stock cards tilt the listing photo toward the cursor (`perspective(900px)`, max ±6deg, `scale(1.02)`); price, year, and mileage stay flat. The existing hover-index attributes stay on the card. Mobile entrance facade offsets were lowered so the hours pill does not push 「看全部在售車」 onto the shopboard. Not merged or deployed.
+
+**Outcome:** Rebased onto `f6ece66`. Typecheck, build, and smoke passed. Entry gzip grew by 988 bytes. New CSS gzip is 2757 bytes. Arrivals stay unloaded until the reserved slot is within 240px. Desktop glass CSS lives in the desktop-only effect sheet so phones do not download it. Latest mobile Lighthouse median of 5 against current main: home performance 47→48, LCP +316ms, TBT −22ms; vehicle performance 49→48, LCP +112ms, TBT +12ms; inspection performance 55→55, LCP +144ms, TBT −12ms. Observed LCP stayed within 100ms on that batch. Simulated LCP on this host swings by seconds between runs, so the 100ms simulated LCP limit did not hold on the latest median. Not merged or deployed.
 
 ---
 
