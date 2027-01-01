@@ -58,4 +58,43 @@ describe("assembly autoplay", () => {
     markAssemblyAutoplayPlayed(storage);
     expect(hasPlayedAssemblyAutoplay(storage)).toBe(true);
   });
+
+  it("remembers the visit through the default sessionStorage path", () => {
+    const store = new Map<string, string>();
+    const descriptor = Object.getOwnPropertyDescriptor(globalThis, "sessionStorage");
+    Object.defineProperty(globalThis, "sessionStorage", {
+      configurable: true,
+      value: {
+        getItem: (key: string) => store.get(key) ?? null,
+        setItem: (key: string, value: string) => {
+          store.set(key, value);
+        },
+      },
+    });
+    try {
+      expect(hasPlayedAssemblyAutoplay()).toBe(false);
+      markAssemblyAutoplayPlayed();
+      expect(hasPlayedAssemblyAutoplay()).toBe(true);
+    } finally {
+      if (descriptor) Object.defineProperty(globalThis, "sessionStorage", descriptor);
+      else delete (globalThis as { sessionStorage?: Storage }).sessionStorage;
+    }
+  });
+
+  it("keeps playing when reading sessionStorage throws", () => {
+    const descriptor = Object.getOwnPropertyDescriptor(globalThis, "sessionStorage");
+    Object.defineProperty(globalThis, "sessionStorage", {
+      configurable: true,
+      get() {
+        throw new Error("blocked");
+      },
+    });
+    try {
+      expect(hasPlayedAssemblyAutoplay()).toBe(false);
+      expect(() => markAssemblyAutoplayPlayed()).not.toThrow();
+    } finally {
+      if (descriptor) Object.defineProperty(globalThis, "sessionStorage", descriptor);
+      else delete (globalThis as { sessionStorage?: Storage }).sessionStorage;
+    }
+  });
 });
