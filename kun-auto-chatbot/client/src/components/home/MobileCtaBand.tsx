@@ -1,8 +1,15 @@
 import { useEffect } from "react";
+import { SHOP_NAP } from "@shared/shopConfig";
+
+const STREET = SHOP_NAP.addressPlain
+  .replace(`${SHOP_NAP.city}市`, "")
+  .replace(SHOP_NAP.district, "")
+  .replace(/\d+號$/, "")
+  .trim();
 
 const LINES = [
   "想看哪台，LINE 問就好。",
-  "每天 09:30–20:00，高雄三民區大順二路。",
+  `${SHOP_NAP.hoursPublic}，${SHOP_NAP.city}${SHOP_NAP.district}${STREET}。`,
   "先在網路上看實車照，再來店裡。",
 ] as const;
 

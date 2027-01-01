@@ -28,6 +28,16 @@ export function trackLoanSubmit(vehicleName?: string) {
   }
 }
 
+/** GA4 event when the visit picker opens LINE with a chosen day and slot. */
+export function trackBookingLineClick(dayOffset: number, slot: string) {
+  if (window.gtag) {
+    window.gtag("event", "booking_line_click", {
+      day_offset: dayOffset,
+      slot,
+    });
+  }
+}
+
 /** Fire Meta Pixel "Schedule" event when appointment form is submitted */
 export function trackAppointmentSubmit(vehicleName?: string) {
   if (window.fbq) {

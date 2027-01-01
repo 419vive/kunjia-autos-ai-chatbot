@@ -19,6 +19,7 @@ import ProactiveChatTrigger from "@/components/ProactiveChatTrigger";
 import WishlistButton from "@/components/WishlistButton";
 import WishlistDrawer from "@/components/WishlistDrawer";
 import SeoFooter from "@/components/SeoFooter";
+import BookingPickerLazy from "@/components/BookingPickerLazy";
 
 const FullscreenGallery = lazy(() => import("@/components/FullscreenGallery"));
 const Vehicle360Viewer = lazy(() => import("@/components/Vehicle360Viewer"));
@@ -345,6 +346,12 @@ export default function VehicleLanding() {
               <a href={`/book-visit?vehicleId=${vehicle.id}&vehicle=${encodeURIComponent(name)}`} className="btn-primary mt-3 min-h-12 w-full">
                 預約看車
               </a>
+            )}
+            {!isSold && (
+              <BookingPickerLazy
+                vehicleLine={[name, year, price].filter(Boolean).join(" ")}
+                listingUrl={`${window.location.origin}/vehicle/${vehicle.id}`}
+              />
             )}
 
             <table className="spec-table mt-8">

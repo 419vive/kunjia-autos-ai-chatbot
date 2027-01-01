@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Merge booking picker into mobile scroll effects
+
+**Context:** PR #151 conflicted with main `1e0f926` after the LINE visit booking picker (#146) merged. The owner approved merging #151, but this agent must not merge it.
+
+**Decision:** Merge `1e0f926` into `cursor/mobile-scroll-effects-30fd`. Keep the booking picker and all four mobile homepage effects. Build the CTA hours and address line from `SHOP_NAP`.
+
+**Why:** Both features belong on the homepage. Hours and address must stay on the canonical NAP object.
+
+**Outcome:** Typecheck, build, and Playwright smoke passed. Client mobile-FX and booking tests passed. Full vitest still has the same 29 pre-existing failures as main. Main entry JS is +634 B gzip versus `1e0f926`. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Mobile homepage scroll effects
 
 **Context:** Phone visitors should feel the homepage is designed while they scroll, with motion that carries LINE and stock CTAs, without slowing the page.
@@ -23,6 +35,18 @@
 **Why:** Transform and opacity keep layout stable. One moving effect at a time keeps the page calm for older readers. Isolating the work from HomeVehicleCard, StickyBookingBar, and main.tsx avoids open PR conflicts.
 
 **Outcome:** Main JS +602 B gzip, CSS +450 B gzip. Local Lighthouse mobile medians stayed inside the budget. Not merged or deployed.
+
+---
+
+## 2027-01-01 — LINE visit booking picker
+
+**Context:** The shop asked for a 「預約看車」 picker on each unsold car page and on the homepage between the stock list and the contact block. There is no booking backend. The visitor picks a Taipei day and 30-minute slot, then opens LINE @825oftez with a prefilled message.
+
+**Decision:** Days and slots are computed with `Intl.DateTimeFormat` in `Asia/Taipei`. Today hides slots earlier than now + 1 hour, including leftover seconds; if none remain, today is disabled with 「今天已滿，選明天」. The selected day is stored as a Taipei calendar date so a page left open past midnight keeps the same date. The LINE URL uses the official oaMessage form `https://line.me/R/oaMessage/%40825oftez/?{urlencoded message}`. A `?text=` query is wrong: LINE treats that as the draft text `text=...`. Fallback chat URL is `https://line.me/R/ti/p/%40825oftez`. The picker JS and CSS load only when the reserved block enters the viewport. GA4 `booking_line_click` fires when `window.gtag` exists. Picker hours, phone, and LINE id read `SHOP_NAP`.
+
+**Why:** Older phone visitors need large day tiles and time buttons, and the owner confirms the time in LINE. Instant confirmation is not promised.
+
+**Outcome:** Merged latest main at `6bace69`, including PRs #147–#155. Picker hours and phone now read `SHOP_NAP`. Main entry JS is +765 B gzip versus that main. Typecheck, build, and smoke passed. Not merged or deployed.
 
 ---
 
