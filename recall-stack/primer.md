@@ -1,12 +1,12 @@
 # Primer
 
-**Active project:** Mobile homepage scroll effects on `cursor/mobile-scroll-effects-30fd`, merged with main `2c51259` (includes #150 phone glide). Do not merge or deploy until the owner asks.
+**Active project:** Mobile homepage scroll effects on `cursor/mobile-scroll-effects-30fd`, merged with main `3f3fd7b` (includes #150 phone glide and #152 assembly autoplay). Do not merge or deploy until the owner asks.
 
 **Done this session:**
 - Added a CTA band after featured stock: three safe lines, live unsold count, tap-to-`#stock`.
 - Line reveal runs one line at a time. Count-up goes 0→N in 800ms when visible. Photos scale 1.08→1.0 with fade. Sticky 「LINE 詢問」 shines once after the stock list, then at most once per 30s, max 3 per visit.
 - CSS `view()` handles photos when supported. One IntersectionObserver is the fallback. Motion chunk is lazy. Reduced motion and no-JS show the final state.
-- Kept the desktop phone glide from main. Left HomeVehicleCard, StickyBookingBar, and main.tsx untouched by this PR.
+- Kept desktop phone glide and assembly autoplay from main. Left HomeVehicleCard, StickyBookingBar, and main.tsx untouched by this PR.
 
 **Next step:** Owner reviews the mobile-scroll-effects PR. Do not merge or deploy unless asked. Do not merge #115 or #120.
 
@@ -20,6 +20,7 @@
 - CTA copy stays factual: LINE, hours, address, real photos. No inspection, certification, fee, or founding claims in the new band.
 - Homepage LINE prefill: `我想了解這台 ${brand} ${model} ${modelYear}年款 ${price}` in `client/src/lib/homeLineInquiry.ts`.
 - Phone glide gate: `(pointer: fine) and (min-width: 1024px)`, not reduced motion, `html[data-motion=on]`.
+- Assembly autoplay gate: desktop pointer, width >= 1024, `html[data-motion=on]`, pin visibility >= 0.6, first visit.
 - Assembly gate: `(pointer: fine) and (min-width: 1024px)` plus `html[data-motion=on]`, WebGL, `hardwareConcurrency>4`, no saveData.
 - Desktop effects gate: `matchMedia('(pointer: fine) and (min-width: 1024px)')` then `import('./desktopEffects')`.
 - Motion stays off when `html[data-motion=off]`, reduced motion, `hardwareConcurrency<=4`, or saveData.
