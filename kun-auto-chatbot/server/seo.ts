@@ -1492,6 +1492,26 @@ export async function injectSeoTags(html: string, url: string): Promise<SeoInjec
     .replace(/<link\s+rel="canonical"[^>]*>/gi, "");
   result = result.replace("</head>", `${seoBlock}\n</head>`);
 
+  // Vehicle pages should preload THAT car's first listing photo, not the homepage hero.
+  if (vehicleMatch) {
+    const vehicleId = parseInt(vehicleMatch[1], 10);
+    try {
+      const vehicle = await db.getVehicleById(vehicleId);
+      const photo = vehicle ? parseFirstPhoto(vehicle.photoUrls) : "";
+      const heroPreload = /<link rel="preload" href="https:\/\/files\.manuscdn\.com\/[^"]+" as="image" fetchpriority="high" \/>/;
+      if (photo) {
+        const vehiclePreload = `<link rel="preconnect" href="https://photo.8891.com.tw" crossorigin />\n    <link rel="preload" href="${escAttr(photo)}" as="image" fetchpriority="high" />`;
+        result = heroPreload.test(result)
+          ? result.replace(heroPreload, vehiclePreload)
+          : result.replace("</head>", `    ${vehiclePreload}\n</head>`);
+      } else {
+        result = result.replace(heroPreload, "");
+      }
+    } catch (err) {
+      logger.error("SEO", "Failed to preload vehicle photo:", err);
+    }
+  }
+
   // For homepage: inject AEO-optimized content visible at bottom of page
   // This content is rendered server-side so AI crawlers and non-JS clients can access it.
   // It's placed OUTSIDE the React root (#root) so hydration won't affect it.

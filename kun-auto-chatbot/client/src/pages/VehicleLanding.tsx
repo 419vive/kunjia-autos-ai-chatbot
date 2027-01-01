@@ -1,14 +1,12 @@
 import { useEffect, useState, useMemo, lazy, Suspense } from "react";
 import { useRoute } from "wouter";
 import { trpc } from "@/lib/trpc";
-import { ProgressiveImage } from "@/components/ProgressiveImage";
 import { addRecentlyViewed } from "@/lib/recentlyViewed";
+import { homeLineInquiryUrl, SHOP_LINE_PAGE } from "@/lib/homeLineInquiry";
+import { newestAvailableId, parseListingPhotos } from "@/lib/vehicleGallery";
 import {
   Car,
   Phone,
-  ChevronLeft,
-  ChevronRight,
-  Expand,
   Camera,
   Video,
   RotateCw,
@@ -16,17 +14,15 @@ import {
 import PublicPageShell, { PublicMasthead } from "@/components/PublicPageShell";
 import StickyBookingBar from "@/components/StickyBookingBar";
 import ProactiveChatTrigger from "@/components/ProactiveChatTrigger";
-import WishlistButton from "@/components/WishlistButton";
 import WishlistDrawer from "@/components/WishlistDrawer";
 import SeoFooter from "@/components/SeoFooter";
 import BookingPickerLazy from "@/components/BookingPickerLazy";
+import VehiclePhotoGallery from "@/components/VehiclePhotoGallery";
 
 const FullscreenGallery = lazy(() => import("@/components/FullscreenGallery"));
 const Vehicle360Viewer = lazy(() => import("@/components/Vehicle360Viewer"));
 const VehicleVideoPlayer = lazy(() => import("@/components/VehicleVideoPlayer"));
 const VideoShowcaseNudge = lazy(() => import("@/components/VideoShowcaseNudge"));
-
-const LINE_OA_URL = "https://page.line.me/825oftez";
 
 function priceOf(vehicle: { priceDisplay?: string | null; price?: string | number | null }): string {
   const display = (vehicle.priceDisplay ?? "").trim();
@@ -55,12 +51,7 @@ function getYouTubeId(url: string): string | null {
 }
 
 function parsePhotos(raw: unknown): string[] {
-  if (!raw) return [];
-  const text = String(raw);
-  if (text.startsWith("[")) {
-    try { return JSON.parse(text); } catch { return []; }
-  }
-  return text.split("|").filter((url) => url.trim());
+  return parseListingPhotos(raw);
 }
 
 export default function VehicleLanding() {
@@ -91,10 +82,7 @@ export default function VehicleLanding() {
   }, []);
   const [activeMediaTab, setActiveMediaTab] = useState<MediaTab>(initialTab);
   const [currentPhoto, setCurrentPhoto] = useState(0);
-  const [touchStart, setTouchStart] = useState<number | null>(null);
-  const [touchEnd, setTouchEnd] = useState<number | null>(null);
   const [galleryOpen, setGalleryOpen] = useState(false);
-  const totalPhotos = photos.length;
 
   const similarVehicles = useMemo(() => {
     if (!allVehicles || !vehicle) return [];
@@ -110,27 +98,6 @@ export default function VehicleLanding() {
       .filter((v: any) => v.id !== vehicle.id && !similarIds.has(v.id))
       .slice(0, 3 - similarVehicles.length);
   }, [allVehicles, vehicle, similarVehicles]);
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    setTouchEnd(null);
-    setTouchStart(e.targetTouches[0].clientX);
-  };
-  const handleTouchMove = (e: React.TouchEvent) => {
-    setTouchEnd(e.targetTouches[0].clientX);
-  };
-  const handleTouchEnd = () => {
-    if (!touchStart || !touchEnd) return;
-    const distance = touchStart - touchEnd;
-    if (Math.abs(distance) >= 50) {
-      if (distance > 0 && totalPhotos > 1) {
-        setCurrentPhoto((prev) => (prev + 1) % totalPhotos);
-      } else if (distance < 0 && totalPhotos > 1) {
-        setCurrentPhoto((prev) => (prev - 1 + totalPhotos) % totalPhotos);
-      }
-    }
-    setTouchStart(null);
-    setTouchEnd(null);
-  };
 
   useEffect(() => {
     if (vehicle) {
@@ -176,13 +143,13 @@ export default function VehicleLanding() {
   const year = vehicle.modelYear ? `${vehicle.modelYear}年` : "";
   const title = `${year ? `${year} ` : ""}${name}`.trim();
   const price = priceOf(vehicle);
-  const lineMsg = encodeURIComponent(
-    isSold
-      ? `我想了解類似 ${title} 的在售車輛。`
-      : `我想了解這台 ${title}，網頁上標 ${price}。`
-  );
+  const lineHref = isSold
+    ? `${SHOP_LINE_PAGE}?openQrCodeReader=false&msg=${encodeURIComponent(`我想了解類似 ${title} 的在售車輛。`)}`
+    : homeLineInquiryUrl(vehicle);
   const recommendations = [...similarVehicles, ...otherVehicles];
   const soldLabel = vehicle.status === "reserved" ? "已預訂" : "已售出";
+  const isNewest = Boolean(allVehicles && newestAvailableId(allVehicles) === vehicle.id);
+  const galleryBadge = isSold ? soldLabel : isNewest ? "新到車" : null;
 
   const specRows: Array<[string, string]> = [
     ["年式", year || "未提供"],
@@ -216,109 +183,79 @@ export default function VehicleLanding() {
         </div>
       </div>
 
-      <div className="container py-6 md:py-10">
-        <div className="vehicle-detail-grid">
-          <div>
-            <div className="vehicle-gallery">
-              {(hasVideo || has360 || photos.length > 0) && (
-                <div className="media-tabs">
-                  <button type="button" className="media-tab" aria-pressed={activeMediaTab === "photos"} onClick={() => setActiveMediaTab("photos")}>
-                    <Camera className="mr-1 inline h-3.5 w-3.5" />照片
-                  </button>
-                  {hasVideo && (
-                    <button type="button" className="media-tab" aria-pressed={activeMediaTab === "video"} onClick={() => setActiveMediaTab("video")}>
-                      <Video className="mr-1 inline h-3.5 w-3.5" />影片
-                    </button>
-                  )}
-                  {has360 && (
-                    <button type="button" className="media-tab" aria-pressed={activeMediaTab === "360"} onClick={() => setActiveMediaTab("360")}>
-                      <RotateCw className="mr-1 inline h-3.5 w-3.5" />360°
-                    </button>
-                  )}
-                  {photos.length >= 1 && (
-                    <button type="button" className="media-tab" aria-pressed={activeMediaTab === "showcase"} onClick={() => setActiveMediaTab("showcase")}>
-                      <Video className="mr-1 inline h-3.5 w-3.5" />精選影片
-                    </button>
-                  )}
-                </div>
+      <div className="vehicle-showroom-photo">
+        <div className="vehicle-gallery">
+          {(hasVideo || has360 || photos.length > 0) && (
+            <div className="media-tabs">
+              <button type="button" className="media-tab" aria-pressed={activeMediaTab === "photos"} onClick={() => setActiveMediaTab("photos")}>
+                <Camera className="mr-1 inline h-3.5 w-3.5" />照片
+              </button>
+              {hasVideo && (
+                <button type="button" className="media-tab" aria-pressed={activeMediaTab === "video"} onClick={() => setActiveMediaTab("video")}>
+                  <Video className="mr-1 inline h-3.5 w-3.5" />影片
+                </button>
               )}
-
-              {activeMediaTab === "photos" && (
-                <div className="vehicle-gallery-frame" onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}>
-                  {photos.length > 0 ? (
-                    <>
-                      <ProgressiveImage
-                        src={photos[currentPhoto]}
-                        alt={`${title}${vehicle.color ? " " + vehicle.color : ""} 崑家汽車高雄 - 照片 ${currentPhoto + 1}`}
-                        containerClassName="h-full w-full"
-                        className="vehicle-gallery-photo"
-                        aspectRatio="4/3"
-                      />
-                      {isSold && (
-                        <div className="absolute left-3 top-3 bg-foreground px-2.5 py-1 text-xs text-primary-foreground">
-                          {soldLabel}
-                        </div>
-                      )}
-                      {totalPhotos > 1 && (
-                        <>
-                          <button type="button" onClick={() => setCurrentPhoto((p) => (p - 1 + totalPhotos) % totalPhotos)} className="gallery-nav left-2" aria-label="上一張">
-                            <ChevronLeft className="h-5 w-5" />
-                          </button>
-                          <button type="button" onClick={() => setCurrentPhoto((p) => (p + 1) % totalPhotos)} className="gallery-nav right-2" aria-label="下一張">
-                            <ChevronRight className="h-5 w-5" />
-                          </button>
-                          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-foreground/70 px-2.5 py-1 text-xs tabular-nums text-card">
-                            {currentPhoto + 1} / {totalPhotos}
-                          </div>
-                        </>
-                      )}
-                    </>
-                  ) : (
-                    <div className="flex h-full items-center justify-center"><Car className="h-16 w-16 text-muted-foreground/40" /></div>
-                  )}
-                  <WishlistButton vehicle={{ id: vehicle.id, brand: vehicle.brand, model: vehicle.model, price, photo: photos[0] }} size="md" className="absolute bottom-3 left-3" />
-                  {photos.length > 0 && (
-                    <button type="button" onClick={() => setGalleryOpen(true)} className="gallery-expand" aria-label="全螢幕瀏覽照片">
-                      <Expand className="h-4 w-4" />
-                    </button>
-                  )}
-                </div>
+              {has360 && (
+                <button type="button" className="media-tab" aria-pressed={activeMediaTab === "360"} onClick={() => setActiveMediaTab("360")}>
+                  <RotateCw className="mr-1 inline h-3.5 w-3.5" />360°
+                </button>
               )}
-
-              {activeMediaTab === "video" && hasVideo && (
-                <div className="vehicle-gallery-frame bg-foreground">
-                  {(() => {
-                    const ytId = getYouTubeId(videoUrl!);
-                    if (ytId) {
-                      return (
-                        <iframe src={`https://www.youtube-nocookie.com/embed/${ytId}?rel=0`} title={`${name} 影片`} className="h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
-                      );
-                    }
-                    return (
-                      <video src={videoUrl!} controls className="h-full w-full object-contain" preload="metadata">
-                        <track kind="captions" />
-                      </video>
-                    );
-                  })()}
-                </div>
-              )}
-
-              {activeMediaTab === "360" && has360 && (
-                <Suspense fallback={<div className="vehicle-gallery-frame flex items-center justify-center text-sm text-muted-foreground">載入 360° 照片...</div>}>
-                  <Vehicle360Viewer photos={photos360} alt={name} />
-                </Suspense>
-              )}
-
-              {activeMediaTab === "showcase" && photos.length >= 1 && (
-                <Suspense fallback={<div className="vehicle-gallery-frame flex items-center justify-center text-sm text-muted-foreground">載入精選影片...</div>}>
-                  <VehicleVideoPlayer vehicle={vehicle} />
-                </Suspense>
+              {photos.length >= 1 && (
+                <button type="button" className="media-tab" aria-pressed={activeMediaTab === "showcase"} onClick={() => setActiveMediaTab("showcase")}>
+                  <Video className="mr-1 inline h-3.5 w-3.5" />精選影片
+                </button>
               )}
             </div>
-          </div>
+          )}
 
+          {activeMediaTab === "photos" && (
+            <VehiclePhotoGallery
+              photos={photos}
+              modelName={name}
+              badge={galleryBadge}
+              wishVehicle={{ id: vehicle.id, brand: vehicle.brand, model: vehicle.model, price, photo: photos[0] }}
+              onOpenFullscreen={() => setGalleryOpen(true)}
+              index={currentPhoto}
+              onIndexChange={setCurrentPhoto}
+            />
+          )}
+
+          {activeMediaTab === "video" && hasVideo && (
+            <div className="vehicle-gallery-frame bg-foreground">
+              {(() => {
+                const ytId = getYouTubeId(videoUrl!);
+                if (ytId) {
+                  return (
+                    <iframe src={`https://www.youtube-nocookie.com/embed/${ytId}?rel=0`} title={`${name} 影片`} className="h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+                  );
+                }
+                return (
+                  <video src={videoUrl!} controls className="h-full w-full object-contain" preload="metadata">
+                    <track kind="captions" />
+                  </video>
+                );
+              })()}
+            </div>
+          )}
+
+          {activeMediaTab === "360" && has360 && (
+            <Suspense fallback={<div className="vehicle-gallery-frame flex items-center justify-center text-sm text-muted-foreground">載入 360° 照片...</div>}>
+              <Vehicle360Viewer photos={photos360} alt={name} />
+            </Suspense>
+          )}
+
+          {activeMediaTab === "showcase" && photos.length >= 1 && (
+            <Suspense fallback={<div className="vehicle-gallery-frame flex items-center justify-center text-sm text-muted-foreground">載入精選影片...</div>}>
+              <VehicleVideoPlayer vehicle={vehicle} />
+            </Suspense>
+          )}
+        </div>
+      </div>
+
+      <div className="container py-6 md:py-10">
+        <div className="vehicle-detail-copy">
           <div>
-            <p className="page-kicker">{isSold ? soldLabel : vehicle.brand}</p>
+            <p className="page-kicker">{isSold ? soldLabel : isNewest ? "新到車" : vehicle.brand}</p>
             <h1 className="font-display text-3xl leading-tight md:text-4xl">{title}</h1>
             <p className="mt-2 text-sm text-muted-foreground tabular-nums">
               {[year, vehicle.displacement, vehicle.location || "高雄"].filter(Boolean).join(" · ")}
@@ -332,8 +269,8 @@ export default function VehicleLanding() {
             </p>
 
             <div className="cta-row mt-6">
-              <a href={`${LINE_OA_URL}?openQrCodeReader=false&msg=${lineMsg}`} target="_blank" rel="noopener noreferrer" className="btn-line min-h-12" data-magnetic="">
-                {isSold ? "LINE 詢問類似車款" : "LINE 詢問這台"}
+              <a href={lineHref} target="_blank" rel="noopener noreferrer" className="btn-line min-h-12" data-magnetic="">
+                {isSold ? "LINE 詢問類似車款" : "LINE 詢問這台車"}
               </a>
               <a href="tel:0936812818" className="btn-detail min-h-12 tabular-nums">
                 <Phone className="h-4 w-4" />

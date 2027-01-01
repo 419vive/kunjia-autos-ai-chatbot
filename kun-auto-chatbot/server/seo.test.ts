@@ -133,6 +133,20 @@ describe("injectSeoTags", () => {
     expect(result.html).not.toContain("【已售出】");
   });
 
+  it("preloads the listing photo on a vehicle page", async () => {
+    getVehicleById.mockResolvedValue({
+      ...availableCar,
+      photoUrls: "https://photo.8891.com.tw/car-15.jpg|https://photo.8891.com.tw/car-15b.jpg",
+    });
+    const html = BASE_HTML.replace(
+      "</head>",
+      '<link rel="preload" href="https://files.manuscdn.com/user_upload_by_module/session_file/310419663029682479/HUwsVqzcZmQPFDJR.jpg" as="image" fetchpriority="high" />\n  </head>',
+    );
+    const result = await injectSeoTags(html, "/vehicle/30");
+    expect(result.html).toContain('href="https://photo.8891.com.tw/car-15.jpg" as="image" fetchpriority="high"');
+    expect(result.html).not.toContain("HUwsVqzcZmQPFDJR.jpg");
+  });
+
   it("noindexes 0-stock brand pages", async () => {
     getAllVehicles.mockResolvedValue([availableCar]);
     const result = await injectSeoTags(BASE_HTML, "/brand/Benz");
