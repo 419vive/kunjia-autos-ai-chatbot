@@ -95,7 +95,7 @@ Fonts load from Google Fonts in `client/index.html`:
 
 | Role | Live treatment |
 |---|---|
-| Homepage hero title | `clamp(2.4rem, 5.4vw, 4.4rem)`, line-height 1.12; phone `clamp(2.1rem, 9vw, 2.8rem)` |
+| Homepage hero title | `clamp(2.4rem, 5.4vw, 4.4rem)`, line-height 1.12; phone `clamp(2.1rem, 9vw, 2.8rem)`. Desktop cinematic fly-through uses `clamp(3.2rem, 8vw, 7.2rem)`. |
 | Inner page title | `clamp(1.75rem, 3vw, 2.75rem)`, line-height 1.2, weight 700 |
 | Homepage display | `.font-display` weight 700, line-height 1.15 |
 | Stock card name | `font-display text-xl` |
@@ -185,7 +185,9 @@ Shared easing on the homepage: `--ease-enter` and `--ease-hover` = `cubic-bezier
 
 Grain that already exists: noise on the car-cover cloth, walk-in facade, and featured band.
 
-Parallax that already exists: unused `HomeHero.tsx` still contains scroll parallax. The live homepage uses `WalkInShowroom`.
+Parallax that already exists: unused `HomeHero.tsx` still contains scroll parallax. The live homepage opens with `DriveHero`, then `WalkInShowroom`.
+
+Desktop cinematic chapters (fine pointer, width ≥ 768, motion allowed, no Save-Data) live in the lazy `cineMotion` and `heroDriveScrub` chunks. Hero headlines fly and swap with transform/opacity. The walk-in listing photo pushes in with scale. The statement words brighten on scroll. The featured split wipes vertically. Phones, coarse pointers, reduced motion, and Save-Data keep the static hero, the swipe featured carousel, and the full statement sentence at 16px or larger.
 
 **Current inconsistency:** several homepage transitions animate `background-color`, `border-color`, `color`, `background-size`, or `clip-path`, not only transform and opacity.
 
@@ -337,6 +339,9 @@ Do not ship these on customer-facing pages:
 | `client/src/motion.css` | Shared UI motion and `data-motion=off` |
 | `client/src/lib/motionPolicy.ts` | Reduced motion and low-end gate |
 | `shared/shopConfig.ts` | `SHOP_NAP` |
+| `client/src/components/home/DriveHero.tsx` | Night-drive hero and chapter headlines |
+| `client/src/cineMotion.ts` | Lazy cinematic rail, showroom push-in, statement, featured wipe |
+| `client/src/components/home/WalkInShowroom.tsx` | Homepage walk-in showroom |
 | `client/src/components/home/HomeVehicleCard.tsx` | Homepage stock card |
 | `client/src/components/StickyBookingBar.tsx` | Phone sticky bar |
 | `client/src/components/BookingPicker.tsx` | 預約看車 |

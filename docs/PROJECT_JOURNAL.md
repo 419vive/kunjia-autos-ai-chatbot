@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Homepage cinematic chapters
+
+**Context:** The owner asked for the homepage to follow the Gilt Foundry night-drive chapter pattern, adapted to 崑家汽車, reusing the existing hero, walk-in, statement, and featured sections. Main later moved to `6199e69` with the vehicle listing-photo gallery (#160).
+
+**Decision:** Keep the night-drive hero. On desktop fine-pointer visits with motion, the H1 flies past, then chapter headlines follow the scrub: 「來高雄，看實車」, 「從照片開始認識每一台車」, 「到三民區大順二路找我們」 from `SHOP_NAP`, then the two existing buttons. A corner rail marks 夜景 → 店面 → 看車. The walk-in listing photo pushes in with scale. 「想看哪台，LINE 問就好。」 brightens word by word and keeps the live in-stock count. 「先看這幾台」 becomes a split showcase with a vertical wipe. Phones keep the static hero, swipe carousel, and the full statement. Motion stays in lazy `heroDriveScrub` and `cineMotion` chunks. Dark cinematic treatment stays on hero, showroom, and statement. The lower page stays warm paper. `#FFC233` use was not widened. After main moved, rebase onto `6199e69` and keep the vehicle gallery.
+
+**Why:** The owner wants one headline per beat and real inventory, without new long sections, AI images, or fake speed numbers.
+
+**Outcome:** Rebased onto main `6199e69` and kept the vehicle gallery. Typecheck, gallery/cine tests, production build, and Playwright smoke passed. Main entry JS is 399.03 kB gzip. Lighthouse mobile medians versus main `6199e69` on `/`: performance 62 → 62, LCP 8602 → 8672 ms, CLS 0 → 0.001, TBT 492 → 513 ms. Draft PR. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Vehicle page listing-photo gallery
 
 **Context:** The single-vehicle page needed a large cinematic view of that car's real 8891 listing photos. `/vehicle/15` Lighthouse mobile LCP was already about 15s on latest main.
