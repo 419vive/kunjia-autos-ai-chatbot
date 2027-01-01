@@ -2555,3 +2555,96 @@ html[data-motion="off"] .home-stage .car-assembly-pin {
     height: min(42vh, 18rem);
   }
 }
+
+/* Desktop stock phone glide. Hidden unless the lazy chunk mounts it. */
+.phone-glide {
+  display: none;
+}
+
+@media (pointer: fine) and (min-width: 1024px) {
+  html[data-motion="on"] .phone-glide:not([hidden]) {
+    display: block;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 28;
+    width: 188px;
+    pointer-events: none;
+    transform: translate3d(var(--phone-x, 0px), var(--phone-y, 0px), 0);
+  }
+
+  html[data-motion="on"] .phone-glide-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    color: inherit;
+    text-decoration: none;
+    pointer-events: auto;
+  }
+
+  html[data-motion="on"] .phone-glide-device {
+    position: relative;
+    display: block;
+    width: var(--phone-w, 148px);
+    margin-inline: auto;
+    height: var(--phone-h, 292px);
+    border: 3px solid var(--foreground);
+    border-radius: 22px;
+    background: var(--background);
+    box-shadow: 0 10px 24px rgb(26 25 23 / 0.12);
+  }
+
+  html[data-motion="on"] .phone-glide-speaker {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: 42px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--foreground);
+    transform: translateX(-50%);
+  }
+
+  html[data-motion="on"] .phone-glide-screen {
+    position: absolute;
+    inset: 24px 10px 16px;
+    display: flex;
+    align-items: flex-end;
+    padding: 10px 8px 12px;
+    border-radius: 14px;
+    background: var(--muted);
+    overflow: hidden;
+  }
+
+  html[data-motion="on"] .phone-glide-bubble {
+    display: block;
+    max-width: 100%;
+    padding: 8px 10px;
+    border-radius: 12px 12px 12px 4px;
+    background: var(--line);
+    color: var(--line-foreground);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 1.45;
+    word-break: break-word;
+  }
+
+  html[data-motion="on"] .phone-glide-caption {
+    display: block;
+    min-height: var(--phone-caption-h, 36px);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: center;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-glide {
+    display: none !important;
+  }
+}

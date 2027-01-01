@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Desktop stock phone LINE glide
+
+**Context:** Owner shared a scroll reel of a phone moving over a card grid, with the phone screen showing the card underneath. The homepage in-stock list needed that idea without a photoreal hand, fake chat, or extra mobile cost.
+
+**Decision:** On `(pointer: fine) and (min-width: 1024px)`, and only when motion is on, a CSS phone outline glides over `#stock` as the visitor scrolls. It holds on one in-stock card, then travels to the next. The screen shows the exact homepage 「LINE 詢問這台」 prefill from `homeLineInquiry`. Caption: 「按一下，就用 LINE 問這台」. Clicking the phone opens that card's LINE URL. Sold/reserved cards are skipped. Placement avoids the price, the photo key area, and the LINE/detail buttons. The phone is `tabindex=-1` so keyboard order stays on the card buttons. The chunk loads by dynamic import. Phones, touch, reduced motion, and `data-motion=off` render nothing extra.
+
+**Why:** Older desktop visitors can see the real LINE question before they tap, while phones keep the existing cards and LCP path.
+
+**Outcome:** Main entry gzip +223 B versus this machine's main build. Phone chunk ~2.3 KB gzip, desktop only. Five-run mobile Lighthouse medians stayed inside the budget. Unit tests for the new helpers, typecheck, build, and smoke passed. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Cancel assembly mounts that lose the canvas
 
 **Context:** Sourcery noted that a cancelled assembly mount could finish loading, build a renderer on the shared canvas, and then dispose that context after a newer mount had started.
