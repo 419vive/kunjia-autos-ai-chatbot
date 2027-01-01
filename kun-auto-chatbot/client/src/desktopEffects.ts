@@ -5,6 +5,7 @@ import { canRevealFooter } from "@/lib/footerReveal";
 import { HOVER_INDEX_MS, HOVER_PHOTO_WIDTH, hoverPhotoX } from "@/lib/hoverIndex";
 import { MAGNETIC_MS, magneticOffset } from "@/lib/magnetic";
 import { FOOTER_BRAND_PATHS, FOOTER_BRAND_VIEWBOX } from "@/lib/footerBrandPaths";
+import { featuredTiltDeg, nearestCardIndex } from "@/lib/featuredCarousel";
 
 const DESKTOP_MQ = "(pointer: fine) and (min-width: 1024px)";
 const ROOT_CLASS = "footer-reveal";
@@ -182,15 +183,45 @@ function updateHoverIndex() {
   document.querySelectorAll<HTMLElement>(".stock-card[data-hover-photo]").forEach(bindHoverRow);
 }
 
+function clearFeaturedTilt() {
+  document.querySelectorAll<HTMLElement>("#featured .featured-card").forEach((card) => {
+    card.style.removeProperty("--tilt");
+  });
+}
+
+function bindFeaturedTrack() {
+  const track = document.querySelector<HTMLElement>("#featured [data-featured-track]");
+  if (!track || track.dataset.tiltBound === "1") return;
+  track.dataset.tiltBound = "1";
+  track.addEventListener("scroll", () => updateFeaturedTilt(), { passive: true });
+}
+
+function updateFeaturedTilt() {
+  const track = document.querySelector<HTMLElement>("#featured [data-featured-track]");
+  const cards = Array.from(document.querySelectorAll<HTMLElement>("#featured .featured-card"));
+  if (!track || cards.length === 0 || !desktopPointer() || !allowUiMotion()) {
+    clearFeaturedTilt();
+    return;
+  }
+  const centers = cards.map((card) => card.offsetLeft + card.offsetWidth / 2);
+  const centered = nearestCardIndex(track.scrollLeft, track.clientWidth, centers);
+  cards.forEach((card, index) => {
+    card.style.setProperty("--tilt", `${featuredTiltDeg(index, centered)}deg`);
+  });
+}
+
 function scan() {
   if (!desktopPointer()) {
     clearFooterReveal();
     clearHoverIndex();
+    clearFeaturedTilt();
     if (!penStarted) resetFooterPen();
     return;
   }
   document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach(bindMagnetic);
   updateHoverIndex();
+  bindFeaturedTrack();
+  updateFeaturedTilt();
   updateFooterReveal();
   updateFooterPen();
 }
@@ -201,7 +232,6 @@ export function mountDesktopEffects() {
     return;
   }
   document.documentElement.dataset.desktopEffects = "on";
-  scan();
   let frame = 0;
   const scanSoon = () => {
     if (frame) return;
@@ -210,6 +240,7 @@ export function mountDesktopEffects() {
       scan();
     });
   };
+  scan();
   const observer = new MutationObserver(scanSoon);
   observer.observe(document.documentElement, { childList: true, subtree: true });
   window.addEventListener("resize", scanSoon);

@@ -254,7 +254,10 @@ export default function Home() {
       {/* Smart Welcome Back Banner */}
       <WelcomeBack />
 
-      <FeaturedAccordion cars={featured} />
+      <FeaturedAccordion
+        cars={featured}
+        totalCount={(vehicles ?? []).filter((vehicle) => (vehicle.status ?? "available") === "available").length}
+      />
 
       {/* Search & Filter */}
       <div className="filter-bar sticky z-40 border-b border-border">
