@@ -26,6 +26,18 @@
 
 ---
 
+## 2027-01-01 — Design rules document
+
+**Context:** Future pages, built by people or agents, needed one design-rules file taken from the live CSS and components.
+
+**Decision:** Add `kun-auto-chatbot/DESIGN.md` as the canonical rules. Point `docs/DESIGN.md`, root and app `AGENTS.md`, and the existing `CLAUDE.md` files at it. Record live tokens, type, motion, cards, booking, NAP, performance budget, Railway URL, and anti-slop checks. Where the code disagrees with itself, mark a current inconsistency instead of picking a winner.
+
+**Why:** Agents were still reading an older `docs/DESIGN.md`. The live homepage, booking picker, and `SHOP_NAP` had moved on.
+
+**Outcome:** Docs only. No app code, Railway settings, or env vars changed. Draft PR. Not merged.
+
+---
+
 ## 2027-01-01 — LINE visit booking picker
 
 **Context:** The shop asked for a 「預約看車」 picker on each unsold car page and on the homepage between the stock list and the contact block. There is no booking backend. The visitor picks a Taipei day and 30-minute slot, then opens LINE @825oftez with a prefilled message.
