@@ -31,6 +31,21 @@ import BookingPickerLazy from "@/components/BookingPickerLazy";
 import "../home-premium.css";
 
 const FullscreenGallery = lazy(() => import("@/components/FullscreenGallery"));
+const DesktopArrivals = lazy(() => import("@/components/home/DesktopArrivals"));
+
+function DesktopArrivalsSlot({ cars }: { cars: { id: number; brand: string; model: string; photoUrls?: string | null }[] }) {
+  const [desk, setDesk] = useState(false);
+  useEffect(() => {
+    if (!window.matchMedia("(pointer: fine) and (min-width: 1024px)").matches) return;
+    setDesk(true);
+  }, []);
+  if (!desk) return null;
+  return (
+    <Suspense fallback={null}>
+      <DesktopArrivals cars={cars} />
+    </Suspense>
+  );
+}
 
 export default function Home() {
   const years = yearsInBusiness();
@@ -328,6 +343,10 @@ export default function Home() {
 
       <MobileCtaBand count={availableCount} />
 
+      {featured.length > 0 && (
+        <DesktopArrivalsSlot cars={featured} />
+      )}
+
       {/* Search & Filter */}
       <div className="filter-bar sticky z-40 border-b border-border">
         <div className="container py-4">
@@ -544,7 +563,7 @@ export default function Home() {
 
       <section className="shop-sign" aria-labelledby="shop-sign-title">
         <div className="container">
-          <p className="text-sm tracking-wide text-muted-foreground">崑家汽車 · 1986年創立 · 在地 {years} 年</p>
+          <p className="fx-crt text-sm tracking-wide text-muted-foreground">崑家汽車 · 1986年創立 · 在地 {years} 年</p>
           <h2 id="shop-sign-title" className="shop-address font-display">高雄市三民區大順二路269號</h2>
           <p className="mt-6 text-xl">每日 09:30–20:00</p>
           <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4 text-lg">

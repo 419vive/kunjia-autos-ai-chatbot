@@ -1590,9 +1590,40 @@ body:has(.home-stage) {
   align-items: center;
   gap: 8px;
   font-size: 18px;
-  margin-bottom: 24px;
+  margin-bottom: 12px;
   color: #e5dfd0;
 }
+
+/* Hours chip under the hero address. Paper chip keeps charcoal type readable on the green wall. */
+.hours-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 20px;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.hours-pill-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  flex: none;
+  border-radius: 50%;
+  background: #5a564f;
+}
+.hours-pill.is-open .hours-pill-dot { background: #2e7d32; }
+.hours-pill.is-before .hours-pill-dot,
+.hours-pill.is-closed .hours-pill-dot { background: #5a564f; }
+.hours-pill-copy {
+  display: grid;
+}
+.hours-pill-copy > span { grid-area: 1 / 1; }
+.hours-pill-sizer { visibility: hidden; }
 
 .intro h2 {
   font-size: 64px;
@@ -2211,13 +2242,14 @@ body:has(.home-stage) {
   .home-stage .shop-sign { border-top-color: transparent; }
   .home-stage .final .specs { border-top-color: transparent; }
 
-  .home-stage .intro .location { margin-bottom: 16px; }
+  .home-stage .intro .location { margin-bottom: 8px; }
+  .home-stage .hours-pill { margin-bottom: 12px; font-size: 1rem; }
   .home-stage .intro h2 { line-height: 1.32; margin-bottom: 16px; }
   .home-stage .intro .lead { line-height: 1.8; }
   .home-stage .intro .actions { flex-direction: column; align-items: stretch; margin-top: 24px; gap: 8px; }
   .home-stage .intro .actions .btn.primary { flex: none; min-height: 56px; font-size: 19px; font-weight: 700; }
   .home-stage .intro .actions .btn.secondary { flex: none; min-height: 44px; padding: 8px; border-color: transparent; text-decoration: underline; text-underline-offset: 5px; }
-  .home-stage .walk[data-step="entrance"] .facade { --t: 61%; }
+  .home-stage .walk[data-step="entrance"] .facade { --t: 74%; }
 
   .home-stage .final h2 { line-height: 1.35; }
   .home-stage .final .actions .btn.primary {
@@ -2262,10 +2294,21 @@ body:has(.home-stage) {
 }
 
 @media (max-width: 767px) and (max-height: 760px) {
-  .home-stage .intro .location { margin-bottom: 8px; }
+  .home-stage .intro .location { margin-bottom: 6px; }
+  .home-stage .hours-pill { margin-bottom: 8px; padding-top: 0.2rem; padding-bottom: 0.2rem; }
   .home-stage .intro h2 { margin-bottom: 8px; }
   .home-stage .intro .actions { margin-top: 12px; gap: 4px; }
-  .home-stage .walk[data-step="entrance"] .facade { --t: 65%; }
+  .home-stage .walk[data-step="entrance"] .facade { --t: 76%; }
+}
+
+/* Short phones: keep the hours chip from pushing the entrance actions onto the shopboard. */
+@media (max-width: 767px) and (max-height: 640px) {
+  .home-stage .intro .location { margin-bottom: 4px; }
+  .home-stage .hours-pill { margin-bottom: 6px; }
+  .home-stage .intro h2 { margin-bottom: 6px; font-size: 28px; }
+  .home-stage .intro .lead { line-height: 1.45; }
+  .home-stage .intro .actions { margin-top: 8px; gap: 2px; }
+  .home-stage .walk[data-step="entrance"] .facade { --t: 84%; }
 }
 
 /* Homepage cleanup: desktop */

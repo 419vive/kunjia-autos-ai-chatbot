@@ -1,6 +1,26 @@
-import { useEffect, useMemo, useRef, useState, useCallback } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, useCallback } from "react";
 import { useListingCover } from "@/lib/useListingCover";
 import { ChevronDown } from "lucide-react";
+import { HoursFallback } from "./HoursFallback";
+
+const DeferredHoursPill = lazy(() => import("./DeferredHoursPill"));
+
+function DesktopHoursSlot() {
+  const [desk, setDesk] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(pointer: fine) and (min-width: 1024px)");
+    const sync = () => setDesk(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  if (!desk) return null;
+  return (
+    <Suspense fallback={<HoursFallback />}>
+      <DeferredHoursPill />
+    </Suspense>
+  );
+}
 
 type FeaturedCar = {
   id: number;
@@ -304,6 +324,7 @@ export default function WalkInShowroom({ car, count, onSkipToInventory }: WalkIn
             </svg>
             高雄市三民區大順二路 269 號
           </p>
+          <DesktopHoursSlot />
           <h2 className="font-display">
             高雄二手車／中古車<br />
             來大順二路看<span className="accent-pop-keyword">實車</span>
