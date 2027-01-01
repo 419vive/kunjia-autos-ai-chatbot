@@ -21,7 +21,6 @@ import HomeVehicleCard from "@/components/home/HomeVehicleCard";
 import ScrollProgress from "@/components/home/ScrollProgress";
 import { useHomeReveal } from "@/components/home/useHomeReveal";
 import WalkInShowroom from "@/components/home/WalkInShowroom";
-import CarAssemblyGate from "@/components/home/CarAssemblyGate";
 import MobileCtaBand from "@/components/home/MobileCtaBand";
 import { unsoldCount } from "@/lib/mobileFx";
 import { useFlipGrid } from "@/hooks/useFlipGrid";
@@ -279,8 +278,6 @@ export default function Home() {
       <HomeNav />
 
       <WalkInShowroom car={heroCar} count={vehicles?.length ?? 0} />
-
-      <CarAssemblyGate />
 
       {/* Smart Welcome Back Banner */}
       <WelcomeBack />

@@ -44,8 +44,7 @@ Hex values below are the published references. CSS stores most of them as oklch.
 
 1. The keyword 「實車」
 2. The featured-stock label
-3. The 4px rule above `#featured`
-4. The assembly progress active mark  
+3. The 4px rule above `#featured`  
    The outline on the entrance secondary button also uses it. Prices, mileage, photos, LINE, and phone stay off this gold.
 
 `--accent-pop-ink` (`#8A5300`) is defined and unused. `--accent-pop-on` is `#1A1917`.
@@ -170,7 +169,6 @@ Shared easing on the homepage: `--ease-enter` and `--ease-hover` = `cubic-bezier
 | Hero line | 620ms | `--ease-enter` | transform |
 | Runway slide | 0.72s | `cubic-bezier(.22, .8, .2, 1)` | `index.css` |
 | Runway camera | 0.95s | `cubic-bezier(.16, .84, .32, 1)` | scale |
-| Assembly autoplay | 4500ms then 800ms scroll | `easeOutCubic` | desktop only |
 | Hero photo settle | 1200ms | `--ease-enter` | scale |
 
 ### Rules that match current guards
@@ -179,11 +177,11 @@ Shared easing on the homepage: `--ease-enter` and `--ease-hover` = `cubic-bezier
 |---|---|
 | Prefer transform and opacity | Homepage comment and most reveals. |
 | One moving effect at a time | Not enforced in code. New work should not start a second decorative motion while another is running. |
-| `prefers-reduced-motion` | Show the final state. Reveals add `is-in` immediately. Runway, assembly pin, and phone glide stop or hide. |
+| `prefers-reduced-motion` | Show the final state. Reveals add `is-in` immediately. Runway and phone glide stop or hide. |
 | Low-end / save-data | `allowUiMotion()` is false when `hardwareConcurrency <= 4` or `saveData`. `html[data-motion=off]`. |
-| Lazy-load motion code | `desktopEffects` loads only for `(pointer: fine) and (min-width: 1024px)`. `phoneGlide`, assembly scene, autoplay, featured cover, booking picker, gallery, and vehicle video use dynamic `import()`. |
+| Lazy-load motion code | `desktopEffects` loads only for `(pointer: fine) and (min-width: 1024px)`. `phoneGlide`, featured cover, booking picker, gallery, and vehicle video use dynamic `import()`. |
 | Grain / parallax | Optional, not the default for a new page. |
-| Phones | No heavy 3D. Assembly gate renders `CarAssemblyStatic` unless fine pointer, width ≥ 1024, and motion on. |
+| Phones | No heavy 3D. |
 
 Grain that already exists: noise on the car-cover cloth, walk-in facade, and featured band.
 
@@ -279,7 +277,7 @@ Safe-area padding is applied. The bar must not cover the last card actions.
 
 **Current inconsistency:** `SHOP_HOURS` is `週一至週日 9:30-20:00` while public UI uses `SHOP_NAP.hoursPublic` (`每日 09:30–20:00`).
 
-Listing photos come from inventory. The assembly fallback image is labeled as a display model, not a car for sale.
+Listing photos come from inventory.
 
 ---
 

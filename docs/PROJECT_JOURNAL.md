@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Merge assembly removal into mobile scroll effects
+
+**Context:** PR #156 removed the homepage 3D car assembly and merged to main as `4f3cd1e`. PR #151 conflicted again.
+
+**Decision:** Merge `4f3cd1e` into `cursor/mobile-scroll-effects-30fd`. Keep main's removal: no `CarAssemblySection`, `assemblyAutoplay`, Three.js scene, sedan model, HDRI, or `three` dependency. Keep the booking picker, all four mobile homepage effects, and `SHOP_NAP` CTA hours and address.
+
+**Why:** The owner-approved effects branch has to stay mergeable with current main, and the assembly section is gone from the live homepage.
+
+**Outcome:** Typecheck, build, and Playwright smoke passed. Homepage has no assembly section. Booking picker and the four mobile effects remain. Main entry JS is +669 B gzip versus `4f3cd1e`. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Merge design rules into mobile scroll effects
 
 **Context:** After merging booking picker main `1e0f926`, main moved again to `6f91cdf` with the design-rules document (#157). PR #151 conflicted again on the journal and primer.
@@ -47,6 +59,18 @@
 **Why:** Transform and opacity keep layout stable. One moving effect at a time keeps the page calm for older readers. Isolating the work from HomeVehicleCard, StickyBookingBar, and main.tsx avoids open PR conflicts.
 
 **Outcome:** Main JS +602 B gzip, CSS +450 B gzip. Local Lighthouse mobile medians stayed inside the budget. Not merged or deployed.
+
+---
+
+## 2027-01-01 — Remove the homepage car assembly
+
+**Context:** The owner asked to remove the 3D assembly section. The homepage should go from the hero to the stock list.
+
+**Decision:** Remove the assembly section, autoplay, scene, fallback images, sedan model, HDRI, related CSS and tests, and the unused three.js dependency. Do not add the later night-drive hero in this change.
+
+**Why:** The assembly sat between the hero and the in-stock cars. Removing it leaves that path direct.
+
+**Outcome:** Homepage order is hero, welcome and featured blocks, then the stock list. Not merged or deployed.
 
 ---
 
