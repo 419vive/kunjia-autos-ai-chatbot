@@ -10,7 +10,7 @@ import { getHomeScroller } from "./homeScroller";
 import { CarAssemblyFallbackFigure } from "./CarAssemblyStatic";
 
 const LINE_HREF = "https://page.line.me/825oftez";
-const MODEL_URL = "/models/demo-sedan.glb";
+const MODEL_URL = "/models/family-sedan.glb";
 
 class AssemblyErrorBoundary extends Component<{ children: ReactNode; onFail: () => void }, { failed: boolean }> {
   state = { failed: false };

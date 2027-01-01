@@ -14,6 +14,18 @@
 
 ---
 
+## 2027-01-01 — Realistic car-assembly model and lighting
+
+**Context:** After PR #147 landed on main, the owner said the homepage assembly car looked fake. The brief asked for a higher-fidelity unbranded CC0 sedan, physical paint and glass, studio HDRI reflections, and the same four assembly stages.
+
+**Decision:** Replace `demo-sedan.glb` with tevy Family Sedan LOD0 (`family-sedan.glb`, CC0) and light it with Poly Haven Studio Small 01 1k (CC0). Keep Meshopt compression. Paint is deep green-black `#2c463c` with clearcoat. Glass uses transmission. Tyres, alloy rims, brake discs, chrome, and dark leather are separate physical materials. The renderer stays transparent over the cream paper canvas, with a soft contact shadow and a faint body reflection. CSP allows `wasm-unsafe-eval` for the Meshopt decoder and `blob:` connects for embedded GLB textures. Headlines, the note line, buttons, and Scrolltide beats stay unchanged.
+
+**Why:** The previous white mesh read as plastic. A named-part sedan can still split into 底盤 / 輪圈 / 車室 / 車身, and the GLB plus HDRI stay under 3 MB. Desktop-only lazy loading keeps the mobile homepage off the 3D path.
+
+**Outcome:** Assembly unit tests, `npm run check`, production build, and smoke passed. Main entry gzip grew by 769 bytes versus main. Five-run mobile Lighthouse medians stayed inside the budget. Not merged or deployed.
+
+---
+
 ## 2027-01-01 — Desktop scroll car-assembly section
 
 **Context:** Owner asked for a desktop-only homepage assembly scene after the walk-in hero. A later note asked to follow Scrolltide AI Studio pinned-scroll practices (progress mapping, beat holds, preload near the viewport, one scroll moment, reduced-motion fallback) without copying that library's assets or house style.

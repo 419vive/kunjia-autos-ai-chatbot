@@ -273,12 +273,12 @@ async function startServer() {
       directives: {
         defaultSrc: ["'self'"],
         scriptSrc: process.env.NODE_ENV === "production"
-          ? ["'self'", "'unsafe-inline'", "https://connect.facebook.net", "https://www.googletagmanager.com"]
-          : ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https://connect.facebook.net", "https://www.googletagmanager.com"],
+          ? ["'self'", "'unsafe-inline'", "'wasm-unsafe-eval'", "https://connect.facebook.net", "https://www.googletagmanager.com"]
+          : ["'self'", "'unsafe-inline'", "'unsafe-eval'", "'wasm-unsafe-eval'", "https://connect.facebook.net", "https://www.googletagmanager.com"],
         styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
         fontSrc: ["'self'", "https://fonts.gstatic.com"],
         imgSrc: ["'self'", "data:", "blob:", "https:", "http:"], // Allow external vehicle images
-        connectSrc: ["'self'", "https:", "wss:"], // Allow API calls and WebSocket
+        connectSrc: ["'self'", "blob:", "https:", "wss:"], // GLB textures decode through blob URLs
         frameSrc: ["'none'"],
         objectSrc: ["'none'"],
         baseUri: ["'self'"],
